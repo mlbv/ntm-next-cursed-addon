@@ -26,13 +26,14 @@ import com.leafia.blocks.generic.PWRFalloutContent;
 import com.leafia.world.biome.CursedBiomes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
 
-public record SellacitySurfaceRule(SurfaceRules.RuleSource original)
-        implements SurfaceRules.RuleSource {
+public record SellacitySurfaceRule(MaterialRule original) implements MaterialRule {
     @Override
-    public SurfaceRules.SurfaceRule apply(SurfaceRules.Context context) {
-        var delegate = original.apply(context);
+    public RuleEvaluator compile(MaterialRuleContext context) {
+        var delegate = original.compile(context);
         return (x, y, z) -> {
             var state = delegate.tryApply(x, y, z);
             if (state == null) return null;

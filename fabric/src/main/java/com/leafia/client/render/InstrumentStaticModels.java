@@ -70,7 +70,7 @@ public final class InstrumentStaticModels {
                                     material,
                                     Transparency.TRANSPARENT,
                                     -1,
-                                    draw.surface().lighting(),
+                                    draw.surface().lighting() ? null : Direction.UP,
                                     draw.surface().fullBright() ? 15 : 0),
                             QuadLighting.OWN_BLOCK,
                             false);
@@ -120,7 +120,7 @@ public final class InstrumentStaticModels {
                             .tintIndex(-1)
                             .ambientOcclusion(TriState.FALSE)
                             .emissive(info.lightEmission() >= 15);
-                    emitter.diffuseShade(info.shade());
+                    emitter.shadeDirectionOverride(info.shadeDirectionOverride());
                     emitter.emit();
                 }
         }

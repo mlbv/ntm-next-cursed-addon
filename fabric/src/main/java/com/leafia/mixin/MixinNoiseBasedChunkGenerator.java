@@ -23,22 +23,17 @@ package com.leafia.mixin;
 import com.leafia.world.gen.sellacity.SellacitySurface;
 import com.leafia.world.gen.sellacity.SellacitySurfaceRule;
 import com.leafia.world.gen.sellacity.SellacityTerrainSettings;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Holder;
-import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.SurfaceRules;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
-import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -48,6 +43,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -69,47 +65,23 @@ public abstract class MixinNoiseBasedChunkGenerator {
         }
     }
 
-    @Inject(
-            method =
-                    "buildSurface(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Ljava/util/Set;)V",
-            at = @At("HEAD"))
+    @Inject(method = "buildSurface", at = @At("HEAD"))
     private void leafia$ruins(
             ChunkAccess chunk,
-            WorldGenerationContext context,
+            NoiseChunk noise,
             RandomState random,
-            StructureManager structures,
             BiomeManager biomes,
-            Blender blender,
             Set<Holder<Biome>> possible,
+            MaterialRule rule,
             CallbackInfo ci) {
         SellacitySurface.flatten(chunk, biomes);
     }
 
-    @ModifyExpressionValue(
-            method = {
-                "buildSurface(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Ljava/util/Set;)V",
-                "applyCarvers"
-            },
-            at =
-                    @At(
-                            value = "INVOKE",
-                            target =
-                                    "Lnet/minecraft/world/level/levelgen/NoiseGeneratorSettings;surfaceRule()Lnet/minecraft/world/level/levelgen/SurfaceRules$RuleSource;"))
-    private SurfaceRules.RuleSource leafia$wasteSurface(SurfaceRules.RuleSource rule) {
+    @ModifyVariable(
+            method = {"buildSurface", "generateCarvers"},
+            at = @At("HEAD"),
+            argsOnly = true)
+    private MaterialRule leafia$wasteSurface(MaterialRule rule) {
         return new SellacitySurfaceRule(rule);
-    }
-
-    @ModifyExpressionValue(
-            method = "doCreateBiomes",
-            at =
-                    @At(
-                            value = "INVOKE",
-                            target =
-                                    "Lnet/minecraft/world/level/levelgen/NoiseChunk;cachedClimateSampler(Lnet/minecraft/world/level/levelgen/NoiseRouter;Ljava/util/List;)Lnet/minecraft/world/level/biome/Climate$Sampler;"))
-    private Climate.Sampler leafia$seededBiomes(
-            Climate.Sampler sampler, @Local(argsOnly = true) RandomState random) {
-        ((com.leafia.world.gen.sellacity.SellacityClimateSampler) (java.lang.Object) (sampler))
-                .leafia$sellacityInherit(random.sampler());
-        return sampler;
     }
 }

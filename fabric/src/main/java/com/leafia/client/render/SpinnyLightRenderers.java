@@ -25,7 +25,7 @@ import com.leafia.blocks.CursedBlockEntities;
 import com.leafia.blocks.machine.SpinnyLightBlock;
 import com.leafia.client.CursedItemVisuals;
 import com.leafia.client.render.flywheel.SpinnyLightVisual;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.serialization.MapCodec;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import java.util.function.BiConsumer;

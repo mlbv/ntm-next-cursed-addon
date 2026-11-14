@@ -1,8 +1,8 @@
 # Leafia's Cursed Addon for NTM NEXT
 
-LCA for Minecraft 26.2, with Fabric and NeoForge builds.
+LCA for Minecraft 26.3, with Fabric and NeoForge builds.
 Requires the NTM NEXT release selected by `hbm_version` in `gradle.properties`.
-The Minecraft 26.3 source is on the [`26.3`](https://github.com/mlbv/ntm-next-cursed-addon/tree/26.3) branch.
+The Minecraft 26.2 source is on the [`master`](https://github.com/mlbv/ntm-next-cursed-addon/tree/master) branch.
 
 ## Build
 

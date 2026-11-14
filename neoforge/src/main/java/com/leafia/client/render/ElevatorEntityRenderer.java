@@ -46,8 +46,9 @@ public final class ElevatorEntityRenderer<T extends Entity>
     }
 
     @Override
-    protected AABB getBoundingBoxForCulling(T entity) {
-        return ElevatorNative.bounds(capture.apply(entity, 1F), getFont()).move(entity.position());
+    protected AABB getBoundingBoxForCulling(T entity, float partial) {
+        return ElevatorNative.bounds(capture.apply(entity, partial), getFont())
+                .move(entity.getPosition(partial));
     }
 
     @Override

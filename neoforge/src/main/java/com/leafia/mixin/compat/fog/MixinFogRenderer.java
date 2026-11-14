@@ -30,7 +30,7 @@ import com.leafia.client.render.TerrainFogWriter;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import net.minecraft.client.Camera;
@@ -105,7 +105,7 @@ public abstract class MixinFogRenderer implements TerrainFogWriter {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;redFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;x()F"))
     private float leafia$baseRed(float original) {
         return leafia$override != null && leafia$override.baseColor()
                 ? leafia$override.red()
@@ -114,7 +114,7 @@ public abstract class MixinFogRenderer implements TerrainFogWriter {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;greenFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;y()F"))
     private float leafia$baseGreen(float original) {
         return leafia$override != null && leafia$override.baseColor()
                 ? leafia$override.green()
@@ -123,7 +123,7 @@ public abstract class MixinFogRenderer implements TerrainFogWriter {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;blueFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;z()F"))
     private float leafia$baseBlue(float original) {
         return leafia$override != null && leafia$override.baseColor()
                 ? leafia$override.blue()

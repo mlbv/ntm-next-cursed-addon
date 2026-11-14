@@ -83,7 +83,11 @@ public final class ControlPanelModel implements BlockStateModel {
             BakedQuad.MaterialInfo info =
                     QuadLighting.copy(
                             BakedQuad.MaterialInfo.of(
-                                    material, Transparency.TRANSPARENT, -1, false, 0),
+                                    material,
+                                    Transparency.TRANSPARENT,
+                                    -1,
+                                    false ? null : Direction.UP,
+                                    0),
                             QuadLighting.OWN_BLOCK,
                             false);
             face(

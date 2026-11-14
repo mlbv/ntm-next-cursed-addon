@@ -21,8 +21,8 @@
 package com.leafia.mixin;
 
 import com.leafia.client.render.SourceDrawTint;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import net.minecraft.client.renderer.DynamicUniforms;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import net.minecraft.client.renderer.DynamicGpuData;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -65,10 +65,10 @@ public abstract class MixinRenderType implements SourceDrawTint {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/client/renderer/DynamicUniforms;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;"),
+                                    "Lnet/minecraft/client/renderer/DynamicGpuData;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;"),
             require = 1)
     private GpuBufferSlice leafia$sourceColor(
-            DynamicUniforms uniforms, Matrix4f modelView, Matrix4f texture) {
+            DynamicGpuData uniforms, Matrix4f modelView, Matrix4f texture) {
         if (!leafia$tintBound) return uniforms.writeTransform(modelView, texture);
         return uniforms.writeTransform(
                 modelView,

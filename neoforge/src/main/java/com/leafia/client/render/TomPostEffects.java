@@ -23,21 +23,21 @@ package com.leafia.client.render;
 import com.hbm.config.HbmConfig;
 import com.hbm.util.GameTime;
 import com.leafia.blockentity.machine.dfc.DfcContentConfig;
-import com.mojang.blaze3d.GpuFormat;
-import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
-import com.mojang.blaze3d.pipeline.BindGroupLayout;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
-import com.mojang.blaze3d.platform.BlendFactor;
-import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Consumer;
@@ -145,8 +145,8 @@ public final class TomPostEffects {
                             "Tom desaturation swap",
                             main.width,
                             main.height,
-                            false,
-                            GpuFormat.RGBA8_UNORM);
+                            GpuFormat.RGBA8_UNORM,
+                            null);
         }
         var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
         draw(4, DESATURATE, main.getColorTextureView(), swap, amount, 0, 0, 0, 1, 1, 0, 0, sampler);
@@ -190,10 +190,10 @@ public final class TomPostEffects {
                                 Optional.empty(),
                                 null,
                                 OptionalDouble.empty())) {
-            pass.setPipeline(pipeline);
+            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("TomPostParameters", buffer);
-            pass.bindTexture("InSampler", input, sampler);
+            pass.setUniform("InSampler", input, sampler);
             pass.draw(3, 1, 0, 0);
         }
         ring.rotate();

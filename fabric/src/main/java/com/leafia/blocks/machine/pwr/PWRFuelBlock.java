@@ -34,6 +34,7 @@ import com.leafia.items.machine.LeafiaFuelItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -95,7 +96,7 @@ public final class PWRFuelBlock extends PWRColumnBlock {
                 || tool.getToolType() != ToolType.SCREWDRIVER) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             ItemStack detached = entity.removeItemNoUpdate(0);
-            player.getInventory().placeItemBackInInventory(detached);
+            player.getInventory().placeItemBackInInventory(detached, Prediction.SERVER_ONLY);
             held.hurtAndBreak(1, player, hand);
             level.playSound(null, top, ModSounds.LOCK_HANG.get(), SoundSource.BLOCKS, .85F, 1);
             level.playSound(null, top, ModSounds.PIPE_PLACED.get(), SoundSource.BLOCKS, .65F, .8F);

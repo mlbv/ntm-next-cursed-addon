@@ -554,7 +554,7 @@ public final class CursedBlocks {
                                     .noCollision()
                                     .noOcclusion()
                                     .replaceable()
-                                    .pushReaction(((PushReaction) (PushReaction.DESTROY))));
+                                    .pushReaction(((PushReaction) (PushReaction.POPPED))));
 
     public static final List<Reg.Handle<LetterSignBlock>> LETTER_SIGNS = create();
 
@@ -583,7 +583,8 @@ public final class CursedBlocks {
                                             .requiresCorrectToolForDrops()
                                             .isRedstoneConductor((state, level, pos) -> false)
                                             .isSuffocating((state, level, pos) -> false)
-                                            .isViewBlocking((state, level, pos) -> false)
+                                            .isViewBlocking(
+                                                    (state, level, pos, nearPlaneBox) -> false)
                                             .isValidSpawn((state, level, pos, type) -> false),
                             CursedShieldingGlassItem::new)
                     .afterRegistration(RadiationSystemNT::markRadResistant);
@@ -1463,7 +1464,7 @@ public final class CursedBlocks {
                                     .requiresCorrectToolForDrops()
                                     .isRedstoneConductor(CursedBlocks::never)
                                     .isSuffocating(CursedBlocks::never)
-                                    .isViewBlocking(CursedBlocks::never),
+                                    .isViewBlocking((state, level, pos, nearPlaneBox) -> false),
                     (block, properties) ->
                             new DescBlockItem(block, properties, 2, DescBlockItem.Desc.PLAIN));
 
@@ -1785,13 +1786,13 @@ public final class CursedBlocks {
             p.noOcclusion()
                     .replaceable()
                     .forceSolidOff()
-                    .pushReaction(((PushReaction) (PushReaction.DESTROY)));
+                    .pushReaction(((PushReaction) (PushReaction.POPPED)));
 
         if (kind == CursedWasteContent.Kind.SNOW_BLOCK)
             p.noOcclusion()
                     .replaceable()
                     .forceSolidOff()
-                    .pushReaction(((PushReaction) (PushReaction.DESTROY)))
+                    .pushReaction(((PushReaction) (PushReaction.POPPED)))
                     .isValidSpawn((state, level, pos, type) -> false)
                     .isRedstoneConductor((state, level, pos) -> false);
 
@@ -1927,7 +1928,7 @@ public final class CursedBlocks {
                 .blockItem(
                         id,
                         properties -> new ElevatorFloorBlock(skylift, properties),
-                        () -> elevatorProperties().forceSolidOn())
+                        () -> elevatorProperties())
                 .bakedBy(() -> new ElevatorFloorModel());
     }
 
@@ -2136,7 +2137,7 @@ public final class CursedBlocks {
                 .mapColor(MapColor.METAL)
                 .sound(SoundType.STONE)
                 .requiresCorrectToolForDrops()
-                .pushReaction(((PushReaction) (PushReaction.BLOCK)));
+                .pushReaction(((PushReaction) (PushReaction.IMMOVEABLE)));
     }
 
     private static <B extends Block> Reg.Handle<B> missingSurface(Reg.Handle<B> handle) {
@@ -2157,8 +2158,8 @@ public final class CursedBlocks {
                         .sound(SoundType.STONE)
                         .pushReaction(
                                 solidMaterial
-                                        ? ((PushReaction) (PushReaction.BLOCK))
-                                        : ((PushReaction) (PushReaction.DESTROY)));
+                                        ? ((PushReaction) (PushReaction.IMMOVEABLE))
+                                        : ((PushReaction) (PushReaction.POPPED)));
         return solidMaterial ? properties.forceSolidOn() : properties.forceSolidOff().replaceable();
     }
 

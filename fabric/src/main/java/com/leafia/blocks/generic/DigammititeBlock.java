@@ -21,7 +21,6 @@
 package com.leafia.blocks.generic;
 
 import com.leafia.hazard.CursedDigamma;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -33,17 +32,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public final class DigammititeBlock extends Block {
-    public static final MapCodec<DigammititeBlock> CODEC = simpleCodec(DigammititeBlock::new);
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 5);
 
     public DigammititeBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
-    }
-
-    @Override
-    protected MapCodec<DigammititeBlock> codec() {
-        return CODEC;
     }
 
     @Override

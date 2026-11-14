@@ -3,28 +3,31 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:inverted",
-          "term": {
-            "block": "leafia:apr_component",
-            "condition": "minecraft:block_state_property",
-            "properties": {
-              "variant": "hull_assembled"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:inverted",
+            "term": {
+              "type": "minecraft:match_block",
+              "blocks": "leafia:apr_component",
+              "state": {
+                "variant": "hull_assembled"
+              }
             }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
+              "type": "minecraft:copy_state",
               "block": "leafia:apr_component",
-              "function": "minecraft:copy_state",
               "properties": [
                 "variant"
               ]
@@ -37,29 +40,32 @@
     },
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "block": "leafia:apr_component",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "variant": "hull_assembled"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "leafia:apr_component",
+            "state": {
+              "variant": "hull_assembled"
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:block_state": {
                   "variant": "hull"
                 }
-              },
-              "function": "minecraft:set_components"
+              }
             }
           ],
           "name": "leafia:apr_component"
@@ -69,18 +75,21 @@
     },
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "block": "leafia:apr_component",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "variant": "hull_assembled"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "leafia:apr_component",
+            "state": {
+              "variant": "hull_assembled"
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -91,18 +100,21 @@
     },
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "block": "leafia:apr_component",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "variant": "hull_assembled"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "leafia:apr_component",
+            "state": {
+              "variant": "hull_assembled"
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",

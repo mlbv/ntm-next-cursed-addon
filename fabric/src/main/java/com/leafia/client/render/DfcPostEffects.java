@@ -22,17 +22,17 @@ package com.leafia.client.render;
 
 import com.hbm.config.HbmConfig;
 import com.leafia.blockentity.machine.dfc.DfcContentConfig;
-import com.mojang.blaze3d.GpuFormat;
-import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
-import com.mojang.blaze3d.pipeline.BindGroupLayout;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
-import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Consumer;
@@ -92,8 +92,8 @@ public final class DfcPostEffects {
                             "Cursed nuclear post swap",
                             main.width,
                             main.height,
-                            false,
-                            GpuFormat.RGBA8_UNORM);
+                            GpuFormat.RGBA8_UNORM,
+                            null);
         }
         if (parameters == null)
             parameters =
@@ -123,10 +123,10 @@ public final class DfcPostEffects {
                                 Optional.empty(),
                                 null,
                                 OptionalDouble.empty())) {
-            pass.setPipeline(pipeline);
+            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DfcPostParameters", values);
-            pass.bindTexture(
+            pass.setUniform(
                     "InSampler",
                     input.getColorTextureView(),
                     RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));

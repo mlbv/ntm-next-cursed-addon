@@ -53,9 +53,9 @@ public final class DfcBeamDraw {
                                     (Math.atan2(y, (float) Math.sqrt(x * x + z * z))
                                             * 180
                                             / Math.PI);
-            poses.mulPose((Quaternionfc) Axis.YP.rotationDegrees(180));
-            poses.mulPose((Quaternionfc) Axis.YP.rotationDegrees(yaw));
-            poses.mulPose((Quaternionfc) Axis.XP.rotationDegrees(pitch - 90));
+            poses.rotate((Quaternionfc) Axis.YP.rotationDegrees(180));
+            poses.rotate((Quaternionfc) Axis.YP.rotationDegrees(yaw));
+            poses.rotate((Quaternionfc) Axis.XP.rotationDegrees(pitch - 90));
             var path = new DfcBeamPath();
             path.update(
                     beam.direction().length(),
