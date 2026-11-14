@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "leafia:ore_coal_oil",
+  "step": "underground_ores"
+}

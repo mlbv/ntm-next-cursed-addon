@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:fullerene",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:struct_icf_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.icf.desc"
+    },
+    "icon": {
+      "id": "hbm:icf"
+    },
+    "title": {
+      "translate": "advancement.leafia.icf"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

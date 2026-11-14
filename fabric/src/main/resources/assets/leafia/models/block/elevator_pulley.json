@@ -1,0 +1,49 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "blackout": [
+    "Rope"
+  ],
+  "groups": [
+    {
+      "parts": [
+        "Floor"
+      ],
+      "texture": "concrete_ext_machine"
+    },
+    {
+      "parts": [
+        "Inlet"
+      ],
+      "texture": "elevator_cable"
+    },
+    {
+      "parts": [
+        "Motor"
+      ],
+      "texture": "motor"
+    },
+    {
+      "parts": [
+        "Support",
+        "Pulley",
+        "Rope"
+      ],
+      "texture": "support"
+    }
+  ],
+  "gui_light": "side",
+  "model": "leafia:models/leafia/elevators/pulley.obj",
+  "textures": {
+    "all": "leafia:models/leafia/elevator/support",
+    "concrete_ext_machine": "hbm:block/concrete_ext_machine",
+    "elevator_cable": "leafia:models/leafia/elevator/elevator_cable",
+    "motor": "leafia:models/leafia/elevator/motor",
+    "particle": "hbm:block/concrete_ext_machine",
+    "support": "leafia:models/leafia/elevator/support"
+  },
+  "tiled": [
+    "Floor",
+    "Inlet"
+  ]
+}

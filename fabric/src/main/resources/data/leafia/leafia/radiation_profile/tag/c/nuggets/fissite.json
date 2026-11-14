@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 0.10000000149011612,
+    "neutrons": 0.30000000447034836
+  },
+  "targets": "#c:nuggets/fissite"
+}

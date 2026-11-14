@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 6000,
+  "input_items": [
+    {
+      "ingredient": "hbm:icf_component"
+    },
+    {
+      "count": 32,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:plate_dineutronium"
+    },
+    {
+      "count": 32,
+      "ingredient": "hbm:circuit_bismoid"
+    },
+    {
+      "count": 24,
+      "ingredient": "hbm:coil_magnetized_tungsten"
+    },
+    {
+      "count": 2,
+      "ingredient": "hbm:barrel_tcalloy"
+    },
+    {
+      "count": 2,
+      "ingredient": "hbm:barrel_antimatter"
+    },
+    {
+      "ingredient": "leafia:battery_pack_battery_spk"
+    }
+  ],
+  "order": 110398,
+  "output_items": [
+    "leafia:ams_base"
+  ],
+  "power": 100
+}

@@ -1,0 +1,26 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "#c:ores/iron"
+    },
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#hbm:ingots/any_coke",
+          "#hbm:plates/any_coke",
+          "#hbm:gems/any_coke",
+          "#hbm:dusts/any_coke"
+        ]
+      }
+    }
+  ],
+  "order": 768,
+  "output_items": [
+    {
+      "count": 3,
+      "id": "hbm:ingot_steel"
+    }
+  ]
+}

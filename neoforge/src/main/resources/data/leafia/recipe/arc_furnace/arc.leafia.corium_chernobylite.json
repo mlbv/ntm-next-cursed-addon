@@ -1,0 +1,31 @@
+{
+  "type": "hbm:arc_furnace",
+  "input_items": [
+    {
+      "ingredient": "leafia:ore_corium_chernobylite"
+    }
+  ],
+  "order": 19969,
+  "output_materials": [
+    {
+      "amount": 72,
+      "material": "uranium"
+    },
+    {
+      "amount": 72,
+      "material": "zirconium"
+    },
+    {
+      "amount": 72,
+      "material": "silicon"
+    },
+    {
+      "amount": 8,
+      "material": "schrabidium"
+    },
+    {
+      "amount": 162,
+      "material": "corium"
+    }
+  ]
+}

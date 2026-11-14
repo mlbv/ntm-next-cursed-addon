@@ -1,0 +1,15 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "count": 14,
+      "ingredient": "#c:ingots/steel"
+    }
+  ],
+  "order": 110404,
+  "output_items": [
+    "leafia:elevator_buffer"
+  ],
+  "power": 50
+}

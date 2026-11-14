@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "D": {
+      "neoforge:ingredient_type": "hbm:matchers",
+      "base": "hbm:fluid_pipe",
+      "predicates": {
+        "leafia:ff_pipe_selection": {}
+      }
+    }
+  },
+  "pattern": [
+    "DDD"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "style": "0"
+      }
+    },
+    "count": 3,
+    "id": "leafia:ff_duct"
+  }
+}

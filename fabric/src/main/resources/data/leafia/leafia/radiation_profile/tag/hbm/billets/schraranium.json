@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 0.75
+  },
+  "targets": "#hbm:billets/schraranium"
+}

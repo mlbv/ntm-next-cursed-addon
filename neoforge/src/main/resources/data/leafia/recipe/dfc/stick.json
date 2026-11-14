@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "order": 2816,
+  "output_items": [
+    "minecraft:oak_log"
+  ],
+  "required_flux": 120000000
+}

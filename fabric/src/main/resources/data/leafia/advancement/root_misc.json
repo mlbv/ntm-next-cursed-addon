@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:crafting_table"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "hbm:block/brick_base",
+    "description": {
+      "translate": "advancement.leafia.root_misc.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "hbm:key_red"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancement.leafia.root_misc"
+    }
+  },
+  "rewards": {
+    "experience": 7
+  }
+}

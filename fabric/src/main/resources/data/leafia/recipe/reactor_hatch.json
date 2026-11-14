@@ -1,0 +1,15 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:reactor_hatch_alt"
+  ],
+  "result": {
+    "id": "leafia:reactor_hatch"
+  }
+}

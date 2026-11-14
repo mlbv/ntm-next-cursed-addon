@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "down=false,up=false,north=false,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_0"
+    },
+    "down=false,up=false,north=false,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_32"
+    },
+    "down=false,up=false,north=false,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_16"
+    },
+    "down=false,up=false,north=false,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_48"
+    },
+    "down=false,up=false,north=false,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_8"
+    },
+    "down=false,up=false,north=false,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_40"
+    },
+    "down=false,up=false,north=false,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_24"
+    },
+    "down=false,up=false,north=false,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_56"
+    },
+    "down=false,up=false,north=true,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_4"
+    },
+    "down=false,up=false,north=true,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_36"
+    },
+    "down=false,up=false,north=true,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_20"
+    },
+    "down=false,up=false,north=true,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_52"
+    },
+    "down=false,up=false,north=true,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_12"
+    },
+    "down=false,up=false,north=true,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_44"
+    },
+    "down=false,up=false,north=true,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_28"
+    },
+    "down=false,up=false,north=true,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_60"
+    },
+    "down=false,up=true,north=false,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_2"
+    },
+    "down=false,up=true,north=false,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_34"
+    },
+    "down=false,up=true,north=false,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_18"
+    },
+    "down=false,up=true,north=false,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_50"
+    },
+    "down=false,up=true,north=false,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_10"
+    },
+    "down=false,up=true,north=false,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_42"
+    },
+    "down=false,up=true,north=false,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_26"
+    },
+    "down=false,up=true,north=false,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_58"
+    },
+    "down=false,up=true,north=true,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_6"
+    },
+    "down=false,up=true,north=true,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_38"
+    },
+    "down=false,up=true,north=true,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_22"
+    },
+    "down=false,up=true,north=true,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_54"
+    },
+    "down=false,up=true,north=true,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_14"
+    },
+    "down=false,up=true,north=true,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_46"
+    },
+    "down=false,up=true,north=true,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_30"
+    },
+    "down=false,up=true,north=true,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_62"
+    },
+    "down=true,up=false,north=false,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_1"
+    },
+    "down=true,up=false,north=false,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_33"
+    },
+    "down=true,up=false,north=false,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_17"
+    },
+    "down=true,up=false,north=false,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_49"
+    },
+    "down=true,up=false,north=false,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_9"
+    },
+    "down=true,up=false,north=false,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_41"
+    },
+    "down=true,up=false,north=false,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_25"
+    },
+    "down=true,up=false,north=false,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_57"
+    },
+    "down=true,up=false,north=true,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_5"
+    },
+    "down=true,up=false,north=true,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_37"
+    },
+    "down=true,up=false,north=true,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_21"
+    },
+    "down=true,up=false,north=true,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_53"
+    },
+    "down=true,up=false,north=true,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_13"
+    },
+    "down=true,up=false,north=true,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_45"
+    },
+    "down=true,up=false,north=true,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_29"
+    },
+    "down=true,up=false,north=true,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_61"
+    },
+    "down=true,up=true,north=false,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_3"
+    },
+    "down=true,up=true,north=false,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_35"
+    },
+    "down=true,up=true,north=false,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_19"
+    },
+    "down=true,up=true,north=false,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_51"
+    },
+    "down=true,up=true,north=false,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_11"
+    },
+    "down=true,up=true,north=false,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_43"
+    },
+    "down=true,up=true,north=false,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_27"
+    },
+    "down=true,up=true,north=false,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_59"
+    },
+    "down=true,up=true,north=true,south=false,west=false,east=false": {
+      "model": "leafia:block/spk_cable_7"
+    },
+    "down=true,up=true,north=true,south=false,west=false,east=true": {
+      "model": "leafia:block/spk_cable_39"
+    },
+    "down=true,up=true,north=true,south=false,west=true,east=false": {
+      "model": "leafia:block/spk_cable_23"
+    },
+    "down=true,up=true,north=true,south=false,west=true,east=true": {
+      "model": "leafia:block/spk_cable_55"
+    },
+    "down=true,up=true,north=true,south=true,west=false,east=false": {
+      "model": "leafia:block/spk_cable_15"
+    },
+    "down=true,up=true,north=true,south=true,west=false,east=true": {
+      "model": "leafia:block/spk_cable_47"
+    },
+    "down=true,up=true,north=true,south=true,west=true,east=false": {
+      "model": "leafia:block/spk_cable_31"
+    },
+    "down=true,up=true,north=true,south=true,west=true,east=true": {
+      "model": "leafia:block/spk_cable_63"
+    }
+  }
+}

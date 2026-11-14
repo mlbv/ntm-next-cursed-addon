@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "C": "#hbm:shells/steel",
+    "R": "hbm:rbmk_blank",
+    "Z": "#c:nuggets/zirconium"
+  },
+  "pattern": [
+    "ZCZ",
+    "ZRZ",
+    "ZCZ"
+  ],
+  "result": {
+    "id": "leafia:rbmk_rod_realersim"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 3.125
+  },
+  "targets": "#hbm:billets/plutonium_rg"
+}

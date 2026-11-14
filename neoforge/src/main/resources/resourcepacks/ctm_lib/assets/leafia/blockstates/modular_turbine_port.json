@@ -1,0 +1,39 @@
+{
+  "neoforge:definition_type": "hbm:ctm",
+  "connect_to": [
+    "leafia:modular_turbine_port",
+    "leafia:deco_turbine"
+  ],
+  "ctm_textures": {
+    "leafia:block/building/modular_turbine": "leafia:block/ctm_lib/building/modular_turbine",
+    "leafia:block/building/modular_turbine_connector": "leafia:block/ctm_lib/building/modular_turbine_connector",
+    "leafia:block/building/modular_turbine_port": "leafia:block/ctm_lib/building/modular_turbine_port"
+  },
+  "variants": {
+    "facing=down": {
+      "model": "leafia:block/modular_turbine_port",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "leafia:block/modular_turbine_port",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "leafia:block/modular_turbine_port",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "leafia:block/modular_turbine_port",
+      "x": 270
+    },
+    "facing=up": {
+      "model": "leafia:block/modular_turbine_port"
+    },
+    "facing=west": {
+      "model": "leafia:block/modular_turbine_port",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

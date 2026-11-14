@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 3.0000001192092896,
+    "neutrons": 9.000000357627869
+  },
+  "targets": "#c:tiny_dusts/fissium"
+}

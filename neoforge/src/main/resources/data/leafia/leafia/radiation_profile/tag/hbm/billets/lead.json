@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 1.53125
+    }
+  ],
+  "targets": "#hbm:billets/lead"
+}

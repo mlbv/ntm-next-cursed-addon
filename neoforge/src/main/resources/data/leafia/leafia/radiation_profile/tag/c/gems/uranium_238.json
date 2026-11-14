@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 0.25,
+    "radon": 0.1
+  },
+  "targets": "#c:gems/uranium_238"
+}

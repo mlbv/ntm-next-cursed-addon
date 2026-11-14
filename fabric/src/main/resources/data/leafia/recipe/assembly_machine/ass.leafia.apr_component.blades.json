@@ -1,0 +1,36 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "ingredient": "#hbm:plates_welded/any_resistant_alloy"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:bolts/tungsten"
+    },
+    {
+      "ingredient": "#hbm:plates/any_ultra_alloy"
+    },
+    {
+      "ingredient": {
+        "fabric:type": "hbm:fluid_content",
+        "amount": 1000,
+        "fluid": "hbm:lubricant"
+      }
+    }
+  ],
+  "order": 110391,
+  "output_items": [
+    {
+      "components": {
+        "minecraft:block_state": {
+          "variant": "blades"
+        }
+      },
+      "count": 8,
+      "id": "leafia:apr_component"
+    }
+  ],
+  "power": 100
+}

@@ -1,0 +1,13 @@
+{
+  "fusion": {
+    "type": "connecting",
+    "connections": {
+      "type": "match_block",
+      "blocks": [
+        "leafia:slop_reactor_casing",
+        "leafia:slop_reactor"
+      ]
+    },
+    "layout": "full"
+  }
+}

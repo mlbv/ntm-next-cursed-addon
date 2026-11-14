@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.024
+    }
+  ],
+  "targets": "#hbm:plates_welded/osmiridium"
+}

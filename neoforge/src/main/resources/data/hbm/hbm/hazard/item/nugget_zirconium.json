@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "type": "leafia:sharp",
+      "level": 10.0
+    }
+  ],
+  "targets": "hbm:nugget_zirconium"
+}

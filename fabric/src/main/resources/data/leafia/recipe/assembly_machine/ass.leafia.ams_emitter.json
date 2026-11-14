@@ -1,0 +1,53 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 6000,
+  "input_items": [
+    {
+      "count": 16,
+      "ingredient": "leafia:component_emitter"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 32,
+      "ingredient": "hbm:plate_dineutronium"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:circuit_bismoid"
+    },
+    {
+      "count": 3,
+      "ingredient": "hbm:entanglement_kit"
+    },
+    {
+      "ingredient": "hbm:crystal_horn"
+    },
+    {
+      "ingredient": "hbm:struct_icf_core"
+    }
+  ],
+  "order": 110397,
+  "output_items": [
+    "leafia:ams_emitter"
+  ],
+  "power": 100
+}

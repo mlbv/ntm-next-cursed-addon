@@ -1,0 +1,3 @@
+Zetalite and Nuclium artwork
+
+resources/ingots/nc279.png, resources/powders/nc279.png, resources/billets/nc279.png, pellet_rtg_nc279.png and resources/ores/corium/zetalite.png are copied verbatim from NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339, assets/leafia/textures/items/ and assets/leafia/textures/blocks/. Retain the upstream project authorship and licence notices.

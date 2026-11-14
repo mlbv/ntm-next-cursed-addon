@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 75.00000298023224,
+    "gamma": 21.000000834465027
+  },
+  "targets": "#c:tiny_dusts/nc279"
+}

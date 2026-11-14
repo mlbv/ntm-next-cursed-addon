@@ -1,0 +1,19 @@
+{
+  "type": "liquid",
+  "color": "#8baf2d",
+  "flags": [
+    "viscous"
+  ],
+  "nfpa": {
+    "flame": 99999999,
+    "health": 9999999,
+    "react": 9999999
+  },
+  "symbol": "RADIATION",
+  "temperature": 20,
+  "traits": {
+    "ventradiation": {
+      "rad_per_mb": 20.0
+    }
+  }
+}

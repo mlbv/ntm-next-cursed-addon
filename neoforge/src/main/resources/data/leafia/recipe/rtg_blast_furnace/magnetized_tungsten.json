@@ -1,0 +1,23 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/tungsten",
+          "#c:plates/tungsten",
+          "#c:gems/tungsten",
+          "#c:dusts/tungsten"
+        ]
+      }
+    },
+    {
+      "ingredient": "#c:nuggets/schrabidium"
+    }
+  ],
+  "order": 2304,
+  "output_items": [
+    "hbm:ingot_magnetized_tungsten"
+  ]
+}

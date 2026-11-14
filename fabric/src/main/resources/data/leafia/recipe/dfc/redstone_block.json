@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:storage_blocks/redstone"
+    }
+  ],
+  "order": 768,
+  "output_items": [
+    "hbm:bottle_mercury"
+  ],
+  "required_flux": 200000
+}

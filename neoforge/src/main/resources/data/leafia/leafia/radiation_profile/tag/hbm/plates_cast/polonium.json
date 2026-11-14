@@ -1,0 +1,7 @@
+{
+  "base_tag": "hbm:plates_cast/polonium_210",
+  "radiation": {
+    "alpha": 225.0
+  },
+  "targets": "#hbm:plates_cast/polonium"
+}

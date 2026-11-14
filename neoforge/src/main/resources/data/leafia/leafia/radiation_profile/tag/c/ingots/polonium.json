@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:ingots/polonium_210",
+  "radiation": {
+    "alpha": 75.0
+  },
+  "targets": "#c:ingots/polonium"
+}

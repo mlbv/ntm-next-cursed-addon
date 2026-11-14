@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 16.5
+  },
+  "targets": "#hbm:plates_welded/technetium_99"
+}

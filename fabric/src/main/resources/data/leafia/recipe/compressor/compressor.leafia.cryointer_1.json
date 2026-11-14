@@ -1,0 +1,18 @@
+{
+  "type": "hbm:compressor",
+  "duration": 50,
+  "input_fluids": [
+    {
+      "type": "leafia:cryointer",
+      "amount": 1000,
+      "pressure": 1
+    }
+  ],
+  "order": 1026,
+  "output_fluids": [
+    {
+      "type": "hbm:cryogel",
+      "amount": 1000
+    }
+  ]
+}

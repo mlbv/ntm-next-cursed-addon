@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_dfc"
+    }
+  ],
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "G": "hbm:reinforced_glass",
+    "J": "hbm:rune_jera",
+    "P": "hbm:plate_dineutronium",
+    "S": "#hbm:shells/aluminum",
+    "T": "hbm:rune_thurisaz"
+  },
+  "pattern": [
+    "PTP",
+    "GSG",
+    "PJP"
+  ],
+  "result": {
+    "id": "leafia:ams_focus_blank"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 60.00000178813934,
+    "gamma": 120.00000357627869,
+    "xray": 60.00000178813934
+  },
+  "targets": "#hbm:plates_welded/cobalt_60"
+}

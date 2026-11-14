@@ -1,0 +1,15 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "model": "leafia:models/leafia/lftr/vacuum_distill.obj",
+  "skins": {
+    "all": [
+      "Model"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/leafia/lftr/vacuum_distill",
+    "particle": "leafia:models/leafia/lftr/vacuum_distill"
+  }
+}

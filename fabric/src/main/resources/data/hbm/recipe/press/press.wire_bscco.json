@@ -1,0 +1,16 @@
+{
+  "type": "hbm:press",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/bscco"
+    }
+  ],
+  "order": 9728,
+  "output_items": [
+    {
+      "count": 8,
+      "id": "leafia:wire_fine_bscco"
+    }
+  ],
+  "stamp": "wire"
+}

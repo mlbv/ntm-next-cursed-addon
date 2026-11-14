@@ -1,0 +1,73 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Leafia
+ * SPDX-FileCopyrightText: 2026 movblock <admin@movblock.mov>
+ * SPDX-License-Identifier: LicenseRef-PolyForm-Shield-1.0.0
+ *
+ * Copyright (C) 2026 movblock. All rights reserved.
+ * Copyright (C) 2026 Leafia. All rights reserved.
+ *
+ * Licensed under the PolyForm Shield License 1.0.0.
+ * You may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://polyformproject.org/licenses/shield/1.0.0/
+ *
+ * or in the LICENSE file in this repository.
+ *
+ * Required Notice: Copyright 2026 Leafia (https://github.com/ntmleafia)
+ * Required Notice: Copyright 2026 movblock <admin@movblock.mov> (https://github.com/mlbv)
+ */
+
+package com.leafia.blockentity.network;
+
+import com.leafia.blocks.CursedBlockEntities;
+import com.leafia.blocks.network.ControlTorchBlock;
+import com.leafia.control.ControlEvent;
+import com.leafia.control.ControlEvents;
+import com.leafia.control.ControlProvider;
+import com.leafia.control.types.DataValue;
+import com.leafia.control.types.DataValueBoolean;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class ControlTorchBlockEntity extends BlockEntity implements ControlProvider {
+    public ControlTorchBlockEntity(BlockPos pos, BlockState state) {
+        super(CursedBlockEntities.CONTROL_TORCH.get(), pos, state);
+    }
+
+    @Override
+    public List<String> getInEvents() {
+        return List.of("torch_set_state");
+    }
+
+    @Override
+    public Map<String, DataValue> getQueryData() {
+        return Map.of(
+                "isOn", new DataValueBoolean(getBlockState().getValue(ControlTorchBlock.LIT)));
+    }
+
+    @Override
+    public void receiveEvent(BlockPos from, ControlEvent event) {
+        if (!event.name.equals("torch_set_state")) return;
+        boolean on = event.get(ControlEvents.TORCH_IS_ON).value() >= 1F;
+        BlockState state = getBlockState();
+        if (on == state.getValue(ControlTorchBlock.LIT)) return;
+        level.setBlock(worldPosition, state.setValue(ControlTorchBlock.LIT, on), Block.UPDATE_ALL);
+        ((ControlTorchBlock) state.getBlock()).notifyOutputs(level, worldPosition);
+    }
+
+    @Override
+    public BlockPos getControlPos() {
+        return worldPosition;
+    }
+
+    @Override
+    public Level getControlWorld() {
+        return level;
+    }
+}

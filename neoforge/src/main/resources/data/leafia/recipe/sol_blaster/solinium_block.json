@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#c:storage_blocks/solinium"
+    }
+  ],
+  "order": 768,
+  "output_items": [
+    "hbm:ingot_euphemium"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "Base",
+    "Frame",
+    "ContainmentInside",
+    "Hemisphere",
+    "Tower",
+    "Cover1",
+    "Charge1",
+    "Charge2",
+    "Charge3",
+    "Charge4",
+    "Stain",
+    "SolidBlack",
+    "Door",
+    "DoorAlt",
+    "Handle",
+    "Cover4",
+    "Cover3",
+    "Cover2"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/solblaster.obj",
+  "skins": {
+    "all": [
+      "Containment"
+    ]
+  },
+  "textures": {
+    "all": "hbm:block/brick_concrete",
+    "particle": "hbm:block/brick_concrete"
+  },
+  "tiled": [
+    "Containment"
+  ]
+}

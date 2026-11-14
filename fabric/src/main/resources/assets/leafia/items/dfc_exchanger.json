@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:dfc_component",
+    "base": "leafia:item/dfc_exchanger_base"
+  }
+}

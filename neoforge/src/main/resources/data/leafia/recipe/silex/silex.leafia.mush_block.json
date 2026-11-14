@@ -1,0 +1,40 @@
+{
+  "type": "hbm:silex",
+  "fluid_consumed": 640,
+  "fluid_produced": 100,
+  "input_items": [
+    {
+      "ingredient": "hbm:mush_block"
+    }
+  ],
+  "laser_strength": "drx",
+  "order": 75778,
+  "output_items": [
+    [
+      {
+        "data": {
+          "id": "hbm:biomass_compressed"
+        },
+        "weight": 110
+      },
+      {
+        "data": {
+          "id": "hbm:mush"
+        },
+        "weight": 80
+      },
+      {
+        "data": {
+          "id": "hbm:powder_poison"
+        },
+        "weight": 9
+      },
+      {
+        "data": {
+          "id": "hbm:egg_balefire_shard"
+        },
+        "weight": 1
+      }
+    ]
+  ]
+}

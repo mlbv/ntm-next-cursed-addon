@@ -1,0 +1,22 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "double_sided": [
+    "Condenser"
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Fan1",
+    "Fan2"
+  ],
+  "model": "hbm:models/machines/condenser.obj",
+  "skins": {
+    "all": [
+      "Condenser"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/leafia/lftr/condenser",
+    "particle": "leafia:models/leafia/lftr/condenser"
+  }
+}

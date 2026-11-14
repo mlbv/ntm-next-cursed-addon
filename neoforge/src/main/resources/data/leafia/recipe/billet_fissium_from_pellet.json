@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:pellet_rtg_fissium"
+  ],
+  "input_state": {
+    "0": {
+      "preserve": "remainder"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "leafia:billet_fissium"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "hbm:root",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "fatal": false,
+        "level": {
+          "min": 200.0
+        }
+      },
+      "trigger": "hbm:radiation"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.radPoison.desc"
+    },
+    "icon": {
+      "id": "hbm:pellet_charged"
+    },
+    "title": {
+      "translate": "achievement.radPoison"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "rewards": {
+    "experience": 17
+  }
+}

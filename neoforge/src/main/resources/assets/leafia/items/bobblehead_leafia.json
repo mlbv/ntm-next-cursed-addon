@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "hbm:bobble",
+    "base": "leafia:item/bobblehead_leafia_base"
+  }
+}

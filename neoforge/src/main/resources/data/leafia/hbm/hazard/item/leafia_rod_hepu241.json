@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "type": "leafia:beta",
+      "level": 6.25
+    },
+    {
+      "type": "leafia:xray",
+      "level": 6.25
+    },
+    {
+      "type": "leafia:neutrons",
+      "level": 0.0
+    }
+  ],
+  "targets": "leafia:leafia_rod_hepu241"
+}

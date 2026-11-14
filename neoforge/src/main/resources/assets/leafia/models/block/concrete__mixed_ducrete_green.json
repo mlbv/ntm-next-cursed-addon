@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "leafia:block/building/mixed/concrete__mixed_ducrete_green_top",
+    "east": "leafia:block/building/mixed/concrete__mixed_ducrete_green_left",
+    "north": "leafia:block/building/mixed/ducrete_brick",
+    "particle": "leafia:block/building/mixed/ducrete_brick",
+    "south": "leafia:block/building/mixed/concrete_green",
+    "up": "leafia:block/building/mixed/concrete__mixed_ducrete_green_bottom",
+    "west": "leafia:block/building/mixed/concrete__mixed_ducrete_green_right"
+  }
+}

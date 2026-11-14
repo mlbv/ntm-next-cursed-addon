@@ -1,0 +1,15 @@
+{
+  "neoforge:definition_type": "hbm:ctm",
+  "connect_to": [
+    "leafia:deco_turbine",
+    "leafia:modular_turbine_port"
+  ],
+  "ctm_textures": {
+    "leafia:block/building/modular_turbine": "leafia:block/ctm_lib/building/modular_turbine"
+  },
+  "variants": {
+    "": {
+      "model": "leafia:block/deco_turbine"
+    }
+  }
+}

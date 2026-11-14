@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=east,lit=false": {
+      "model": "leafia:block/control_torch_unlit_wall_unlit"
+    },
+    "facing=east,lit=true": {
+      "model": "leafia:block/control_torch_unlit_wall_lit"
+    },
+    "facing=north,lit=false": {
+      "model": "leafia:block/control_torch_unlit_wall_unlit",
+      "y": 270
+    },
+    "facing=north,lit=true": {
+      "model": "leafia:block/control_torch_unlit_wall_lit",
+      "y": 270
+    },
+    "facing=south,lit=false": {
+      "model": "leafia:block/control_torch_unlit_wall_unlit",
+      "y": 90
+    },
+    "facing=south,lit=true": {
+      "model": "leafia:block/control_torch_unlit_wall_lit",
+      "y": 90
+    },
+    "facing=up,lit=false": {
+      "model": "leafia:block/control_torch_unlit_unlit"
+    },
+    "facing=up,lit=true": {
+      "model": "leafia:block/control_torch_unlit_lit"
+    },
+    "facing=west,lit=false": {
+      "model": "leafia:block/control_torch_unlit_wall_unlit",
+      "y": 180
+    },
+    "facing=west,lit=true": {
+      "model": "leafia:block/control_torch_unlit_wall_lit",
+      "y": 180
+    }
+  }
+}

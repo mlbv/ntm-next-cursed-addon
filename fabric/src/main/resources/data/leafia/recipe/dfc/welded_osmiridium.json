@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "leafia:block_welded_osmiridium"
+    }
+  ],
+  "order": 6400,
+  "output_items": [
+    "leafia:block_xanaxium"
+  ],
+  "required_flux": 20000000000
+}

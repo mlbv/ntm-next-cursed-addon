@@ -1,0 +1,7 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 7.5
+  },
+  "targets": "#c:raw_materials/plutonium"
+}

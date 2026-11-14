@@ -1,0 +1,27 @@
+{
+  "type": "liquid",
+  "color": "#92cabe",
+  "nfpa": {
+    "flame": 0,
+    "health": 2,
+    "react": 0
+  },
+  "symbol": "CRYOGENIC",
+  "temperature": -90,
+  "traits": {
+    "heatable": {
+      "efficiency": {
+        "BOILER": 1.0,
+        "PA": 2.5
+      },
+      "steps": [
+        {
+          "amount_produced": 1,
+          "amount_req": 1,
+          "heat_req": 750,
+          "produces": "hbm:coolant"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 750.0,
+    "gamma": 210.0
+  },
+  "targets": "#hbm:plates_cast/nc279"
+}

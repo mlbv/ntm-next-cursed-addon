@@ -1,0 +1,19 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "lever"
+  ],
+  "model": "leafia:models/bm_box_lever.obj",
+  "offset_x": -0.5,
+  "skins": {
+    "all": [
+      "box"
+    ]
+  },
+  "textures": {
+    "all": "leafia:block/models/turrets/bm_box_lever",
+    "particle": "leafia:block/models/turrets/bm_box_lever"
+  }
+}

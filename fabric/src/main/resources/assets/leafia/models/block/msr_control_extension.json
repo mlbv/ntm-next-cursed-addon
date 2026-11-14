@@ -1,0 +1,21 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "model": "leafia:models/block/msr_control_extension.obj",
+  "offset_x": -0.5,
+  "offset_z": -0.5,
+  "skins": {
+    "all": [
+      "Side"
+    ],
+    "end": [
+      "Top"
+    ]
+  },
+  "textures": {
+    "all": "leafia:block/leafia/msr/msr_control_extension",
+    "end": "leafia:block/leafia/msr/msr_control_top",
+    "particle": "leafia:block/leafia/msr/msr_control_extension"
+  }
+}

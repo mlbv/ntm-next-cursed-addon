@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 0.05
+  },
+  "targets": "#hbm:billets/thorium"
+}

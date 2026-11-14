@@ -1,0 +1,25 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "ingredient": "#hbm:plates_welded/any_resistant_alloy"
+    },
+    {
+      "ingredient": "#c:ingots/tungsten_carbide"
+    }
+  ],
+  "order": 110389,
+  "output_items": [
+    {
+      "components": {
+        "minecraft:block_state": {
+          "variant": "plating_dark"
+        }
+      },
+      "count": 4,
+      "id": "leafia:apr_component"
+    }
+  ],
+  "power": 100
+}

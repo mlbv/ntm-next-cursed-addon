@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 90.0
+  },
+  "targets": "#hbm:plates_cast/actinium_227"
+}

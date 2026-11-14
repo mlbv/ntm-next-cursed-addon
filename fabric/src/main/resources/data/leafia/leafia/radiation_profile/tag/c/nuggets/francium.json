@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 15000.000223517418,
+    "gamma": 140000.00208616257
+  },
+  "targets": "#c:nuggets/francium"
+}

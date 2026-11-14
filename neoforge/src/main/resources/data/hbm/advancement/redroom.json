@@ -1,0 +1,25 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "impossible": {
+      "trigger": "hbm:room_opened"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.redRoom.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:key_red"
+    },
+    "title": {
+      "translate": "achievement.redRoom"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

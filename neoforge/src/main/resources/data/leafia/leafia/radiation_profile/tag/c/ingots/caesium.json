@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 5.0
+    }
+  ],
+  "targets": "#c:ingots/caesium"
+}

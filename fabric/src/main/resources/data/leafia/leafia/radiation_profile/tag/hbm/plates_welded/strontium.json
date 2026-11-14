@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 1.5
+    }
+  ],
+  "targets": "#hbm:plates_welded/strontium"
+}

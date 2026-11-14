@@ -1,0 +1,9 @@
+{
+  "radiation": {
+    "beta": 18.75,
+    "gamma": 7.5,
+    "neutrons": 3.75,
+    "xray": 18.75
+  },
+  "targets": "hbm:nuclear_waste_vitrified_tiny"
+}

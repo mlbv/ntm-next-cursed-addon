@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 9.0
+  },
+  "targets": "#c:ingots/americium_rg"
+}

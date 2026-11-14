@@ -1,0 +1,15 @@
+{
+  "type": "hbm:centrifuge",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "leafia:dna_eevee"
+    }
+  ],
+  "order": 3,
+  "output_items": [
+    "leafia:dna_felid",
+    "leafia:dna_canid"
+  ],
+  "power": 200
+}

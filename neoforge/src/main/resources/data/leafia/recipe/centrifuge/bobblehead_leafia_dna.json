@@ -1,0 +1,16 @@
+{
+  "type": "hbm:centrifuge",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "leafia:bobblehead_leafia"
+    }
+  ],
+  "order": 2,
+  "output_items": [
+    "leafia:dna_eevee",
+    "hbm:waste_leaves",
+    "hbm:plant_item_mustardwillow"
+  ],
+  "power": 200
+}

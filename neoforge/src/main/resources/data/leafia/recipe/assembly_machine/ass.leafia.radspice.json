@@ -1,0 +1,61 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "icon": {
+    "components": {
+      "hbm:fluid_content": {
+        "type": "leafia:radspice_slop",
+        "amount": 0
+      },
+      "minecraft:custom_model_data": {
+        "colors": [
+          -7622867
+        ]
+      }
+    },
+    "id": "hbm:fluid_icon"
+  },
+  "input_fluids": [
+    {
+      "type": "hbm:slop",
+      "amount": 1000
+    }
+  ],
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/cobalt_60"
+    },
+    {
+      "ingredient": "#c:dusts/strontium_90"
+    },
+    {
+      "ingredient": "#c:dusts/iodine_131"
+    },
+    {
+      "ingredient": "#c:dusts/caesium_137"
+    },
+    {
+      "ingredient": "#c:dusts/xenon_135"
+    },
+    {
+      "ingredient": "#c:dusts/gold_198"
+    },
+    {
+      "ingredient": "#c:dusts/lead_209"
+    },
+    {
+      "ingredient": "#c:dusts/actinium_227"
+    }
+  ],
+  "order": 110378,
+  "output_fluids": [
+    {
+      "type": "leafia:radspice_slop",
+      "amount": 1000
+    }
+  ],
+  "output_items": [
+    "minecraft:dirt"
+  ],
+  "power": 500
+}

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:fissite_shield",
+    "base": "leafia:item/fissite_shield_base"
+  }
+}

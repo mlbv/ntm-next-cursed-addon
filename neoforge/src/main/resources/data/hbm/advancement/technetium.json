@@ -1,0 +1,31 @@
+{
+  "parent": "leafia:genericfuel",
+  "criteria": {
+    "crafting_hbm_nugget_technetium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:nugget_technetium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.technetium.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_tcalloy"
+    },
+    "title": {
+      "translate": "achievement.technetium"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_nugget_technetium"
+    ]
+  ]
+}

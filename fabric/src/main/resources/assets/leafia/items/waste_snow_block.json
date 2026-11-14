@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "block_state_property": "contamination",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_0"
+        },
+        "when": "0"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_1"
+        },
+        "when": "1"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_2"
+        },
+        "when": "2"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_3"
+        },
+        "when": "3"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_4"
+        },
+        "when": "4"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_5"
+        },
+        "when": "5"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:block/waste_snow_block_6"
+        },
+        "when": "6"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "leafia:block/waste_snow_block_0"
+    },
+    "property": "minecraft:block_state"
+  }
+}

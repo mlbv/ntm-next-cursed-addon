@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 3.0
+    }
+  ],
+  "targets": "#c:crystals/potassium"
+}

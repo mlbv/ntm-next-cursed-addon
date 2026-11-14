@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:modular_turbine_component",
+    "base": "leafia:item/modular_turbine_3x3_separator"
+  }
+}

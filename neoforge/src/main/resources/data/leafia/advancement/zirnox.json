@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:centrifuge",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:reactor_zirnox"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.zirnox.desc"
+    },
+    "icon": {
+      "id": "hbm:reactor_zirnox"
+    },
+    "title": {
+      "translate": "advancement.leafia.zirnox"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

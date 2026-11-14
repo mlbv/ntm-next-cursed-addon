@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "predicates": {
+                      "minecraft:enchantments": [
+                        {
+                          "enchantments": "minecraft:silk_touch",
+                          "levels": {
+                            "min": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "block": "leafia:ore_coal_oil",
+                  "function": "minecraft:copy_state",
+                  "properties": [
+                    "burning"
+                  ]
+                }
+              ],
+              "name": "leafia:ore_coal_oil"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "leafia:ore_coal_oil",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "burning": "false"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "max": 3,
+                    "min": 2
+                  },
+                  "function": "minecraft:set_count"
+                },
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "minecraft:coal"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:blocks/ore_coal_oil"
+}

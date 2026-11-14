@@ -1,0 +1,7 @@
+{
+  "absolute_power": 500,
+  "fuel_modifier": 1.15,
+  "heat_modifier": 0.75,
+  "melting_temperature": 600,
+  "power_modifier": 0.8
+}

@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/tungsten"
+    }
+  ],
+  "order": 1024,
+  "output_items": [
+    "hbm:powder_magnetized_tungsten"
+  ],
+  "required_flux": 1000000
+}

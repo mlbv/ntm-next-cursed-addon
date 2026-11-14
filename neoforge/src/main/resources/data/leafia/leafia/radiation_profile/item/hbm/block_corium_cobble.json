@@ -1,0 +1,11 @@
+{
+  "radiation": {
+    "alpha": 30.0,
+    "beta": 30.0,
+    "gamma": 30.0,
+    "neutrons": 50.0,
+    "radon": 50.0,
+    "xray": 30.0
+  },
+  "targets": "hbm:block_corium_cobble"
+}

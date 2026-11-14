@@ -1,0 +1,34 @@
+{
+  "type": "hbm:silex",
+  "fluid_consumed": 1000,
+  "fluid_produced": 1000,
+  "input_items": [
+    {
+      "ingredient": "hbm:egg_balefire"
+    }
+  ],
+  "laser_strength": "drx",
+  "order": 75777,
+  "output_items": [
+    [
+      {
+        "data": {
+          "id": "leafia:powder_nc279"
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "leafia:powder_taintium"
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "hbm:powder_balefire"
+        },
+        "weight": 90
+      }
+    ]
+  ]
+}

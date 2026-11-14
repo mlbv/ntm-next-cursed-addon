@@ -1,0 +1,24 @@
+{
+  "type": "liquid",
+  "color": "#ffa53b",
+  "flags": [
+    "viscous"
+  ],
+  "nfpa": {
+    "flame": 0,
+    "health": 5,
+    "react": 0
+  },
+  "symbol": "NOWATER",
+  "temperature": 2250,
+  "traits": {
+    "aprcoolable": {
+      "conversion": "hbm:cryogel",
+      "in": 1,
+      "out": 1
+    },
+    "dfceff": {
+      "dfc_modifier": 2.0
+    }
+  }
+}

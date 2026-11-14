@@ -1,0 +1,28 @@
+{
+  "parent": "leafia:genericfuel",
+  "criteria": {
+    "event": {
+      "conditions": {
+        "kind": "openpwr"
+      },
+      "trigger": "leafia:pwr_event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.openpwr.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "leafia:lwr_terminal"
+    },
+    "title": {
+      "translate": "advancement.leafia.openpwr"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 100,
+  "input_fluids": [
+    {
+      "type": "hbm:perfluoromethyl_cold",
+      "amount": 2000
+    }
+  ],
+  "input_items": [
+    {
+      "count": 32,
+      "ingredient": "#c:ingots/saturnite"
+    },
+    {
+      "count": 16,
+      "ingredient": "#hbm:ingots/any_hard_plastic"
+    }
+  ],
+  "order": 22020,
+  "output_fluids": [
+    {
+      "type": "hbm:perfluoromethyl",
+      "amount": 2000
+    }
+  ],
+  "output_items": [
+    "leafia:battery_pack_battery_saturnite"
+  ],
+  "power": 35000
+}

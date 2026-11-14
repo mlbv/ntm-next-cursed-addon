@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:plates_welded/any_resistant_alloy"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:circuit_basic"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:glass_panes"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:bolts/tungsten"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:motor"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "ingredient": "#c:ingots/tungsten_carbide"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:dyes/gray"
+    }
+  ],
+  "order": 110393,
+  "output_items": [
+    "leafia:apr_core"
+  ],
+  "power": 100
+}

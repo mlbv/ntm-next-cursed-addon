@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 2.625
+    }
+  ],
+  "targets": "#c:dusts/beryllium"
+}

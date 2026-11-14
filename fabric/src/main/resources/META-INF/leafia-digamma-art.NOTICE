@@ -1,0 +1,7 @@
+Digammitite source assets and derived textures
+
+Original Sellafield slaked sprites are consumed from NTM-Cursed-Addon (7fe03514ea8ed88af60071e825338487d2c95339), assets/leafia/textures/blocks/sellafield_slaked{,_1,_3}.png, matching decoded pixels from HBM's Nuclear Tech CE (aa5edd13906a4a74ba0cb8e7d3a29f1c31ba839f), assets/hbm/textures/blocks/. Powder art is copied verbatim from NTM-Cursed-Addon, assets/leafia/textures/items/resources/powders/digammitite{,_tiny}.png.
+
+DigammititeTextures derives the level surfaces with the original DigammititeBlock palette transformation and CE RGBMutatorInterpolatedComponentRemap. Retain the upstream projects' authorship and licence notices.
+
+Dineutron capsule art is copied verbatim from NTM-Cursed-Addon, assets/leafia/textures/items/particle_dineutron.png.

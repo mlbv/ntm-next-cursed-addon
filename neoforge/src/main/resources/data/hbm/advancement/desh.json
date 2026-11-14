@@ -1,0 +1,31 @@
+{
+  "parent": "leafia:zirnox",
+  "criteria": {
+    "crafting_hbm_ingot_desh": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:ingot_desh"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.desh.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_desh"
+    },
+    "title": {
+      "translate": "achievement.desh"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_ingot_desh"
+    ]
+  ]
+}

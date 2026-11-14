@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 4.0
+    }
+  ],
+  "targets": "#c:dusts/rubidium"
+}

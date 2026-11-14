@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,skin=balefire": {
+      "model": "leafia:block/ams_limiter_balefire"
+    },
+    "facing=east,skin=destroyed": {
+      "model": "leafia:block/ams_limiter_destroyed"
+    },
+    "facing=east,skin=normal": {
+      "model": "leafia:block/ams_limiter"
+    },
+    "facing=north,skin=balefire": {
+      "model": "leafia:block/ams_limiter_balefire",
+      "y": 270
+    },
+    "facing=north,skin=destroyed": {
+      "model": "leafia:block/ams_limiter_destroyed",
+      "y": 270
+    },
+    "facing=north,skin=normal": {
+      "model": "leafia:block/ams_limiter",
+      "y": 270
+    },
+    "facing=south,skin=balefire": {
+      "model": "leafia:block/ams_limiter_balefire",
+      "y": 90
+    },
+    "facing=south,skin=destroyed": {
+      "model": "leafia:block/ams_limiter_destroyed",
+      "y": 90
+    },
+    "facing=south,skin=normal": {
+      "model": "leafia:block/ams_limiter",
+      "y": 90
+    },
+    "facing=west,skin=balefire": {
+      "model": "leafia:block/ams_limiter_balefire",
+      "y": 180
+    },
+    "facing=west,skin=destroyed": {
+      "model": "leafia:block/ams_limiter_destroyed",
+      "y": 180
+    },
+    "facing=west,skin=normal": {
+      "model": "leafia:block/ams_limiter",
+      "y": 180
+    }
+  }
+}

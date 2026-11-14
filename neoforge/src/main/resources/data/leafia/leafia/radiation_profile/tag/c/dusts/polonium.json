@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:dusts/polonium_210",
+  "radiation": {
+    "alpha": 225.0
+  },
+  "targets": "#c:dusts/polonium"
+}

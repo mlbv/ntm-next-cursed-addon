@@ -1,0 +1,32 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "crafting_hbm_canned_conserve_5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:canned_slime"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.c20_5.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:achievement_icon_questionmark"
+    },
+    "title": {
+      "translate": "achievement.c20_5"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_canned_conserve_5"
+    ]
+  ]
+}

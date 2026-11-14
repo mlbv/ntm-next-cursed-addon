@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 4.75
+  },
+  "targets": "#hbm:billets/americium_242"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "C": "leafia:grenade_cloud",
+    "E": "hbm:powder_magic",
+    "S": "hbm:powder_spark_mix"
+  },
+  "pattern": [
+    " S ",
+    "ECE",
+    " E "
+  ],
+  "result": {
+    "id": "leafia:grenade_pink_cloud"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "double_sided": [
+    "Tube9.001"
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Shaft",
+    "Block2_3",
+    "Tube2",
+    "Tube5",
+    "Block5",
+    "Block7",
+    "Block9",
+    "Tube7",
+    "Tube9",
+    "Tube7.001",
+    "Tube5.001",
+    "Tube3.001",
+    "Tube2.001",
+    "Core",
+    "Blades"
+  ],
+  "model": "leafia:models/modular_turbines/export.obj",
+  "skins": {
+    "all": [
+      "Tube9.001"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/modular_turbines/texture0",
+    "particle": "leafia:_integrated/machines/modular_turbines/texture0"
+  }
+}

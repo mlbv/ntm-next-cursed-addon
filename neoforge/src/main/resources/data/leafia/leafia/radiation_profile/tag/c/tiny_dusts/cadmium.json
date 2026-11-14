@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 4.125000014901161
+    }
+  ],
+  "targets": "#c:tiny_dusts/cadmium"
+}

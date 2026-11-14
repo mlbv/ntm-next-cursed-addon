@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:fuel_native",
+    "base": "leafia:item/leafia_rod_lesa326",
+    "casing": "leafia:item/leafia_rod_lesa326"
+  }
+}

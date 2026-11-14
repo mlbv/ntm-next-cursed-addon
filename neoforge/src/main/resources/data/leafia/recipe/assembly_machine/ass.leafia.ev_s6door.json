@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 40,
+  "input_items": [
+    {
+      "ingredient": "#hbm:plates_welded/steel"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:plates/steel"
+    }
+  ],
+  "order": 110409,
+  "output_items": [
+    "leafia:ev_s6door"
+  ],
+  "power": 50
+}

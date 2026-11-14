@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "connected": "leafia:block/ctm_lib/modular_turbine_ctm",
+    "particle": "leafia:block/building/modular_turbine"
+  }
+}

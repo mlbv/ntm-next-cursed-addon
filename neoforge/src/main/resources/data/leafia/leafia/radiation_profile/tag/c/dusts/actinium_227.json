@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 90.0
+  },
+  "targets": "#c:dusts/actinium_227"
+}

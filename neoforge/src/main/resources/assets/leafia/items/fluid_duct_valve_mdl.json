@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:fluid_duct_equipment",
+    "base": "leafia:item/fluid_duct_valve_mdl"
+  }
+}

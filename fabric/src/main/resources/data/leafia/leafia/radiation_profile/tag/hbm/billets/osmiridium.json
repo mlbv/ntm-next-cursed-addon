@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.002
+    }
+  ],
+  "targets": "#hbm:billets/osmiridium"
+}

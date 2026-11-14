@@ -1,0 +1,8 @@
+Pneumatic Regex Filter artwork
+
+The regex_filter.png block and GUI sheets are copied verbatim from
+NTM-Cursed-Addon commit 7fe03514ea8ed88af60071e825338487d2c95339,
+assets/leafia/textures/blocks/utility/ and assets/leafia/textures/gui/.
+The three-box geometry and authored UVs/rotations derive from the same revision's
+assets/leafia/models/block/regex_filter.json and its six-facing blockstate.
+Retain the original project's authorship and licence notices.

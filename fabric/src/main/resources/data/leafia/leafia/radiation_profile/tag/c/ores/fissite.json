@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 1.0,
+    "neutrons": 3.0
+  },
+  "targets": "#c:ores/fissite"
+}

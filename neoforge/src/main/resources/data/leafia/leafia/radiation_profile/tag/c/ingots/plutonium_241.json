@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 12.5,
+    "xray": 12.5
+  },
+  "targets": "#c:ingots/plutonium_241"
+}

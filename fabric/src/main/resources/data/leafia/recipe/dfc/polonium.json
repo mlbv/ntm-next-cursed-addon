@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:billet_polonium"
+    }
+  ],
+  "order": 0,
+  "output_items": [
+    "hbm:billet_yharonite"
+  ],
+  "required_flux": 10000000
+}

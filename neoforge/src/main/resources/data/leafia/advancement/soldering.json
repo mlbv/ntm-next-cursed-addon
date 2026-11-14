@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:progress_oil_1",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_soldering_station"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.soldering.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_soldering_station"
+    },
+    "title": {
+      "translate": "advancement.leafia.soldering"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

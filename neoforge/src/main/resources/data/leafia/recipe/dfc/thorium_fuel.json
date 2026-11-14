@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:billet_thorium_fuel"
+    }
+  ],
+  "order": 2560,
+  "output_items": [
+    "hbm:billet_zfb_bismuth"
+  ],
+  "required_flux": 80000000
+}

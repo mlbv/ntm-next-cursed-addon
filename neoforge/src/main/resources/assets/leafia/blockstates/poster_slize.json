@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/poster_slize",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "leafia:block/poster_slize",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "leafia:block/poster_slize"
+    },
+    "facing=west": {
+      "model": "leafia:block/poster_slize",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_dfc"
+    }
+  ],
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "E": "hbm:upgrade_effect_3",
+    "F": "leafia:supercooler",
+    "G": "leafia:ams_focus_limiter",
+    "P": "hbm:rune_isa"
+  },
+  "pattern": [
+    "PFP",
+    "GEG",
+    "PFP"
+  ],
+  "result": {
+    "id": "leafia:ams_focus_safe"
+  }
+}

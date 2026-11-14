@@ -1,0 +1,13 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "hbm:rangefinder",
+    "#hbm:ingots/any_rubber",
+    "#c:fine_wires/gold",
+    "hbm:circuit_basic",
+    "hbm:circuit_basic"
+  ],
+  "result": {
+    "id": "hbm:detonator_laser"
+  }
+}

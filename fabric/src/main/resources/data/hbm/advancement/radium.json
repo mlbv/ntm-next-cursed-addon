@@ -1,0 +1,30 @@
+{
+  "parent": "hbm:centrifuge",
+  "criteria": {
+    "eaten": {
+      "conditions": {
+        "item": {
+          "items": "hbm:coffee_radium"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.radium.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:coffee_radium"
+    },
+    "title": {
+      "translate": "achievement.radium"
+    }
+  },
+  "requirements": [
+    [
+      "eaten"
+    ]
+  ]
+}

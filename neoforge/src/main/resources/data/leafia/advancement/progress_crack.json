@@ -1,0 +1,35 @@
+{
+  "parent": "leafia:progress_fraction",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_cracking_tower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_crack.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "hbm:machine_cracking_tower"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_crack"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

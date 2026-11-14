@@ -1,0 +1,7 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "particle": "leafia:_integrated/decoration/broof/broof"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/fissium"
+    }
+  ],
+  "order": 1024,
+  "output_items": [
+    "leafia:ingot_chydalium"
+  ]
+}

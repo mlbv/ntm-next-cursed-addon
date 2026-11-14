@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leafia.mixin.compat.fog",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "com.leafia.mixin.compat.fog.CursedFogMixinPlugin",
+  "client": [
+    "MixinFogData",
+    "MixinFogParameters",
+    "MixinFogRenderer",
+    "MixinGlobalUniforms",
+    "MixinNormalRenderPipeline",
+    "MixinShaderLoader",
+    "MixinShaderManager",
+    "MixinSootFog",
+    "MixinUniformBufferManager",
+    "space.MixinCelestialFogTint",
+    "space.MixinFogData",
+    "space.MixinFogRenderer",
+    "space.MixinTerrainExpFog"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

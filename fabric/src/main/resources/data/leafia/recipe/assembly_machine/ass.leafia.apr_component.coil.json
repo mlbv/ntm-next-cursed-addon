@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:wires_dense/gold"
+    },
+    {
+      "ingredient": "#c:ingots/tungsten_carbide"
+    }
+  ],
+  "order": 110390,
+  "output_items": [
+    {
+      "components": {
+        "minecraft:block_state": {
+          "variant": "coil"
+        }
+      },
+      "count": 4,
+      "id": "leafia:apr_component"
+    }
+  ],
+  "power": 100
+}

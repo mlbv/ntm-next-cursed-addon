@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "hbm:rbmk_pellet_drx"
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_shitfuckium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 5.0,
+    "neutrons": 15.0
+  },
+  "targets": "leafia:pellet_rtg_fissium"
+}

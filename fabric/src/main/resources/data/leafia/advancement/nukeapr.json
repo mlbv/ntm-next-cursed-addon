@@ -1,0 +1,25 @@
+{
+  "parent": "leafia:zetalite",
+  "criteria": {
+    "apr_failure": {
+      "trigger": "leafia:apr_failure"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.nukeapr.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "leafia:particle_absorption"
+    },
+    "title": {
+      "translate": "advancement.leafia.nukeapr"
+    }
+  },
+  "requirements": [
+    [
+      "apr_failure"
+    ]
+  ]
+}

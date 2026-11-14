@@ -1,0 +1,15 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 20,
+  "input_items": [
+    {
+      "count": 16,
+      "ingredient": "leafia:blanket_fissite"
+    }
+  ],
+  "order": 110384,
+  "output_items": [
+    "leafia:blanket_fissite_bundle"
+  ],
+  "power": 10
+}

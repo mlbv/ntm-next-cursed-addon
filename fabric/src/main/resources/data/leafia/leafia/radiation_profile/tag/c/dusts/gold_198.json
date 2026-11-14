@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 750.0,
+    "gamma": 750.0,
+    "xray": 750.0
+  },
+  "targets": "#c:dusts/gold_198"
+}

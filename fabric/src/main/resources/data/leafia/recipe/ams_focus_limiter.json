@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_dfc"
+    }
+  ],
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "E": "hbm:upgrade_power_3",
+    "F": "hbm:inf_water_mk2",
+    "G": "leafia:ams_focus_blank",
+    "P": "hbm:rune_isa"
+  },
+  "pattern": [
+    "PFP",
+    "GEG",
+    "PFP"
+  ],
+  "result": {
+    "id": "leafia:ams_focus_limiter"
+  }
+}

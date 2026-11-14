@@ -1,0 +1,13 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#hbm:receivers_light/fissite"
+    }
+  ],
+  "kind": "fallback",
+  "order": 2048,
+  "output_items": [
+    "leafia:part_receiver_light_mysticite"
+  ]
+}

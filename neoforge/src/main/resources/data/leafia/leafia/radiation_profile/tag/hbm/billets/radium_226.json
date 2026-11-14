@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 3.75,
+    "radon": 2.5
+  },
+  "targets": "#hbm:billets/radium_226"
+}

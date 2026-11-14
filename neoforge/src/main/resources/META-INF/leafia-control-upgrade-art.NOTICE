@@ -1,0 +1,3 @@
+Control Upgrade artwork
+
+textures/item/upgrade_control.png and textures/gui/upgrade_control.png are copied verbatim from NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339, assets/hbm/textures/items/upgrade_control.png and assets/leafia/textures/gui/upgrade_control.png. The item sprite moves into this addon namespace. Retain the upstream project authorship and licence notices.

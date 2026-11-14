@@ -1,0 +1,7 @@
+{
+  "absolute_power": 200000,
+  "fuel_modifier": 1.3,
+  "heat_modifier": 0.9,
+  "melting_temperature": 3200,
+  "power_modifier": 1.15
+}

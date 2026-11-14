@@ -1,0 +1,15 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "model": "leafia:models/_integrated/machines/research/ams/ams_base.obj",
+  "skins": {
+    "all": [
+      "cylinder"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/research/ams/ams_base_fus",
+    "particle": "leafia:_integrated/machines/research/ams/ams_base_fus"
+  }
+}

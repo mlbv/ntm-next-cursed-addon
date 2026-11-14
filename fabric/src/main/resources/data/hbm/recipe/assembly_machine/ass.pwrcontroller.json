@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "!expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:plates_cast/lead"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/rubber"
+    },
+    {
+      "count": 4,
+      "ingredient": "hbm:circuit_basic"
+    }
+  ],
+  "order": 63744,
+  "output_items": [
+    "leafia:lwr_terminal"
+  ],
+  "power": 500
+}

@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "hbm:block/brick_concrete",
+    "description": {
+      "translate": "hbm.advancement.root.desc"
+    },
+    "icon": {
+      "id": "hbm:nuke_man"
+    },
+    "title": {
+      "translate": "hbm.advancement.root"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 7
+  }
+}

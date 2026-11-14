@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "leafia:brick_concrete_dark_cracked"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:blocks/brick_concrete_dark_cracked"
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 3.0,
+    "radon": 1.125
+  },
+  "targets": "#hbm:plates_cast/uranium_235"
+}

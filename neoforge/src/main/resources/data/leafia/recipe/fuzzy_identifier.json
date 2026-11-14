@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crafting_shaped",
+  "input_state": {
+    "S": {
+      "preserve": "remainder"
+    }
+  },
+  "key": {
+    "=": "hbm:circuit_basic",
+    "@": "#c:fine_wires/gold",
+    "C": "hbm:coil_gold",
+    "M": "hbm:motor_desh",
+    "P": "#hbm:ingots/any_plastic",
+    "S": "hbm:screwdriver_desh"
+  },
+  "pattern": [
+    "=  ",
+    "@CS",
+    "@MP"
+  ],
+  "result": {
+    "id": "leafia:fuzzy_identifier"
+  }
+}

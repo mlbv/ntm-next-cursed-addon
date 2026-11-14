@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:polymer",
+  "criteria": {
+    "crafting_hbm_machine_centrifuge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_centrifuge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.centrifuge.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_centrifuge"
+    },
+    "title": {
+      "translate": "achievement.centrifuge"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_machine_centrifuge"
+    ]
+  ]
+}

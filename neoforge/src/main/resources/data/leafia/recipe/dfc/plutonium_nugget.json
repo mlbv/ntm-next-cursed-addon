@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:nuggets/plutonium"
+    }
+  ],
+  "order": 5376,
+  "output_items": [
+    "hbm:nugget_euphemium"
+  ],
+  "required_flux": 2000000000
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "gamma": 30000.0
+  },
+  "targets": "hbm:egg_balefire_shard"
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 27.5
+  },
+  "targets": "#c:storage_blocks/technetium_99"
+}

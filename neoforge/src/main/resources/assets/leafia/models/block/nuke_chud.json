@@ -1,0 +1,15 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "loader": "hbm:obj",
+  "model": "hbm:models/bombs/fatman.obj",
+  "skins": {
+    "all": [
+      "fatman_Cylinder"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/fatchud",
+    "particle": "leafia:models/fatchud"
+  }
+}

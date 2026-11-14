@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:particle_hydrogen"
+    }
+  ],
+  "order": 5120,
+  "output_items": [
+    "hbm:particle_amat"
+  ],
+  "required_flux": 500000000
+}

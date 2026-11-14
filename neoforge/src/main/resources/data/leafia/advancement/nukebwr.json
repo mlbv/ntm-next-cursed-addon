@@ -1,0 +1,28 @@
+{
+  "parent": "leafia:openpwr",
+  "criteria": {
+    "event": {
+      "conditions": {
+        "kind": "nukebwr"
+      },
+      "trigger": "leafia:pwr_event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.nukebwr.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:fluid_icon"
+    },
+    "title": {
+      "translate": "advancement.leafia.nukebwr"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "components": {
+        "hbm:roasted": false
+      },
+      "ingredient": "hbm:marshmallow"
+    }
+  ],
+  "order": 256,
+  "output_items": [
+    {
+      "components": {
+        "hbm:roasted": true
+      },
+      "id": "hbm:marshmallow"
+    }
+  ],
+  "required_flux": 10000
+}

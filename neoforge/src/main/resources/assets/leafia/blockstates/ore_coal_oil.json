@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "burning=false": {
+      "model": "leafia:block/ore_coal_oil_cold"
+    },
+    "burning=true": {
+      "model": "leafia:block/ore_coal_oil_burning"
+    }
+  }
+}

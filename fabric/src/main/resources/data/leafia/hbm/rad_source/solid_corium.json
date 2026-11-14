@@ -1,0 +1,8 @@
+{
+  "rate": {
+    "type": "fixed",
+    "emission": 2.25,
+    "saturation": 450
+  },
+  "targets": "hbm:block_corium"
+}

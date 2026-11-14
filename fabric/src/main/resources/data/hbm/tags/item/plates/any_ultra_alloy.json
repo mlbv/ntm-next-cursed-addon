@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:plates/mysticite",
+      "required": false
+    },
+    "#c:plates/mysticite"
+  ]
+}

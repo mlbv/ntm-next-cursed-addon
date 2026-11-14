@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "!expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:pipes/steel"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:plates/copper"
+    }
+  ],
+  "order": 60672,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "leafia:lwr_channel"
+    }
+  ],
+  "power": 500
+}

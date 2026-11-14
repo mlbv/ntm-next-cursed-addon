@@ -1,0 +1,31 @@
+{
+  "parent": "leafia:progress_refinery",
+  "criteria": {
+    "crafting_hbm_ingot_polymer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:ingot_polymer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.polymer.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_polymer"
+    },
+    "title": {
+      "translate": "achievement.polymer"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_ingot_polymer"
+    ]
+  ]
+}

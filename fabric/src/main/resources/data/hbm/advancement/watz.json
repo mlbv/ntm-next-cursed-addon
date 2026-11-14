@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:rbmk",
+  "criteria": {
+    "crafting_hbm_struct_watz_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:struct_watz_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.watz.desc"
+    },
+    "icon": {
+      "id": "hbm:watz"
+    },
+    "title": {
+      "translate": "achievement.watz"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_struct_watz_core"
+    ]
+  ]
+}

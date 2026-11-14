@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 30000.0
+  },
+  "targets": "#hbm:plates_cast/lead_209"
+}

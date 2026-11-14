@@ -1,0 +1,11 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "hbm:detonator",
+    "hbm:circuit_basic",
+    "hbm:circuit_basic"
+  ],
+  "result": {
+    "id": "hbm:detonator_multi"
+  }
+}

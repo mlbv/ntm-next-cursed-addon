@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/coolant_heatex"
+    },
+    "facing=north": {
+      "model": "leafia:block/coolant_heatex",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "leafia:block/coolant_heatex",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "leafia:block/coolant_heatex",
+      "y": 180
+    }
+  }
+}

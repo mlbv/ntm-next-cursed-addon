@@ -1,0 +1,8 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "particle": "leafia:_integrated/decoration/doors/crimdoorlarge/texture",
+    "sheet0": "leafia:_integrated/decoration/doors/crimdoorlarge/texture"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 5.0,
+  "ingredient": {
+    "neoforge:ingredient_type": "hbm:recipe_input",
+    "base": "leafia:powder_nc279"
+  },
+  "result": {
+    "id": "leafia:ingot_nc279"
+  }
+}

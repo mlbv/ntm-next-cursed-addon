@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:gascent",
+  "criteria": {
+    "crafting_leafia_generic_u235": {
+      "conditions": {
+        "items": [
+          {
+            "items": "leafia:leafia_rod_meu235"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.genericfuel.desc"
+    },
+    "icon": {
+      "id": "leafia:leafia_rod_meu235"
+    },
+    "title": {
+      "translate": "advancement.leafia.genericfuel"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_leafia_generic_u235"
+    ]
+  ]
+}

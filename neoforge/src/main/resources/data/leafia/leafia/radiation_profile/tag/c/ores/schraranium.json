@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 1.5
+  },
+  "targets": "#c:ores/schraranium"
+}

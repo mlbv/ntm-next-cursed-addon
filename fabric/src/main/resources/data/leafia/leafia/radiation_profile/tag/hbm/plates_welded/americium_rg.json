@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 54.0
+  },
+  "targets": "#hbm:plates_welded/americium_rg"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:letter_sign_i"
+  ],
+  "result": {
+    "id": "hbm:plate_iron"
+  }
+}

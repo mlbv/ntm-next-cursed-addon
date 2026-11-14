@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 0.35,
+    "radon": 0.25
+  },
+  "targets": "#c:plates/uranium"
+}

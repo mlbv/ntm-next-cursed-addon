@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "!leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 2,
+      "ingredient": "hbm:item_expensive_steel_plating"
+    },
+    {
+      "count": 4,
+      "ingredient": "#hbm:pipes/steel"
+    }
+  ],
+  "name": "ass.leafia.native_pwrchannelEx",
+  "order": 60929,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "hbm:pwr_channel"
+    }
+  ],
+  "power": 500
+}

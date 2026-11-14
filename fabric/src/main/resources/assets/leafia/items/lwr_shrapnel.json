@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:pwr_fragment",
+    "base": "leafia:item/lwr_shrapnel",
+    "mesh": "leafia:models/leafia/pwrdebris/shrapnel.obj"
+  }
+}

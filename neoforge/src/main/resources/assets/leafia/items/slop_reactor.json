@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "leafia:block/slop_reactor"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "leafia:block/slop_reactor_glow"
+      }
+    ]
+  }
+}

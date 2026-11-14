@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "type": "hbm:cold",
+      "level": 5.0
+    }
+  ],
+  "targets": "leafia:billet_kys"
+}

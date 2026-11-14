@@ -1,0 +1,7 @@
+Thermonuclear Ash and Balefire artwork
+
+ash_balefire.png, ash_balefire_e.png, and particle_balefire.png originate in NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339, src/main/resources/assets/leafia/textures/.
+
+The ash block and item geometry follows the original eight ash_balefire block models and default-layer item model. The emissive models reuse the original ash_balefire_e artwork through the original OptiFine emissive-texture contract, with unchanged positions and UVs.
+
+Retain the upstream project authorship and licence notices.

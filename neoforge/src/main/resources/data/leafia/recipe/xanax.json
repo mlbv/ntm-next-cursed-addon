@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "#c:dusts/coal",
+    "#c:dusts/saltpeter",
+    "#c:dusts/bromine",
+    "leafia:powder_digammitite_tiny"
+  ],
+  "result": {
+    "id": "hbm:xanax"
+  }
+}

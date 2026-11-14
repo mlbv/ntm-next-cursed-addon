@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 40,
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:glass_pane"
+    }
+  ],
+  "order": 110408,
+  "output_items": [
+    "leafia:ev_s6window"
+  ],
+  "power": 50
+}

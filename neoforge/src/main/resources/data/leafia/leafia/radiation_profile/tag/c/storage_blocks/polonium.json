@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:storage_blocks/polonium_210",
+  "radiation": {
+    "alpha": 750.0
+  },
+  "targets": "#c:storage_blocks/polonium"
+}

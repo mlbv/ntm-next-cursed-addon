@@ -1,0 +1,13 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 6.0
+    }
+  ],
+  "radiation": {
+    "alpha": 1500000.0,
+    "gamma": 1.4E7
+  },
+  "targets": "#c:storage_blocks/francium"
+}

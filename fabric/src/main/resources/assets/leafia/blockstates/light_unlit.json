@@ -1,0 +1,84 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_off_north"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "north",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_off_east"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "east",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_off_south"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "south",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_off_west"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "west",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_on_north"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "north",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_on_east"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "east",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_on_south"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "south",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "leafia:block/light_unlit_on_west"
+      },
+      "when": {
+        "cell": "false",
+        "facing": "west",
+        "lit": "true"
+      }
+    }
+  ]
+}

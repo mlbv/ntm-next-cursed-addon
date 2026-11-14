@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:chemplant",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_crucible"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.crucible.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_crucible"
+    },
+    "title": {
+      "translate": "advancement.leafia.crucible"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

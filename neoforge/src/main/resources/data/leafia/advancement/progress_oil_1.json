@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:crucible",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_well"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_oil_1.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_well"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_oil_1"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 7
+  }
+}

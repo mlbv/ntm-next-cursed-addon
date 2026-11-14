@@ -1,0 +1,11 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "leafia:dna_felid",
+    "hbm:heart_piece"
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_catsmilium"
+  }
+}

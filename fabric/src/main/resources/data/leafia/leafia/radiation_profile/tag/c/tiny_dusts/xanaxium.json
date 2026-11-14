@@ -1,0 +1,12 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.0012000000476837158
+    }
+  ],
+  "radiation": {
+    "gamma": 0.6600000262260437
+  },
+  "targets": "#c:tiny_dusts/xanaxium"
+}

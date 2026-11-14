@@ -1,0 +1,46 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:equipment": {
+                "chest": {
+                  "items": "hbm:jackt"
+                },
+                "mainhand": {
+                  "items": "hbm:shimmer_sledge"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.fiend.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:shimmer_sledge"
+    },
+    "title": {
+      "translate": "achievement.fiend"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

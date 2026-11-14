@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "A": "#c:glass_panes/colorless",
+    "I": "#c:ingots/polymer"
+  },
+  "pattern": [
+    "IAI",
+    "IAI",
+    "IAI"
+  ],
+  "result": {
+    "id": "leafia:elec_shield"
+  }
+}

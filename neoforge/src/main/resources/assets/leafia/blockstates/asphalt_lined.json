@@ -1,0 +1,169 @@
+{
+  "variants": {
+    "pattern=e": {
+      "model": "leafia:block/asphalt_lined_e"
+    },
+    "pattern=n": {
+      "model": "leafia:block/asphalt_lined_n"
+    },
+    "pattern=ne": {
+      "model": "leafia:block/asphalt_lined_ne"
+    },
+    "pattern=ns": {
+      "model": "leafia:block/asphalt_lined_ns"
+    },
+    "pattern=nse": {
+      "model": "leafia:block/asphalt_lined_nse"
+    },
+    "pattern=nsw": {
+      "model": "leafia:block/asphalt_lined_nsw"
+    },
+    "pattern=nswe": {
+      "model": "leafia:block/asphalt_lined_nswe"
+    },
+    "pattern=nw": {
+      "model": "leafia:block/asphalt_lined_nw"
+    },
+    "pattern=nwe": {
+      "model": "leafia:block/asphalt_lined_nwe"
+    },
+    "pattern=s": {
+      "model": "leafia:block/asphalt_lined_s"
+    },
+    "pattern=se": {
+      "model": "leafia:block/asphalt_lined_se"
+    },
+    "pattern=sw": {
+      "model": "leafia:block/asphalt_lined_sw"
+    },
+    "pattern=swe": {
+      "model": "leafia:block/asphalt_lined_swe"
+    },
+    "pattern=w": {
+      "model": "leafia:block/asphalt_lined_w"
+    },
+    "pattern=we": {
+      "model": "leafia:block/asphalt_lined_we"
+    },
+    "pattern=x": {
+      "model": "leafia:block/asphalt_lined_x"
+    },
+    "pattern=xe": {
+      "model": "leafia:block/asphalt_lined_xe"
+    },
+    "pattern=xn": {
+      "model": "leafia:block/asphalt_lined_xn"
+    },
+    "pattern=xne": {
+      "model": "leafia:block/asphalt_lined_xne"
+    },
+    "pattern=xns": {
+      "model": "leafia:block/asphalt_lined_xns"
+    },
+    "pattern=xnse": {
+      "model": "leafia:block/asphalt_lined_xnse"
+    },
+    "pattern=xnsw": {
+      "model": "leafia:block/asphalt_lined_xnsw"
+    },
+    "pattern=xnw": {
+      "model": "leafia:block/asphalt_lined_xnw"
+    },
+    "pattern=xnwe": {
+      "model": "leafia:block/asphalt_lined_xnwe"
+    },
+    "pattern=xs": {
+      "model": "leafia:block/asphalt_lined_xs"
+    },
+    "pattern=xse": {
+      "model": "leafia:block/asphalt_lined_xse"
+    },
+    "pattern=xsw": {
+      "model": "leafia:block/asphalt_lined_xsw"
+    },
+    "pattern=xswe": {
+      "model": "leafia:block/asphalt_lined_xswe"
+    },
+    "pattern=xw": {
+      "model": "leafia:block/asphalt_lined_xw"
+    },
+    "pattern=xwe": {
+      "model": "leafia:block/asphalt_lined_xwe"
+    },
+    "pattern=xz": {
+      "model": "leafia:block/asphalt_lined_xz"
+    },
+    "pattern=xze": {
+      "model": "leafia:block/asphalt_lined_xze"
+    },
+    "pattern=xzn": {
+      "model": "leafia:block/asphalt_lined_xzn"
+    },
+    "pattern=xzne": {
+      "model": "leafia:block/asphalt_lined_xzne"
+    },
+    "pattern=xznswe": {
+      "model": "leafia:block/asphalt_lined_xznswe"
+    },
+    "pattern=xznw": {
+      "model": "leafia:block/asphalt_lined_xznw"
+    },
+    "pattern=xzs": {
+      "model": "leafia:block/asphalt_lined_xzs"
+    },
+    "pattern=xzse": {
+      "model": "leafia:block/asphalt_lined_xzse"
+    },
+    "pattern=xzsw": {
+      "model": "leafia:block/asphalt_lined_xzsw"
+    },
+    "pattern=xzw": {
+      "model": "leafia:block/asphalt_lined_xzw"
+    },
+    "pattern=z": {
+      "model": "leafia:block/asphalt_lined_z"
+    },
+    "pattern=ze": {
+      "model": "leafia:block/asphalt_lined_ze"
+    },
+    "pattern=zn": {
+      "model": "leafia:block/asphalt_lined_zn"
+    },
+    "pattern=zne": {
+      "model": "leafia:block/asphalt_lined_zne"
+    },
+    "pattern=zns": {
+      "model": "leafia:block/asphalt_lined_zns"
+    },
+    "pattern=znse": {
+      "model": "leafia:block/asphalt_lined_znse"
+    },
+    "pattern=znsw": {
+      "model": "leafia:block/asphalt_lined_znsw"
+    },
+    "pattern=znw": {
+      "model": "leafia:block/asphalt_lined_znw"
+    },
+    "pattern=znwe": {
+      "model": "leafia:block/asphalt_lined_znwe"
+    },
+    "pattern=zs": {
+      "model": "leafia:block/asphalt_lined_zs"
+    },
+    "pattern=zse": {
+      "model": "leafia:block/asphalt_lined_zse"
+    },
+    "pattern=zsw": {
+      "model": "leafia:block/asphalt_lined_zsw"
+    },
+    "pattern=zswe": {
+      "model": "leafia:block/asphalt_lined_zswe"
+    },
+    "pattern=zw": {
+      "model": "leafia:block/asphalt_lined_zw"
+    },
+    "pattern=zwe": {
+      "model": "leafia:block/asphalt_lined_zwe"
+    }
+  }
+}

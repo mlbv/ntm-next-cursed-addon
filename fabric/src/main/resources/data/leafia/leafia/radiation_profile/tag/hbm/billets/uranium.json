@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 0.175,
+    "radon": 0.125
+  },
+  "targets": "#hbm:billets/uranium"
+}

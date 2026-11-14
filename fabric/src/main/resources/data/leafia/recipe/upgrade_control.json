@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "C": "hbm:circuit_capacitor",
+    "I": "hbm:circuit_basic",
+    "T": "hbm:upgrade_template"
+  },
+  "pattern": [
+    "CIC",
+    "ITI",
+    "CIC"
+  ],
+  "result": {
+    "id": "leafia:upgrade_control"
+  }
+}

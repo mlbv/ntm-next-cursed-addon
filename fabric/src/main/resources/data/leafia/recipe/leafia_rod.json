@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "I": "#c:nuggets/zirconium",
+    "O": "#hbm:billets/zirconium"
+  },
+  "pattern": [
+    "O",
+    "I",
+    "O"
+  ],
+  "result": {
+    "count": 4,
+    "id": "leafia:leafia_rod"
+  }
+}

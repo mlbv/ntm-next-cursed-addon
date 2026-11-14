@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:apr_core",
+    "base": "leafia:item/apr_core"
+  }
+}

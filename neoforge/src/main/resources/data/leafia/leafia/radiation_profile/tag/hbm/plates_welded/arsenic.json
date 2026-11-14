@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 22.5
+    }
+  ],
+  "targets": "#hbm:plates_welded/arsenic"
+}

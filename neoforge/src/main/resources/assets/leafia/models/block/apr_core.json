@@ -1,0 +1,18 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "Funnel"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/apr/apr_core_better.obj",
+  "skins": {
+    "all": [
+      "Core"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/reactors/apr/apr_core",
+    "particle": "leafia:_integrated/machines/reactors/apr/apr_core"
+  }
+}

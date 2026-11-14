@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "leafia:fuel_native",
+    "base": "leafia:item/leafia_rod_dgomega",
+    "casing": "leafia:item/leafia_rod_dgomega",
+    "shake": true,
+    "special": true
+  }
+}

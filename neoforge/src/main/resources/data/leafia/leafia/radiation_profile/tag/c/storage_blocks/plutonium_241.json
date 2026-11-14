@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 125.0,
+    "xray": 125.0
+  },
+  "targets": "#c:storage_blocks/plutonium_241"
+}

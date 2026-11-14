@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "!expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "!leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:plates_cast/lead"
+    },
+    {
+      "count": 2,
+      "ingredient": "#hbm:plates_welded/zirconium"
+    }
+  ],
+  "order": 59649,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "hbm:pwr_fuel"
+    }
+  ],
+  "power": 500
+}

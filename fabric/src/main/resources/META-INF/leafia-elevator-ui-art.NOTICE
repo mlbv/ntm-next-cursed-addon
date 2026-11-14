@@ -1,0 +1,9 @@
+Elevator menu and flat item artwork
+
+The four consumed elevator GUI sheets (cab_002.png, floor.png, radio_main.png,
+radio_change.png) and three flat item sprites (chip_s6.png, chip_skylift.png,
+ev_radio.png) are copied verbatim from NTM-Cursed-Addon commit
+7fe03514ea8ed88af60071e825338487d2c95339, under assets/leafia/textures/gui/elevators/
+and assets/leafia/textures/items/leafia/elevators/. Retain the upstream project
+authorship and licence notices. Elevator mesh, surface and sound credits are
+provided with those assets separately.

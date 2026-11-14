@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 2500.0,
+    "gamma": 700.0
+  },
+  "targets": "#c:crystals/nc279"
+}

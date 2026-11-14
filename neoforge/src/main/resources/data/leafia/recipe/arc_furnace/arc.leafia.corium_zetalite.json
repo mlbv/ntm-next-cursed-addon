@@ -1,0 +1,23 @@
+{
+  "type": "hbm:arc_furnace",
+  "input_items": [
+    {
+      "ingredient": "leafia:ore_corium_zetalite"
+    }
+  ],
+  "order": 19970,
+  "output_materials": [
+    {
+      "amount": 144,
+      "material": "nc279"
+    },
+    {
+      "amount": 144,
+      "material": "taintium"
+    },
+    {
+      "amount": 162,
+      "material": "corium"
+    }
+  ]
+}

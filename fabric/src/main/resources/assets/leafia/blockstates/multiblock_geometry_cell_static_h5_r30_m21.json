@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "leafia:block/multiblock_geometry_cell_static_h5_r30_m21"
+    }
+  }
+}

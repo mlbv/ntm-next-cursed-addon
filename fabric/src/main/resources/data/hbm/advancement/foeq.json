@@ -1,0 +1,33 @@
+{
+  "parent": "hbm:redballoons",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "item": {
+          "items": [
+            "hbm:satellite_relay",
+            "hbm:sat_foeq"
+          ]
+        }
+      },
+      "trigger": "hbm:orbit"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.FOEQ.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:sat_foeq"
+    },
+    "title": {
+      "translate": "achievement.FOEQ"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

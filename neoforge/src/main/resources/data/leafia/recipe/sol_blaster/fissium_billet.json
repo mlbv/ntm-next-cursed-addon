@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#hbm:billets/fissium"
+    }
+  ],
+  "order": 1280,
+  "output_items": [
+    "leafia:billet_chydalium"
+  ]
+}

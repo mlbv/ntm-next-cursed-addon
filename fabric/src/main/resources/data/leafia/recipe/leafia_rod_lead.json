@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "hbm:ingot_lead"
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_lead"
+  }
+}

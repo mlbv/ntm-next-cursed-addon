@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:ff_utility",
+    "base": "leafia:item/ff_pump",
+    "pump": true
+  }
+}

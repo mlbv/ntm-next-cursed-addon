@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 37.5
+  },
+  "targets": "#hbm:billets/polonium_210"
+}

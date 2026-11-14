@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 9.5
+  },
+  "targets": "#c:plates/americium_242"
+}

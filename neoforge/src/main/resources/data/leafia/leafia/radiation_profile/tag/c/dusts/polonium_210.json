@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 225.0
+  },
+  "targets": "#c:dusts/polonium_210"
+}

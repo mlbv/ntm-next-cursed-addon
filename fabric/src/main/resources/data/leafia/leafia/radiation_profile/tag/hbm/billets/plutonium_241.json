@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 6.25,
+    "xray": 6.25
+  },
+  "targets": "#hbm:billets/plutonium_241"
+}

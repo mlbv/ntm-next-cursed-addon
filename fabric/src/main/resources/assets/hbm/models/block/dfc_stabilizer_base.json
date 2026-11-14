@@ -1,0 +1,9 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "baseline": "hbm:block/models/core_stabilizer",
+    "cursed": "leafia:models/leafia/dfc/test_texture64",
+    "particle": "hbm:block/dfc_stabilizer"
+  }
+}

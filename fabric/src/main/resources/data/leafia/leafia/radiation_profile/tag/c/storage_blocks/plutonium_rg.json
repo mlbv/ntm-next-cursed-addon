@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 62.5
+  },
+  "targets": "#c:storage_blocks/plutonium_rg"
+}

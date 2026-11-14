@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/tungsten"
+    }
+  ],
+  "order": 1280,
+  "output_items": [
+    "hbm:ingot_magnetized_tungsten"
+  ],
+  "required_flux": 1000000
+}

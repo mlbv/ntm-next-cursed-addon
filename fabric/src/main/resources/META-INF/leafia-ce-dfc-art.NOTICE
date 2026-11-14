@@ -1,0 +1,9 @@
+CE infrastructure artwork used by the Cursed addon
+
+Source project: Hbm-s-Nuclear-Tech-CE
+Original source paths:
+  /main/resources/assets/hbm/textures/gui/dfc/gui_emitter.png -> assets/leafia/textures/gui/dfc/gui_emitter.png
+  /main/resources/assets/hbm/textures/gui/dfc/gui_stabilizer.png -> assets/leafia/textures/gui/dfc/gui_stabilizer.png
+  /main/resources/assets/hbm/textures/particle/hadron.png -> assets/leafia/textures/particle/hadron.png
+
+The original source artwork is retained without redrawing.

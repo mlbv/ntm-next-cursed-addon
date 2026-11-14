@@ -1,0 +1,18 @@
+{
+  "type": "gaseous",
+  "color": "#9fd5eb",
+  "nfpa": {
+    "flame": 0,
+    "health": 0,
+    "react": 0
+  },
+  "symbol": "OXIDIZER",
+  "temperature": 20,
+  "traits": {
+    "aprcoolant": {
+      "conversion": "hbm:oxygen",
+      "in": 50,
+      "out": 1
+    }
+  }
+}

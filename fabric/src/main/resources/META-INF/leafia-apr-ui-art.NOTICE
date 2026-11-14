@@ -1,0 +1,3 @@
+APR GUI artwork
+
+The gui_main.png and gui_assembly.png sheets are copied verbatim from NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339, assets/leafia/textures/_integrated/machines/reactors/apr/. Retain the upstream project authorship and licence notices. Info-panel sprites reuse NTM's original gui_utility.png.

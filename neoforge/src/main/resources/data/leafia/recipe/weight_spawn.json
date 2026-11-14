@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "B": "#c:storage_blocks/steel",
+    "I": "hbm:steel_beam"
+  },
+  "pattern": [
+    "BIB",
+    "BIB",
+    "BIB"
+  ],
+  "result": {
+    "id": "leafia:weight_spawn"
+  }
+}

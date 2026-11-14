@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "lbsm_simple_chemistry"
+    }
+  ],
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "hbm:canister",
+      "predicates": {
+        "hbm:fluid_content": "minecraft:empty"
+      }
+    },
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/coal",
+          "#c:plates/coal",
+          "#c:gems/coal",
+          "#c:dusts/coal"
+        ]
+      }
+    }
+  ],
+  "order": 3840,
+  "output_items": [
+    {
+      "components": {
+        "hbm:fluid_content": {
+          "type": "hbm:oil",
+          "amount": 1000
+        }
+      },
+      "id": "hbm:canister"
+    }
+  ]
+}

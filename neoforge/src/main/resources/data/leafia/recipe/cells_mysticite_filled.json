@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:cells_mysticite",
+    "hbm:battery_sc_au198",
+    "#c:ingots/euphemium",
+    "#c:ingots/euphemium",
+    "#c:ingots/euphemium",
+    "#c:ingots/euphemium"
+  ],
+  "result": {
+    "id": "leafia:cells_mysticite_filled"
+  }
+}

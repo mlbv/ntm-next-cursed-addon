@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 100.0,
+    "neutrons": 300.0
+  },
+  "targets": "#c:storage_blocks/fissium"
+}

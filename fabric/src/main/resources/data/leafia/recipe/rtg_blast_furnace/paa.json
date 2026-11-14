@@ -1,0 +1,18 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/gold"
+    },
+    {
+      "ingredient": "hbm:plate_mixed"
+    }
+  ],
+  "order": 2816,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:plate_paa"
+    }
+  ]
+}

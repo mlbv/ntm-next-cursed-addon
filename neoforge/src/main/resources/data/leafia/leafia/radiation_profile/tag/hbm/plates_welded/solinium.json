@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 105.0
+  },
+  "targets": "#hbm:plates_welded/solinium"
+}

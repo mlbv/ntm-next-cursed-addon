@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 2500.0,
+    "gamma": 2500.0,
+    "xray": 2500.0
+  },
+  "targets": "#c:crystals/gold_198"
+}

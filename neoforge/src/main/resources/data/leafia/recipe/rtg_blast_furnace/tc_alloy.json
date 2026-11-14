@@ -1,0 +1,23 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/steel",
+          "#c:plates/steel",
+          "#c:gems/steel",
+          "#c:dusts/steel"
+        ]
+      }
+    },
+    {
+      "ingredient": "#c:nuggets/technetium_99"
+    }
+  ],
+  "order": 2560,
+  "output_items": [
+    "hbm:ingot_tcalloy"
+  ]
+}

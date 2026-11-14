@@ -1,0 +1,10 @@
+{
+  "flags": {
+    "magnetic": true
+  },
+  "traits": {
+    "dfceff": {
+      "dfc_modifier": 2.65
+    }
+  }
+}

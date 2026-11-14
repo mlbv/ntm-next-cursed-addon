@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 250.0,
+    "gamma": 250.0,
+    "xray": 250.0
+  },
+  "targets": "#c:plates/gold_198"
+}

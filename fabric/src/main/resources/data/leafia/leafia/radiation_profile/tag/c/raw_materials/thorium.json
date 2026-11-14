@@ -1,0 +1,7 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 0.1
+  },
+  "targets": "#c:raw_materials/thorium"
+}

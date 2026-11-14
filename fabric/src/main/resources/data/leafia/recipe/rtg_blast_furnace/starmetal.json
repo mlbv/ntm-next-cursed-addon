@@ -1,0 +1,26 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/saturnite",
+          "#c:plates/saturnite",
+          "#c:gems/saturnite",
+          "#c:dusts/saturnite"
+        ]
+      }
+    },
+    {
+      "ingredient": "hbm:ingot_meteorite"
+    }
+  ],
+  "order": 3072,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:ingot_starmetal"
+    }
+  ]
+}

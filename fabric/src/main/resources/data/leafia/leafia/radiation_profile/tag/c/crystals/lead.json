@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 5.6875
+    }
+  ],
+  "targets": "#c:crystals/lead"
+}

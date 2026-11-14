@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "hbm:lithium"
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_lithium"
+  }
+}

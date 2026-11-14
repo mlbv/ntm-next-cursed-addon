@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "ingredient": "#hbm:plates_welded/any_resistant_alloy"
+    },
+    {
+      "count": 4,
+      "ingredient": "#hbm:pipes/steel"
+    }
+  ],
+  "order": 110392,
+  "output_items": [
+    {
+      "components": {
+        "minecraft:block_state": {
+          "variant": "mechanical"
+        }
+      },
+      "count": 4,
+      "id": "leafia:apr_component"
+    }
+  ],
+  "power": 100
+}

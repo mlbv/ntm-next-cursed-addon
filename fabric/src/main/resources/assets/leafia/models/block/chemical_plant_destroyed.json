@@ -1,0 +1,26 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "double_sided": [
+    "Base",
+    "Slider",
+    "Spinner",
+    "Base.001",
+    "Base.002"
+  ],
+  "gui_light": "side",
+  "model": "leafia:models/leafia/firestorm/chem_destroyed.obj",
+  "skins": {
+    "all": [
+      "Base",
+      "Slider",
+      "Spinner",
+      "Base.001",
+      "Base.002"
+    ]
+  },
+  "textures": {
+    "all": "hbm:block/models/machines/chemical_plant",
+    "particle": "hbm:block/models/machines/chemical_plant"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 4.000000059604645E-4
+    }
+  ],
+  "targets": "#c:nuggets/osmiridium"
+}

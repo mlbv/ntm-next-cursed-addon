@@ -1,0 +1,7 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "leafia:models/leafia/elevator/support"
+  }
+}

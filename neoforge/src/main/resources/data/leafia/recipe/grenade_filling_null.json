@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "A": "hbm:undefined",
+    "G": "#c:ingots/saturnite"
+  },
+  "pattern": [
+    "A",
+    "G",
+    "A"
+  ],
+  "result": {
+    "count": 4,
+    "id": "leafia:grenade_filling_null"
+  }
+}

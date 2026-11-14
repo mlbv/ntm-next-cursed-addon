@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:fluorescent_light",
+    "base": "leafia:item/light_unlit"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 25.5
+  },
+  "targets": "#hbm:plates_cast/americium_241"
+}

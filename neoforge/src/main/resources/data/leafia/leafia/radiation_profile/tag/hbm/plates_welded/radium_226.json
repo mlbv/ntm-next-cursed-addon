@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 45.0,
+    "radon": 30.0
+  },
+  "targets": "#hbm:plates_welded/radium_226"
+}

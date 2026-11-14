@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:burnerpress",
+  "criteria": {
+    "crafting_hbm_machine_difurnace_off": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_blast_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.blastFurnace.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_blast_furnace"
+    },
+    "title": {
+      "translate": "achievement.blastFurnace"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_machine_difurnace_off"
+    ]
+  ]
+}

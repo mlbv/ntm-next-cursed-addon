@@ -1,0 +1,8 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 0.35,
+    "radon": 0.25
+  },
+  "targets": "#c:raw_materials/uranium"
+}

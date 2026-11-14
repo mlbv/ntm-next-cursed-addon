@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:blastfurnace",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:ingot_steel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_steel.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_steel"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_steel"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 17
+  }
+}

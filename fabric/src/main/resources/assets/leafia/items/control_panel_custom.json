@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "leafia:item/control_panel_custom"
+  }
+}

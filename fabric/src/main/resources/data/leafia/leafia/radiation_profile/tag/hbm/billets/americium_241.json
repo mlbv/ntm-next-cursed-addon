@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 4.25
+  },
+  "targets": "#hbm:billets/americium_241"
+}

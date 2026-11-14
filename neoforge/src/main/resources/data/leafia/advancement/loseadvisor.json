@@ -1,0 +1,23 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "advisor_lost": {
+      "trigger": "leafia:advisor_lost"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.leafia.loseadvisor.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "leafia:advisor"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.leafia.loseadvisor"
+    }
+  }
+}

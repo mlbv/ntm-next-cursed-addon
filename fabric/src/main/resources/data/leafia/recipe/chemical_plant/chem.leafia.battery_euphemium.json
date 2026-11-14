@@ -1,0 +1,29 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 100,
+  "input_fluids": [
+    {
+      "type": "hbm:helium4",
+      "amount": 8000
+    }
+  ],
+  "input_items": [
+    {
+      "count": 24,
+      "ingredient": "#c:ingots/euphemium"
+    },
+    {
+      "count": 16,
+      "ingredient": "#c:dusts/xenon_135"
+    },
+    {
+      "count": 16,
+      "ingredient": "#c:dusts/schrabidate"
+    }
+  ],
+  "order": 22021,
+  "output_items": [
+    "leafia:battery_pack_battery_euphemium"
+  ],
+  "power": 50000
+}

@@ -1,0 +1,40 @@
+modLoader = "javafml"
+loaderVersion = "[0,)"
+license = "PolyForm Shield 1.0.0"
+[[mods]]
+modId = "leafia"
+version = "${version}"
+displayName = "NTM: Cursed"
+authors = "Leafia, movblock"
+description = "LCA for ${minecraft_version}."
+[[mixins]]
+config = "leafia-common.mixins.json"
+[[mixins]]
+config = "leafia-fog.mixins.json"
+[[mixins]]
+config = "leafia-neoforge.mixins.json"
+[[dependencies.leafia]]
+modId = "hbm"
+type = "required"
+versionRange = "${hbm_range}"
+ordering = "AFTER"
+side = "BOTH"
+[[dependencies.leafia]]
+modId = "crankshaft"
+type = "required"
+versionRange = "[${crankshaft_minimum},)"
+ordering = "AFTER"
+side = "CLIENT"
+[[dependencies.leafia]]
+modId = "hbmspace"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+[[dependencies.leafia]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},${minecraft_next_version})"
+ordering = "NONE"
+side = "BOTH"
+

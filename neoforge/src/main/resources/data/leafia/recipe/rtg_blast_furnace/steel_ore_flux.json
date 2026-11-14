@@ -1,0 +1,18 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "#c:ores/iron"
+    },
+    {
+      "ingredient": "hbm:powder_flux"
+    }
+  ],
+  "order": 1024,
+  "output_items": [
+    {
+      "count": 3,
+      "id": "hbm:ingot_steel"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "leafia:openpwr",
+  "criteria": {
+    "event": {
+      "conditions": {
+        "kind": "nukepwr"
+      },
+      "trigger": "leafia:pwr_event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.nukepwr.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:debris_metal"
+    },
+    "title": {
+      "translate": "advancement.leafia.nukepwr"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ]
+}

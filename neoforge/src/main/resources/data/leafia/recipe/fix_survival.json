@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "O": "hbm:ingot_osmiridium",
+    "T": "hbm:crystal_trixite"
+  },
+  "pattern": [
+    " O ",
+    "OTO",
+    " O "
+  ],
+  "result": {
+    "id": "leafia:fix_survival"
+  }
+}

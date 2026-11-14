@@ -1,0 +1,13 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/fissite"
+    }
+  ],
+  "kind": "fallback",
+  "order": 1792,
+  "output_items": [
+    "leafia:plate_mysticite"
+  ]
+}

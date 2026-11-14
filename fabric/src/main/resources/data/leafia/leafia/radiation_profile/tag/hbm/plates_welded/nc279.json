@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 1500.0,
+    "gamma": 420.0
+  },
+  "targets": "#hbm:plates_welded/nc279"
+}

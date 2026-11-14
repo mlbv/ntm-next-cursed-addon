@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "contamination=0": {
+      "model": "leafia:block/waste_sand_0"
+    },
+    "contamination=1": {
+      "model": "leafia:block/waste_sand_1"
+    },
+    "contamination=2": {
+      "model": "leafia:block/waste_sand_2"
+    },
+    "contamination=3": {
+      "model": "leafia:block/waste_sand_3"
+    },
+    "contamination=4": {
+      "model": "leafia:block/waste_sand_4"
+    },
+    "contamination=5": {
+      "model": "leafia:block/waste_sand_5"
+    },
+    "contamination=6": {
+      "model": "leafia:block/waste_sand_6"
+    }
+  }
+}

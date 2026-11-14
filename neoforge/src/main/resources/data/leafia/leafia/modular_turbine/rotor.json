@@ -1,0 +1,6 @@
+{
+  "governed": true,
+  "governed_rps": 60.0,
+  "optimal_blade_length": 5,
+  "surge_turbulence_multiplier": 1.0
+}

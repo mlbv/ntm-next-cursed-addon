@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_special_shielddecoration",
+  "banner": "#minecraft:banners",
+  "result": {
+    "id": "leafia:pu238_shield"
+  },
+  "target": "leafia:pu238_shield"
+}

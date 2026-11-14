@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "blackout": [
+    "SolidBlack"
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Base",
+    "Frame",
+    "Containment",
+    "ContainmentInside",
+    "Hemisphere",
+    "Tower",
+    "Cover1",
+    "Charge1",
+    "Charge2",
+    "Charge3",
+    "Charge4",
+    "Stain",
+    "Door",
+    "DoorAlt",
+    "Handle",
+    "Cover4",
+    "Cover3",
+    "Cover2"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/solblaster.obj",
+  "skins": {
+    "all": [
+      "SolidBlack"
+    ]
+  },
+  "textures": {
+    "all": "leafia:solid",
+    "particle": "leafia:solid"
+  },
+  "tiled": [
+    "SolidBlack"
+  ]
+}

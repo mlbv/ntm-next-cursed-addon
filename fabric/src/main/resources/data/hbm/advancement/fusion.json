@@ -1,0 +1,32 @@
+{
+  "parent": "hbm:bismuth",
+  "criteria": {
+    "crafting_hbm_struct_torus_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:struct_torus_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.fusion.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:fusion_torus"
+    },
+    "title": {
+      "translate": "achievement.fusion"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_struct_torus_core"
+    ]
+  ]
+}

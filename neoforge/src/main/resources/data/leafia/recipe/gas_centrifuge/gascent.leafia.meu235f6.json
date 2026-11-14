@@ -1,0 +1,13 @@
+{
+  "type": "hbm:gas_centrifuge",
+  "consumed": 200,
+  "duration": 150,
+  "next": "heu235f6",
+  "order": 1543,
+  "output_items": [
+    "hbm:nugget_u235"
+  ],
+  "power": 200,
+  "produced": 100,
+  "stage": "meu235f6"
+}

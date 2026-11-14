@@ -1,0 +1,20 @@
+{
+  "type": "hbm:fuel_pool",
+  "input_items": [
+    {
+      "components": {
+        "hbm:decay_heat": true
+      },
+      "ingredient": "leafia:waste_hes"
+    }
+  ],
+  "order": 3,
+  "output_items": [
+    {
+      "components": {
+        "hbm:decay_heat": false
+      },
+      "id": "leafia:waste_hes"
+    }
+  ]
+}

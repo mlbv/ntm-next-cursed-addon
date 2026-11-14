@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/sellacity_rack",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "leafia:block/sellacity_rack",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "leafia:block/sellacity_rack"
+    },
+    "facing=west": {
+      "model": "leafia:block/sellacity_rack",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "hbm:technetium",
+  "criteria": {
+    "crafting_hbm_concrete_asbestos": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:concrete_asbestos"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_concrete_smooth": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:concrete_smooth"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.concrete.desc"
+    },
+    "icon": {
+      "id": "hbm:concrete"
+    },
+    "title": {
+      "translate": "achievement.concrete"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_concrete_smooth",
+      "crafting_hbm_concrete_asbestos"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 3.5,
+    "radon": 2.5
+  },
+  "targets": "#hbm:hazard/crystal_uranium"
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "leafia:block/spinny_light_down_off"
+    },
+    "facing=down,powered=true": {
+      "model": "leafia:block/spinny_light_down_on"
+    },
+    "facing=east,powered=false": {
+      "model": "leafia:block/spinny_light_east_off"
+    },
+    "facing=east,powered=true": {
+      "model": "leafia:block/spinny_light_east_on"
+    },
+    "facing=north,powered=false": {
+      "model": "leafia:block/spinny_light_north_off"
+    },
+    "facing=north,powered=true": {
+      "model": "leafia:block/spinny_light_north_on"
+    },
+    "facing=south,powered=false": {
+      "model": "leafia:block/spinny_light_south_off"
+    },
+    "facing=south,powered=true": {
+      "model": "leafia:block/spinny_light_south_on"
+    },
+    "facing=up,powered=false": {
+      "model": "leafia:block/spinny_light_up_off"
+    },
+    "facing=up,powered=true": {
+      "model": "leafia:block/spinny_light_up_on"
+    },
+    "facing=west,powered=false": {
+      "model": "leafia:block/spinny_light_west_off"
+    },
+    "facing=west,powered=true": {
+      "model": "leafia:block/spinny_light_west_on"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 75.0,
+    "xray": 75.0
+  },
+  "targets": "#hbm:plates_welded/plutonium_241"
+}

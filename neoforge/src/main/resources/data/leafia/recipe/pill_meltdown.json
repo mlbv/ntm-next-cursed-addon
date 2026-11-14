@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "#c:dusts/coal",
+    "#c:dusts/uranium",
+    "#c:dusts/fluorite",
+    "hbm:powder_magic"
+  ],
+  "result": {
+    "id": "leafia:pill_meltdown"
+  }
+}

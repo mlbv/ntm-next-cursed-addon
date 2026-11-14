@@ -1,0 +1,172 @@
+{
+  "ambientocclusion": false,
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        -25.083784,
+        4.530514,
+        2.1175082
+      ],
+      "scale": [
+        0.285,
+        0.285,
+        0.28499997
+      ],
+      "translation": [
+        0.09749627,
+        5.6191144,
+        1.1143839
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -25.083784,
+        4.530514,
+        2.1175082
+      ],
+      "scale": [
+        0.285,
+        0.285,
+        0.28499997
+      ],
+      "translation": [
+        0.09749627,
+        5.6191144,
+        1.1143837
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0.0,
+        89.99999,
+        0.0
+      ],
+      "scale": [
+        0.7125,
+        0.7125,
+        0.7125
+      ],
+      "translation": [
+        5.223736E-6,
+        8.839999,
+        0.5000005
+      ]
+    },
+    "ground": {
+      "rotation": [
+        -0.0,
+        -89.99999,
+        0.0
+      ],
+      "scale": [
+        0.35625,
+        0.35625,
+        0.35625
+      ],
+      "translation": [
+        -2.1350309E-6,
+        1.6999998,
+        -2.3841858E-7
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30.000004,
+        44.999996,
+        -0.0
+      ],
+      "scale": [
+        0.225625,
+        0.225625,
+        0.22562501
+      ],
+      "translation": [
+        1.3113022E-6,
+        0.260325,
+        -6.6949987
+      ]
+    },
+    "head": {
+      "rotation": [
+        179.99998,
+        50.000008,
+        25.000015
+      ],
+      "scale": [
+        1.1400001,
+        1.14,
+        1.1400001
+      ],
+      "translation": [
+        2.876197,
+        -28.876457,
+        3.4277046
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        -0.0,
+        -89.99999,
+        0.0
+      ],
+      "scale": [
+        1.425,
+        1.425,
+        1.425
+      ],
+      "translation": [
+        -1.0447472E-5,
+        22.8,
+        0.0
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        15.499248,
+        -11.346807,
+        14.955147
+      ],
+      "scale": [
+        0.26718745,
+        0.2671875,
+        0.26718748
+      ],
+      "translation": [
+        -0.92687774,
+        4.9619536,
+        2.0159576
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        15.499248,
+        -11.346807,
+        14.955147
+      ],
+      "scale": [
+        0.26718745,
+        0.2671875,
+        0.26718748
+      ],
+      "translation": [
+        -2.0866702,
+        4.719668,
+        1.7072517
+      ]
+    }
+  },
+  "gui_light": "side",
+  "loader": "hbm:obj",
+  "model": "leafia:models/machine/rtg_heater/oilburner.obj",
+  "offset_y": -0.5,
+  "offset_z": -4.7683716E-7,
+  "skins": {
+    "all": [
+      "Plane"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/radiothermal",
+    "particle": "leafia:models/radiothermal"
+  }
+}

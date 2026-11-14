@@ -1,0 +1,40 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "groups": [
+    {
+      "parts": [
+        "Core"
+      ],
+      "texture": "all"
+    },
+    {
+      "parts": [
+        "posX"
+      ],
+      "texture": "all"
+    },
+    {
+      "parts": [
+        "posY"
+      ],
+      "texture": "all"
+    }
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "CX",
+    "CY",
+    "CZ",
+    "posZ",
+    "negX",
+    "negY",
+    "negZ"
+  ],
+  "model": "leafia:models/leafia/cable_spk.obj",
+  "offset_y": 0.5,
+  "textures": {
+    "all": "leafia:block/leafia/cable_spk",
+    "particle": "leafia:block/leafia/cable_spk"
+  }
+}

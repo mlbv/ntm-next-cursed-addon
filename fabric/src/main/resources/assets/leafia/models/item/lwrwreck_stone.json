@@ -1,0 +1,41 @@
+{
+  "fabric:type": "hbm:obj",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "double_sided": [
+    "Cube"
+  ],
+  "groups": [
+    {
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        -8.742278E-8,
+        0.0,
+        0.0,
+        8.742278E-8,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "Cube"
+      ],
+      "smooth": false,
+      "texture": "all"
+    }
+  ],
+  "model": "leafia:models/leafia/pwrwreck/wreck_stone.obj",
+  "offset_y": 0.5,
+  "textures": {
+    "all": "hbm:block/brick_concrete",
+    "particle": "hbm:block/brick_concrete"
+  }
+}

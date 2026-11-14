@@ -1,0 +1,16 @@
+{
+  "type": "hbm:press",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/fissite"
+    }
+  ],
+  "order": 2818,
+  "output_items": [
+    {
+      "count": 16,
+      "id": "leafia:blanket_fissite"
+    }
+  ],
+  "stamp": "plate"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "hbm:anvil_construction",
+  "input_items": [
+    {
+      "count": 2,
+      "ingredient": "hbm:steel_wall"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:dusts/redstone"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:lever"
+    },
+    {
+      "count": 3,
+      "ingredient": "hbm:wire_dense_mingrade"
+    }
+  ],
+  "order": 23041,
+  "output_items": [
+    "leafia:bm_power_box"
+  ],
+  "overlay": "construction",
+  "tier": 5
+}

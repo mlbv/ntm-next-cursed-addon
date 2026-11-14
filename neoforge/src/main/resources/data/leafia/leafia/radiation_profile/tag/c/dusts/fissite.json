@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 3.0,
+    "neutrons": 9.0
+  },
+  "targets": "#c:dusts/fissite"
+}

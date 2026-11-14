@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "expensive_mode"
+    },
+    {
+      "type": "hbm:flag",
+      "name": "!leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "hbm:item_expensive_steel_plating"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/boron"
+    },
+    {
+      "ingredient": "hbm:motor"
+    }
+  ],
+  "name": "ass.leafia.native_pwrcontrolEx",
+  "order": 60417,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "hbm:pwr_control"
+    }
+  ],
+  "power": 500
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_dfc"
+    }
+  ],
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "E": "hbm:laser_crystal_digamma",
+    "F": "hbm:block_euphemium_cluster",
+    "G": "leafia:ams_focus_booster",
+    "P": "hbm:dfc_stabilizer",
+    "R": "leafia:ams_focus_limiter"
+  },
+  "pattern": [
+    "PFP",
+    "REG",
+    "PFP"
+  ],
+  "result": {
+    "id": "leafia:ams_focus_omega"
+  }
+}

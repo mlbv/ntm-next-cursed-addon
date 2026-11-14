@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 3.0,
+    "radon": 1.125
+  },
+  "targets": "#c:dusts/uranium_235"
+}

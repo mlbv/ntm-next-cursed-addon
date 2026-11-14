@@ -1,0 +1,22 @@
+{
+  "type": "liquid",
+  "color": "#d3d8b9",
+  "nfpa": {
+    "flame": 0,
+    "health": 5,
+    "react": 0
+  },
+  "symbol": "NONE",
+  "temperature": 500,
+  "traits": {
+    "lftrcoolant": {
+      "multiplier": 1.0
+    },
+    "polluting": {
+      "release": {
+        "HEAVYMETAL": 5.0E-4,
+        "POISON": 2.5E-4
+      }
+    }
+  }
+}

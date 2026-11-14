@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "!leafia_reflector_compat"
+    }
+  ],
+  "type": "hbm:anvil_construction",
+  "input_items": [
+    {
+      "count": 5,
+      "ingredient": "hbm:rtg_unit"
+    },
+    {
+      "count": 8,
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "hbm:neutron_reflector",
+          "#c:plates/tungsten_carbide"
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:ingots/tc_alloy"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:plates/steel"
+    }
+  ],
+  "order": 23042,
+  "output_items": [
+    "leafia:heater_rt"
+  ],
+  "overlay": "construction",
+  "tier": 4
+}

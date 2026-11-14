@@ -1,0 +1,23 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "hbm:meteorite_sword_hardened"
+    },
+    {
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/cobalt",
+          "#c:plates/cobalt",
+          "#c:gems/cobalt",
+          "#c:dusts/cobalt"
+        ]
+      }
+    }
+  ],
+  "order": 3584,
+  "output_items": [
+    "hbm:meteorite_sword_alloyed"
+  ]
+}

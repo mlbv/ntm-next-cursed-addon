@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:powder_chlorophyte"
+    }
+  ],
+  "order": 2048,
+  "output_items": [
+    "hbm:powder_balefire"
+  ],
+  "required_flux": 20000000
+}

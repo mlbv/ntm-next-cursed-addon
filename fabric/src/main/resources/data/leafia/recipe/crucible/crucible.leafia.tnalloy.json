@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible",
+  "frequency": 9,
+  "icon": {
+    "id": "leafia:ingot_tnalloy"
+  },
+  "input_materials": [
+    {
+      "amount": 431,
+      "material": "steel"
+    },
+    {
+      "amount": 1,
+      "material": "taintium"
+    }
+  ],
+  "order": 3073,
+  "output_materials": [
+    {
+      "amount": 432,
+      "material": "tnalloy"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "minecraft:gravel"
+    }
+  ],
+  "order": 3328,
+  "output_items": [
+    "minecraft:coal_ore"
+  ],
+  "required_flux": 120000000
+}

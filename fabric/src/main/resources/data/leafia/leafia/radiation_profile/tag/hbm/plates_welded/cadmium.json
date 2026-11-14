@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 11.25
+    }
+  ],
+  "targets": "#hbm:plates_welded/cadmium"
+}

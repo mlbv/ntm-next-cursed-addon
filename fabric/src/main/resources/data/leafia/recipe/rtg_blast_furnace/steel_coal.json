@@ -1,0 +1,31 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/iron",
+          "#c:plates/iron",
+          "#c:gems/iron",
+          "#c:dusts/iron"
+        ]
+      }
+    },
+    {
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/coal",
+          "#c:plates/coal",
+          "#c:gems/coal",
+          "#c:dusts/coal"
+        ]
+      }
+    }
+  ],
+  "order": 0,
+  "output_items": [
+    "hbm:ingot_steel"
+  ]
+}

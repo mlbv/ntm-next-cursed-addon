@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:spk_cable",
+    "base": "leafia:item/spk_cable_base"
+  }
+}

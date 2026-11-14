@@ -1,0 +1,31 @@
+{
+  "ambientocclusion": false,
+  "double_sided": [
+    "FrameSide",
+    "FrameEnd"
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "RodsEndTop",
+    "RodsSide",
+    "RodsEnd",
+    "RodsEndBtm",
+    "FrameEndTop",
+    "FrameEndBtm"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/leafia/pwr_control_classic.obj",
+  "skins": {
+    "all": [
+      "FrameSide"
+    ],
+    "end": [
+      "FrameEnd"
+    ]
+  },
+  "textures": {
+    "all": "leafia:block/reactor_control_side",
+    "end": "leafia:block/reactor_control_top",
+    "particle": "leafia:block/reactor_control_side"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "!expensive_mode"
+    },
+    {
+      "type": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#c:plates/lead"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:concretes"
+    }
+  ],
+  "order": 63232,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "leafia:lwr_casing"
+    }
+  ],
+  "power": 500
+}

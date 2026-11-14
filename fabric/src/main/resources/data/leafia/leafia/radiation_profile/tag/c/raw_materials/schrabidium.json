@@ -1,0 +1,7 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 15.0
+  },
+  "targets": "#c:raw_materials/schrabidium"
+}

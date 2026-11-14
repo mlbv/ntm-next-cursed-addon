@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "type": "leafia:neutrons",
+      "level": 0.0
+    },
+    {
+      "type": "hbm:digamma",
+      "level": 0.333
+    }
+  ],
+  "targets": "leafia:leafia_rod_dgomega"
+}

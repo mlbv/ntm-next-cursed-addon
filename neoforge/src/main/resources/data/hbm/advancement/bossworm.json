@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:space",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "kind": "worm"
+      },
+      "trigger": "hbm:boss_killed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.bossWorm.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:coin_worm"
+    },
+    "title": {
+      "translate": "achievement.bossWorm"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

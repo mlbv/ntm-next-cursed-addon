@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:billet_nc279",
+    "leafia:billet_nc279",
+    "leafia:billet_nc279",
+    "#c:plates/iron"
+  ],
+  "result": {
+    "id": "leafia:pellet_rtg_nc279"
+  }
+}

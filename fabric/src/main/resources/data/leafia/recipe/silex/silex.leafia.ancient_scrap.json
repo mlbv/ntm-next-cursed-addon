@@ -1,0 +1,40 @@
+{
+  "type": "hbm:silex",
+  "fluid_consumed": 640,
+  "fluid_produced": 1000,
+  "input_items": [
+    {
+      "ingredient": "hbm:ancient_scrap"
+    }
+  ],
+  "laser_strength": "drx",
+  "order": 75779,
+  "output_items": [
+    [
+      {
+        "data": {
+          "id": "hbm:block_electrical_scrap"
+        },
+        "weight": 580
+      },
+      {
+        "data": {
+          "id": "hbm:undefined"
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "hbm:chlorine_pinwheel"
+        },
+        "weight": 200
+      },
+      {
+        "data": {
+          "id": "hbm:ingot_electronium"
+        },
+        "weight": 1
+      }
+    ]
+  ]
+}

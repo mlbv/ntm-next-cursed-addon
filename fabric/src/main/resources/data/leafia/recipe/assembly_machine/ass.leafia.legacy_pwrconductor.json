@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 130,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:plates/copper"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:fine_wires/tungsten"
+    }
+  ],
+  "order": 65027,
+  "output_items": [
+    "leafia:reactor_conductor"
+  ],
+  "power": 100
+}

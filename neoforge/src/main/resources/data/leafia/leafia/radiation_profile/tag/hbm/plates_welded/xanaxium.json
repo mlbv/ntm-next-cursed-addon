@@ -1,0 +1,12 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.024
+    }
+  ],
+  "radiation": {
+    "gamma": 13.200000000000001
+  },
+  "targets": "#hbm:plates_welded/xanaxium"
+}

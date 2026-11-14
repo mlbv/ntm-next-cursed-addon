@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:pu238_shield",
+    "base": "leafia:item/pu238_shield_base"
+  }
+}

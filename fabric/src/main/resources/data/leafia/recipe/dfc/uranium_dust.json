@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/uranium"
+    }
+  ],
+  "order": 4608,
+  "output_items": [
+    "hbm:powder_schrabidium"
+  ],
+  "required_flux": 200000000
+}

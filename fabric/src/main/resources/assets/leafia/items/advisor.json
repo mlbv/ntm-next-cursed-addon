@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:advisor",
+    "base": "leafia:item/advisor_base"
+  }
+}

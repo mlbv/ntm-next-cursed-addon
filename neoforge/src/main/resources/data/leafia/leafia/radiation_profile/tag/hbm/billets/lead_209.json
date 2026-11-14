@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 5000.0
+  },
+  "targets": "#hbm:billets/lead_209"
+}

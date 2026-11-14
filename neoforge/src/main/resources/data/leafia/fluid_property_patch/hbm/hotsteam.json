@@ -1,0 +1,18 @@
+{
+  "traits": {
+    "heatable": {
+      "efficiency": {
+        "BOILER": 1.0,
+        "HEATEXCHANGER": 0.25
+      },
+      "steps": [
+        {
+          "amount_produced": 1,
+          "amount_req": 10,
+          "heat_req": 18,
+          "produces": "hbm:superhotsteam"
+        }
+      ]
+    }
+  }
+}

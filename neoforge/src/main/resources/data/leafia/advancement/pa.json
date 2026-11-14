@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:fusion",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:pa_detector"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.pa.desc"
+    },
+    "icon": {
+      "id": "hbm:pa_detector"
+    },
+    "title": {
+      "translate": "advancement.leafia.pa"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

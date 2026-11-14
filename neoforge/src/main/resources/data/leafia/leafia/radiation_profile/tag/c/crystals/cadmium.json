@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 16.25
+    }
+  ],
+  "targets": "#c:crystals/cadmium"
+}

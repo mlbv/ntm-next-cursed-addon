@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 1.75
+    }
+  ],
+  "targets": "#c:plates/lead"
+}

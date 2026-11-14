@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "leafia:blanket_fissite_bundle"
+    }
+  ],
+  "order": 2816,
+  "output_items": [
+    "leafia:blanket_mysticite_bundle"
+  ]
+}

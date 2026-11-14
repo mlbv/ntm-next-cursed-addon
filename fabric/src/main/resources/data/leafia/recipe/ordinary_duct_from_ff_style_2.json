@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    {
+      "fabric:type": "hbm:matchers",
+      "base": "leafia:ff_duct",
+      "components": {
+        "minecraft:block_state": {
+          "style": "2"
+        }
+      },
+      "predicates": {
+        "leafia:ff_pipe_selection": {}
+      }
+    }
+  ],
+  "result": {
+    "id": "hbm:fluid_pipe_colored"
+  }
+}

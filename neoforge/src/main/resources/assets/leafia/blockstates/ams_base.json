@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "balefire=false": {
+      "model": "leafia:block/ams_base",
+      "y": 180
+    },
+    "balefire=true": {
+      "model": "leafia:block/ams_base_balefire",
+      "y": 180
+    }
+  }
+}

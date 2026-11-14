@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/bm_power_box"
+    },
+    "facing=north": {
+      "model": "leafia:block/bm_power_box",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "leafia:block/bm_power_box",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "leafia:block/bm_power_box",
+      "y": 180
+    }
+  }
+}

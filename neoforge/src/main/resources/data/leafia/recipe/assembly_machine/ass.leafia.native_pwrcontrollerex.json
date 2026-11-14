@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "expensive_mode"
+    },
+    {
+      "type": "hbm:flag",
+      "name": "!leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "hbm:item_expensive_lead_plating"
+    },
+    {
+      "count": 3,
+      "ingredient": "hbm:item_expensive_circuit"
+    }
+  ],
+  "name": "ass.leafia.native_pwrcontrollerEx",
+  "order": 64001,
+  "output_items": [
+    "hbm:pwr_controller"
+  ],
+  "power": 500
+}

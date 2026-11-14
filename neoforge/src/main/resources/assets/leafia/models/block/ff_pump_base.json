@@ -1,0 +1,11 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "arrow": "leafia:models/leafia/lftr/pipe_converter_arrow",
+    "box": "leafia:models/leafia/lftr/pipe_converter",
+    "ff": "leafia:models/leafia/lftr/pipe_silver",
+    "ntmf": "hbm:block/fluid_pipe_silver",
+    "particle": "leafia:models/leafia/lftr/pipe_silver"
+  }
+}

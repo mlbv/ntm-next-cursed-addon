@@ -1,0 +1,13 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 6.0
+    }
+  ],
+  "radiation": {
+    "alpha": 75000.0,
+    "gamma": 700000.0
+  },
+  "targets": "#hbm:billets/francium"
+}

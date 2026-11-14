@@ -1,0 +1,5 @@
+{
+  "craters": true,
+  "diverter_min_alive_seconds": 1800,
+  "diverter_radius_chunks": 3
+}

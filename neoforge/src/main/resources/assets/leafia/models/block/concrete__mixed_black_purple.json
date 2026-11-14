@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "leafia:block/building/mixed/concrete__mixed_black_purple_top",
+    "east": "leafia:block/building/mixed/concrete__mixed_black_purple_left",
+    "north": "leafia:block/building/mixed/concrete_black",
+    "particle": "leafia:block/building/mixed/concrete_black",
+    "south": "leafia:block/building/mixed/concrete_purple",
+    "up": "leafia:block/building/mixed/concrete__mixed_black_purple_bottom",
+    "west": "leafia:block/building/mixed/concrete__mixed_black_purple_right"
+  }
+}

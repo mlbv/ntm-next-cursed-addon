@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "connected": "leafia:block/ctm_lib/apr_empty_ctm",
+    "particle": "leafia:block/apr/apr_empty"
+  }
+}

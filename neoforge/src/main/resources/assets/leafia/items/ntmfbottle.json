@@ -1,0 +1,1223 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heavywater"
+        },
+        "when": {
+          "type": "hbm:heavywater",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heavywater_hot"
+        },
+        "when": {
+          "type": "hbm:heavywater_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lava"
+        },
+        "when": {
+          "type": "minecraft:lava",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coolant"
+        },
+        "when": {
+          "type": "hbm:coolant",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coolant_hot"
+        },
+        "when": {
+          "type": "hbm:coolant_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/perfluoromethyl"
+        },
+        "when": {
+          "type": "hbm:perfluoromethyl",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/perfluoromethyl_cold"
+        },
+        "when": {
+          "type": "hbm:perfluoromethyl_cold",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/perfluoromethyl_hot"
+        },
+        "when": {
+          "type": "hbm:perfluoromethyl_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/cryogel"
+        },
+        "when": {
+          "type": "hbm:cryogel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/mug"
+        },
+        "when": {
+          "type": "hbm:mug",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/mug_hot"
+        },
+        "when": {
+          "type": "hbm:mug_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/blood"
+        },
+        "when": {
+          "type": "hbm:blood",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/blood_hot"
+        },
+        "when": {
+          "type": "hbm:blood_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sodium"
+        },
+        "when": {
+          "type": "hbm:sodium",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sodium_hot"
+        },
+        "when": {
+          "type": "hbm:sodium_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lead"
+        },
+        "when": {
+          "type": "hbm:lead",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lead_hot"
+        },
+        "when": {
+          "type": "hbm:lead_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/thorium_salt"
+        },
+        "when": {
+          "type": "hbm:thorium_salt",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/thorium_salt_hot"
+        },
+        "when": {
+          "type": "hbm:thorium_salt_hot",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/thorium_salt_depleted"
+        },
+        "when": {
+          "type": "hbm:thorium_salt_depleted",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/hydrogen"
+        },
+        "when": {
+          "type": "hbm:hydrogen",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/oxygen"
+        },
+        "when": {
+          "type": "hbm:oxygen",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/oil"
+        },
+        "when": {
+          "type": "hbm:oil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/oil_ds"
+        },
+        "when": {
+          "type": "hbm:oil_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/crackoil"
+        },
+        "when": {
+          "type": "hbm:crackoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/crackoil_ds"
+        },
+        "when": {
+          "type": "hbm:crackoil_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coaloil"
+        },
+        "when": {
+          "type": "hbm:coaloil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/oil_coker"
+        },
+        "when": {
+          "type": "hbm:oil_coker",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/hotoil"
+        },
+        "when": {
+          "type": "hbm:hotoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/hotoil_ds"
+        },
+        "when": {
+          "type": "hbm:hotoil_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/hotcrackoil"
+        },
+        "when": {
+          "type": "hbm:hotcrackoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/hotcrackoil_ds"
+        },
+        "when": {
+          "type": "hbm:hotcrackoil_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heavyoil"
+        },
+        "when": {
+          "type": "hbm:heavyoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heavyoil_vacuum"
+        },
+        "when": {
+          "type": "hbm:heavyoil_vacuum",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/naphtha"
+        },
+        "when": {
+          "type": "hbm:naphtha",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/naphtha_ds"
+        },
+        "when": {
+          "type": "hbm:naphtha_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/naphtha_crack"
+        },
+        "when": {
+          "type": "hbm:naphtha_crack",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/naphtha_coker"
+        },
+        "when": {
+          "type": "hbm:naphtha_coker",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/reformate"
+        },
+        "when": {
+          "type": "hbm:reformate",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lightoil"
+        },
+        "when": {
+          "type": "hbm:lightoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lightoil_ds"
+        },
+        "when": {
+          "type": "hbm:lightoil_ds",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lightoil_crack"
+        },
+        "when": {
+          "type": "hbm:lightoil_crack",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lightoil_vacuum"
+        },
+        "when": {
+          "type": "hbm:lightoil_vacuum",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/bitumen"
+        },
+        "when": {
+          "type": "hbm:bitumen",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/smear"
+        },
+        "when": {
+          "type": "hbm:smear",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heatingoil"
+        },
+        "when": {
+          "type": "hbm:heatingoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/heatingoil_vacuum"
+        },
+        "when": {
+          "type": "hbm:heatingoil_vacuum",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/reclaimed"
+        },
+        "when": {
+          "type": "hbm:reclaimed",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lubricant"
+        },
+        "when": {
+          "type": "hbm:lubricant",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lpg"
+        },
+        "when": {
+          "type": "hbm:lpg",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/aromatics"
+        },
+        "when": {
+          "type": "hbm:aromatics",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/xylene"
+        },
+        "when": {
+          "type": "hbm:xylene",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/diesel"
+        },
+        "when": {
+          "type": "hbm:diesel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/diesel_reform"
+        },
+        "when": {
+          "type": "hbm:diesel_reform",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/diesel_crack"
+        },
+        "when": {
+          "type": "hbm:diesel_crack",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/diesel_crack_reform"
+        },
+        "when": {
+          "type": "hbm:diesel_crack_reform",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/kerosene"
+        },
+        "when": {
+          "type": "hbm:kerosene",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/kerosene_reform"
+        },
+        "when": {
+          "type": "hbm:kerosene_reform",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/petroil"
+        },
+        "when": {
+          "type": "hbm:petroil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/petroil_leaded"
+        },
+        "when": {
+          "type": "hbm:petroil_leaded",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/gasoline"
+        },
+        "when": {
+          "type": "hbm:gasoline",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/gasoline_leaded"
+        },
+        "when": {
+          "type": "hbm:gasoline_leaded",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coalgas"
+        },
+        "when": {
+          "type": "hbm:coalgas",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coalgas_leaded"
+        },
+        "when": {
+          "type": "hbm:coalgas_leaded",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/coalcreosote"
+        },
+        "when": {
+          "type": "hbm:coalcreosote",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/woodoil"
+        },
+        "when": {
+          "type": "hbm:woodoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/biofuel"
+        },
+        "when": {
+          "type": "hbm:biofuel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/ethanol"
+        },
+        "when": {
+          "type": "hbm:ethanol",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/fishoil"
+        },
+        "when": {
+          "type": "hbm:fishoil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sunfloweroil"
+        },
+        "when": {
+          "type": "hbm:sunfloweroil",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/nitan"
+        },
+        "when": {
+          "type": "hbm:nitan",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/balefire"
+        },
+        "when": {
+          "type": "hbm:balefire_fuel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/salient"
+        },
+        "when": {
+          "type": "hbm:salient",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/seedslurry"
+        },
+        "when": {
+          "type": "hbm:seedslurry",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/colloid"
+        },
+        "when": {
+          "type": "hbm:colloid",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/vitriol"
+        },
+        "when": {
+          "type": "hbm:vitriol",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/slop"
+        },
+        "when": {
+          "type": "hbm:slop",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/iongel"
+        },
+        "when": {
+          "type": "hbm:iongel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/peroxide"
+        },
+        "when": {
+          "type": "hbm:peroxide",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sulfuric_acid"
+        },
+        "when": {
+          "type": "hbm:sulfuric_acid",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/nitric_acid"
+        },
+        "when": {
+          "type": "hbm:nitric_acid",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/solvent"
+        },
+        "when": {
+          "type": "hbm:solvent",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/radiosolvent"
+        },
+        "when": {
+          "type": "hbm:radiosolvent",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/schrabidic"
+        },
+        "when": {
+          "type": "hbm:schrabidic",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sas3"
+        },
+        "when": {
+          "type": "hbm:sas3",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/pain"
+        },
+        "when": {
+          "type": "hbm:pain",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/death"
+        },
+        "when": {
+          "type": "hbm:death",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/watz"
+        },
+        "when": {
+          "type": "hbm:watz_mud",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/redmud"
+        },
+        "when": {
+          "type": "hbm:redmud",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/fullerene"
+        },
+        "when": {
+          "type": "hbm:fullerene",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/egg"
+        },
+        "when": {
+          "type": "hbm:egg",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/cholesterol"
+        },
+        "when": {
+          "type": "hbm:cholesterol",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/chlorocalcite_solution"
+        },
+        "when": {
+          "type": "hbm:chlorocalcite_solution",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/chlorocalcite_mix"
+        },
+        "when": {
+          "type": "hbm:chlorocalcite_mix",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/chlorocalcite_cleaned"
+        },
+        "when": {
+          "type": "hbm:chlorocalcite_cleaned",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/potassium_chloride"
+        },
+        "when": {
+          "type": "hbm:potassium_chloride",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/calcium_chloride"
+        },
+        "when": {
+          "type": "hbm:calcium_chloride",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/calcium_solution"
+        },
+        "when": {
+          "type": "hbm:calcium_solution",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/sodium_aluminate"
+        },
+        "when": {
+          "type": "hbm:sodium_aluminate",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/bauxite_solution"
+        },
+        "when": {
+          "type": "hbm:bauxite_solution",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/alumina"
+        },
+        "when": {
+          "type": "hbm:alumina",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/concrete"
+        },
+        "when": {
+          "type": "hbm:liquid_concrete",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/fracksol"
+        },
+        "when": {
+          "type": "hbm:fracksol",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/lye"
+        },
+        "when": {
+          "type": "hbm:lye",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/estradiol"
+        },
+        "when": {
+          "type": "hbm:estradiol",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/nitroglycerin"
+        },
+        "when": {
+          "type": "hbm:nitroglycerin",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/wastefluid"
+        },
+        "when": {
+          "type": "hbm:wastefluid",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/enderjuice"
+        },
+        "when": {
+          "type": "hbm:enderjuice",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_dt"
+        },
+        "when": {
+          "type": "hbm:plasma_dt",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_hd"
+        },
+        "when": {
+          "type": "hbm:plasma_hd",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_ht"
+        },
+        "when": {
+          "type": "hbm:plasma_ht",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_dh3"
+        },
+        "when": {
+          "type": "hbm:plasma_dh3",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_xm"
+        },
+        "when": {
+          "type": "hbm:plasma_xm",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/plasma_bf"
+        },
+        "when": {
+          "type": "hbm:plasma_bf",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/pheromone"
+        },
+        "when": {
+          "type": "hbm:pheromone",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/pheromone_m"
+        },
+        "when": {
+          "type": "hbm:pheromone_m",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/leafia/flibe"
+        },
+        "when": {
+          "type": "leafia:flibe",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/water"
+        },
+        "when": {
+          "type": "leafia:hot_water",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/leafia/radspice_slop"
+        },
+        "when": {
+          "type": "leafia:radspice_slop",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/leafia/pyrogel"
+        },
+        "when": {
+          "type": "leafia:pyrogel",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/leafia/cryointer"
+        },
+        "when": {
+          "type": "leafia:cryointer",
+          "amount": 333
+        }
+      }
+    ],
+    "component": "hbm:fluid_content",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "leafia:item/ntmfbottle"
+    },
+    "property": "minecraft:component"
+  }
+}

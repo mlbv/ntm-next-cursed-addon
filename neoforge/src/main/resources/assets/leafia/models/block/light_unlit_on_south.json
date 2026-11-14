@@ -1,0 +1,44 @@
+{
+  "ambientocclusion": false,
+  "emissive": [
+    "Bulb"
+  ],
+  "groups": [
+    {
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "Bulb"
+      ],
+      "texture": "all"
+    }
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Base"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/leafia/light.obj",
+  "offset_y": 0.99,
+  "shade": false,
+  "textures": {
+    "all": "leafia:solid_emissive",
+    "particle": "leafia:solid_emissive"
+  }
+}

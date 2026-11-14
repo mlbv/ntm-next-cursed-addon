@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "!leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "hbm:item_expensive_lead_plating"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:concretes"
+    }
+  ],
+  "name": "ass.leafia.native_pwrcasingEx",
+  "order": 63489,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "hbm:pwr_casing"
+    }
+  ],
+  "power": 500
+}

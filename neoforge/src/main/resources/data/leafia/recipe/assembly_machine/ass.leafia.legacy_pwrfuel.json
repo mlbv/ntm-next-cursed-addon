@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 150,
+  "input_items": [
+    {
+      "count": 2,
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "count": 4,
+      "ingredient": "hbm:neutron_reflector"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:plates/lead"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:ingots/zirconium"
+    }
+  ],
+  "order": 65026,
+  "output_items": [
+    "leafia:reactor_element"
+  ],
+  "power": 100
+}

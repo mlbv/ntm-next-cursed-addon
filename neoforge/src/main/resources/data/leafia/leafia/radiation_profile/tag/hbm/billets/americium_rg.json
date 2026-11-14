@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 4.5
+  },
+  "targets": "#hbm:billets/americium_rg"
+}

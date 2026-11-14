@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 0.6000000000000001
+  },
+  "targets": "#hbm:plates_welded/thorium"
+}

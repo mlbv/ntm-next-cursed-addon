@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft:entities/zombie"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 0.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": 1.0,
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            },
+            {
+              "function": "minecraft:limit_count",
+              "limit": {
+                "min": 1.0
+              }
+            }
+          ],
+          "name": "hbm:cap_rad"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:entities/entity_glowing_one"
+}

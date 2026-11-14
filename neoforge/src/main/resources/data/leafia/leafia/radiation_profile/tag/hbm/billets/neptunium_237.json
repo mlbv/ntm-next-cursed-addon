@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 1.25
+  },
+  "targets": "#hbm:billets/neptunium_237"
+}

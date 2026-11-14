@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "hbm:particle_digamma"
+  ],
+  "input_state": {
+    "1": {
+      "preserve": "remainder"
+    }
+  },
+  "result": {
+    "id": "leafia:leafia_rod_dgomega"
+  }
+}

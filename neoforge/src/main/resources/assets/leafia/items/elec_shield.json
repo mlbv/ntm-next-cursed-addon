@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:elec_shield",
+    "base": "leafia:item/elec_shield_base"
+  }
+}

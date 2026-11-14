@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:ams_body",
+    "base": "leafia:item/ams_base"
+  }
+}

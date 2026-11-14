@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:root",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mask_rag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_mask.desc"
+    },
+    "icon": {
+      "id": "hbm:mask_rag"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_mask"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

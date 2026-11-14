@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 6.0,
+    "neutrons": 18.0
+  },
+  "targets": "#hbm:plates_welded/fissite"
+}

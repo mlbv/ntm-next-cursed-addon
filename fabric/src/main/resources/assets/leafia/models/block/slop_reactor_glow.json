@@ -1,0 +1,36 @@
+{
+  "parent": "leafia:block/slop_reactor",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#emissive",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "light_emission": 15,
+      "to": [
+        16,
+        16,
+        0
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "emissive": "leafia:block/slop_reactor_e",
+    "particle": "leafia:block/slop_reactor"
+  }
+}

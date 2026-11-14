@@ -1,0 +1,55 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 2500,
+  "input_items": [
+    {
+      "count": 2,
+      "ingredient": "hbm:part_barrel_heavy_steel"
+    },
+    {
+      "count": 32,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 18,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:plate_desh"
+    },
+    {
+      "count": 4,
+      "ingredient": "hbm:pipes_steel"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:circuit_capacitor_board"
+    },
+    {
+      "count": 4,
+      "ingredient": "hbm:circuit_bismoid"
+    },
+    {
+      "count": 14,
+      "ingredient": "#c:ingots/starmetal"
+    },
+    {
+      "count": 5,
+      "ingredient": "hbm:plate_dalekanium"
+    },
+    {
+      "count": 16,
+      "ingredient": "hbm:powder_magic"
+    },
+    {
+      "count": 3,
+      "ingredient": "hbm:icf_controller"
+    }
+  ],
+  "order": 110337,
+  "output_items": [
+    "leafia:component_limiter"
+  ],
+  "power": 100
+}

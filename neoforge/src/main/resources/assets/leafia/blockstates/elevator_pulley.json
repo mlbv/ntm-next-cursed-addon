@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/elevator_pulley",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "leafia:block/elevator_pulley",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "leafia:block/elevator_pulley"
+    },
+    "facing=west": {
+      "model": "leafia:block/elevator_pulley",
+      "y": 90
+    }
+  }
+}

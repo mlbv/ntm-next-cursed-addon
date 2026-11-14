@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:arcwelder",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_refinery"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_refinery.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_refinery"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_refinery"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 27
+  }
+}

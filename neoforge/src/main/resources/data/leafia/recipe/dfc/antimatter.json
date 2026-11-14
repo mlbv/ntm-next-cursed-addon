@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:particle_amat"
+    }
+  ],
+  "order": 6144,
+  "output_items": [
+    "hbm:particle_aschrab"
+  ],
+  "required_flux": 3000000000
+}

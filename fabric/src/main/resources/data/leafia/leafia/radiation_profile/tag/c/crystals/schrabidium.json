@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 150.0
+  },
+  "targets": "#c:crystals/schrabidium"
+}

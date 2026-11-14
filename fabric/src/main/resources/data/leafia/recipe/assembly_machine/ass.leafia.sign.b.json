@@ -1,0 +1,15 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 20,
+  "input_items": [
+    {
+      "ingredient": "#c:plates/iron"
+    }
+  ],
+  "name": "ass.leafia.sign.B",
+  "order": 110351,
+  "output_items": [
+    "leafia:letter_sign_b"
+  ],
+  "power": 10
+}

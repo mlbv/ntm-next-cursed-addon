@@ -1,0 +1,39 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "Base",
+    "Frame",
+    "Containment",
+    "ContainmentInside",
+    "Hemisphere",
+    "Tower",
+    "Cover1",
+    "Charge1",
+    "Charge2",
+    "Charge3",
+    "Charge4",
+    "SolidBlack",
+    "Door",
+    "DoorAlt",
+    "Handle",
+    "Cover4",
+    "Cover3",
+    "Cover2"
+  ],
+  "model": "leafia:models/solblaster.obj",
+  "skins": {
+    "all": [
+      "Stain"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/crafting/solblaster/stain",
+    "particle": "leafia:_integrated/machines/crafting/solblaster/stain"
+  },
+  "tiled": [
+    "Stain"
+  ],
+  "translucent": true
+}

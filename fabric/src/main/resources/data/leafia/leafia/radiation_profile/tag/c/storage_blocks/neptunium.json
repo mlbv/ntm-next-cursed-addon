@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:storage_blocks/neptunium_237",
+  "radiation": {
+    "alpha": 25.0
+  },
+  "targets": "#c:storage_blocks/neptunium"
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 0.30000001192092896,
+    "neutrons": 0.9000000357627869
+  },
+  "targets": "#c:tiny_dusts/fissite"
+}

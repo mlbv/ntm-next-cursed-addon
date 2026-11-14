@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:fuzzy_identifier",
+    "base": "leafia:item/fuzzy_identifier_carrier"
+  }
+}

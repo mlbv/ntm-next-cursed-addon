@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 10.0,
+    "neutrons": 30.0
+  },
+  "targets": "#c:gems/fissium"
+}

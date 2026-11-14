@@ -1,0 +1,57 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "hbm:any",
+      "ingredients": [
+        {
+          "neoforge:ingredient_type": "hbm:matchers",
+          "base": "leafia:ff_duct",
+          "components": {
+            "minecraft:block_state": {
+              "style": "0"
+            }
+          },
+          "predicates": {
+            "leafia:ff_pipe_selection": {}
+          }
+        },
+        {
+          "neoforge:ingredient_type": "hbm:matchers",
+          "base": "leafia:ff_duct",
+          "components": {
+            "minecraft:block_state": {
+              "style": "1"
+            }
+          },
+          "predicates": {
+            "leafia:ff_pipe_selection": {}
+          }
+        },
+        {
+          "neoforge:ingredient_type": "hbm:matchers",
+          "base": "leafia:ff_duct",
+          "components": {
+            "minecraft:block_state": {
+              "style": "2"
+            }
+          },
+          "predicates": {
+            "leafia:ff_pipe_selection": {}
+          }
+        }
+      ]
+    },
+    "D": "hbm:ducttape",
+    "S": "hbm:brick_compound"
+  },
+  "pattern": [
+    "SAS",
+    "ADA",
+    "SAS"
+  ],
+  "result": {
+    "count": 8,
+    "id": "leafia:ff_duct_solid_shielded"
+  }
+}

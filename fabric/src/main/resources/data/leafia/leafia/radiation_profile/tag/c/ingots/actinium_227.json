@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 30.0
+  },
+  "targets": "#c:ingots/actinium_227"
+}

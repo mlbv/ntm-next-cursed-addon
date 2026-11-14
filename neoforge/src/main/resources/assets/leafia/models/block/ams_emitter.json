@@ -1,0 +1,18 @@
+{
+  "ambientocclusion": false,
+  "double_sided": [
+    "Circle"
+  ],
+  "gui_light": "side",
+  "loader": "hbm:obj",
+  "model": "leafia:models/ams/ams_emitter.obj",
+  "skins": {
+    "all": [
+      "Circle"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/ams/ams_emitter",
+    "particle": "leafia:_integrated/machines/ams/ams_emitter"
+  }
+}

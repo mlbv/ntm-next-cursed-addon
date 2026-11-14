@@ -1,0 +1,17 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": true,
+  "gui_light": "side",
+  "model": "leafia:models/leafia/elevators/elevator_shaft.obj",
+  "offset_x": -0.5,
+  "offset_z": -0.5,
+  "skins": {
+    "all": [
+      "Shaft"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/leafia/elevator/support",
+    "particle": "leafia:models/leafia/elevator/support"
+  }
+}

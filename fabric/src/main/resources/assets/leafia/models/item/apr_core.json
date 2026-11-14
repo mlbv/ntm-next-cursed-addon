@@ -1,0 +1,7 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "particle": "leafia:_integrated/machines/reactors/apr/apr_core"
+  }
+}

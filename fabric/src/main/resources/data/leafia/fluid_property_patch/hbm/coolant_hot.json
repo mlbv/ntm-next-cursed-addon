@@ -1,0 +1,19 @@
+{
+  "temperature": 400,
+  "traits": {
+    "heatable": {
+      "efficiency": {
+        "BOILER": 1.0,
+        "HEATEXCHANGER": 1.0
+      },
+      "steps": [
+        {
+          "amount_produced": 1,
+          "amount_req": 1,
+          "heat_req": 700,
+          "produces": "leafia:coolant_mal"
+        }
+      ]
+    }
+  }
+}

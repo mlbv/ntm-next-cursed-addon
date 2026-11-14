@@ -1,0 +1,13 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 6.0
+    }
+  ],
+  "radiation": {
+    "alpha": 900000.0,
+    "gamma": 8400000.0
+  },
+  "targets": "#hbm:plates_welded/francium"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    {
+      "neoforge:ingredient_type": "hbm:matchers",
+      "base": "leafia:ff_duct",
+      "components": {
+        "minecraft:block_state": {
+          "style": "2"
+        }
+      },
+      "predicates": {
+        "leafia:ff_pipe_selection": {}
+      }
+    },
+    "#c:plates/aluminum"
+  ],
+  "result": {
+    "id": "leafia:ff_converter"
+  }
+}

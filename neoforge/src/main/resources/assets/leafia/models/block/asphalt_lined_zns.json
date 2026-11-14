@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "leafia:block/building/lined_asphalt/asphalt",
+    "particle": "leafia:block/building/lined_asphalt/asphalt",
+    "side": "leafia:block/building/lined_asphalt/asphalt",
+    "top": "leafia:block/building/lined_asphalt/zns"
+  }
+}

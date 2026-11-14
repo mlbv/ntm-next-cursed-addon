@@ -1,0 +1,1 @@
+The rbmk_element_realersim and rbmk_element_realersim_mod column sprites are copied without pixel changes from NTM-Cursed-Addon assets/hbm/textures/blocks/rbmk. The existing HBM inner and fuel sheets are reused; their decoded pixels match the consumed source sheets. These assets retain their original authorship.

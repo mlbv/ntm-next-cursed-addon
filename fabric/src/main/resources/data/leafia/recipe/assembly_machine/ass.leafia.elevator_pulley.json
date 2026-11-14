@@ -1,0 +1,25 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "count": 2,
+      "ingredient": "#c:concretes"
+    },
+    {
+      "count": 3,
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "ingredient": "hbm:motor"
+    },
+    {
+      "ingredient": "hbm:circuit_basic"
+    }
+  ],
+  "order": 110403,
+  "output_items": [
+    "leafia:elevator_pulley"
+  ],
+  "power": 50
+}

@@ -1,0 +1,23 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/cobalt",
+          "#c:plates/cobalt",
+          "#c:gems/cobalt",
+          "#c:dusts/cobalt"
+        ]
+      }
+    },
+    {
+      "ingredient": "hbm:powder_meteorite"
+    }
+  ],
+  "order": 3328,
+  "output_items": [
+    "hbm:ingot_meteorite"
+  ]
+}

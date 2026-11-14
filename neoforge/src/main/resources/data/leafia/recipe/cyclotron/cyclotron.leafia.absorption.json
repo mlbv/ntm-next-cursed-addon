@@ -1,0 +1,16 @@
+{
+  "type": "hbm:cyclotron",
+  "amat": 150,
+  "input_items": [
+    {
+      "ingredient": "hbm:powder_magic"
+    },
+    {
+      "ingredient": "leafia:particle_chydalium"
+    }
+  ],
+  "order": 10498,
+  "output_items": [
+    "leafia:particle_absorption"
+  ]
+}

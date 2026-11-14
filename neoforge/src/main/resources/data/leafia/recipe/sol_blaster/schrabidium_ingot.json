@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/schrabidium"
+    }
+  ],
+  "order": 0,
+  "output_items": [
+    "hbm:nugget_euphemium"
+  ]
+}

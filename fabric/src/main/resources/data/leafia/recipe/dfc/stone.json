@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "minecraft:stone"
+    }
+  ],
+  "order": 3072,
+  "output_items": [
+    "minecraft:iron_ore"
+  ],
+  "required_flux": 120000000
+}

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:dfc_component",
+    "base": "hbm:item/dfc_injector_base"
+  }
+}

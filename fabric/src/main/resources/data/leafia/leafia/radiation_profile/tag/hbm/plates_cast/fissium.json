@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 30.0,
+    "neutrons": 90.0
+  },
+  "targets": "#hbm:plates_cast/fissium"
+}

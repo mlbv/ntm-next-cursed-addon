@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "leafia:block/meteor_diverter_unlit"
+    },
+    "lit=true": {
+      "model": "leafia:block/meteor_diverter_lit"
+    }
+  }
+}

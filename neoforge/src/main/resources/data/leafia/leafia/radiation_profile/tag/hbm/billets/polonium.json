@@ -1,0 +1,7 @@
+{
+  "base_tag": "hbm:billets/polonium_210",
+  "radiation": {
+    "alpha": 37.5
+  },
+  "targets": "#hbm:billets/polonium"
+}

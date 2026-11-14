@@ -1,0 +1,35 @@
+{
+  "parent": "leafia:progress_oil_2",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_fracking_tower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_oil_3.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "hbm:machine_fracking_tower"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_oil_3"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

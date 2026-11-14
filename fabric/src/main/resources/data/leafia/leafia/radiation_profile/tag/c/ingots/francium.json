@@ -1,0 +1,13 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 6.0
+    }
+  ],
+  "radiation": {
+    "alpha": 150000.0,
+    "gamma": 1400000.0
+  },
+  "targets": "#c:ingots/francium"
+}

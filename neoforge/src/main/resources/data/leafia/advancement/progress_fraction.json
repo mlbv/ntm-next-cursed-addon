@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:progress_refinery",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_fraction_tower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_fraction.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_fraction_tower"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_fraction"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 37
+  }
+}

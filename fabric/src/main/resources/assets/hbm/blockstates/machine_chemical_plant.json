@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "destroyed=false,facing=east": {
+      "model": "hbm:block/machine_chemical_plant"
+    },
+    "destroyed=false,facing=north": {
+      "model": "hbm:block/machine_chemical_plant",
+      "y": 270
+    },
+    "destroyed=false,facing=south": {
+      "model": "hbm:block/machine_chemical_plant",
+      "y": 90
+    },
+    "destroyed=false,facing=west": {
+      "model": "hbm:block/machine_chemical_plant",
+      "y": 180
+    },
+    "destroyed=true,facing=east": {
+      "model": "leafia:block/chemical_plant_destroyed"
+    },
+    "destroyed=true,facing=north": {
+      "model": "leafia:block/chemical_plant_destroyed",
+      "y": 270
+    },
+    "destroyed=true,facing=south": {
+      "model": "leafia:block/chemical_plant_destroyed",
+      "y": 90
+    },
+    "destroyed=true,facing=west": {
+      "model": "leafia:block/chemical_plant_destroyed",
+      "y": 180
+    }
+  }
+}

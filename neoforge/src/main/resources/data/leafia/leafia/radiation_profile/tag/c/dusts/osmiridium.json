@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.012
+    }
+  ],
+  "targets": "#c:dusts/osmiridium"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_osmiridium"
+  ],
+  "result": {
+    "id": "leafia:block_welded_osmiridium"
+  }
+}

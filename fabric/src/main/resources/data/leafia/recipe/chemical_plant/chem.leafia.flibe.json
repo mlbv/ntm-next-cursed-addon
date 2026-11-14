@@ -1,0 +1,63 @@
+{
+  "type": "hbm:chemical_plant",
+  "custom_localization": true,
+  "duration": 60,
+  "icon": {
+    "components": {
+      "hbm:fluid_content": {
+        "type": "leafia:flibe",
+        "amount": 0
+      },
+      "minecraft:custom_model_data": {
+        "colors": [
+          -2893639
+        ]
+      }
+    },
+    "id": "hbm:fluid_icon"
+  },
+  "input_fluids": [
+    {
+      "type": "hbm:sulfuric_acid",
+      "amount": 2000
+    }
+  ],
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/beryllium"
+    },
+    {
+      "ingredient": "#c:ingots/lithium"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:dusts/fluorite"
+    }
+  ],
+  "order": 22017,
+  "output_fluids": [
+    {
+      "type": "leafia:flibe",
+      "amount": 2700
+    },
+    {
+      "type": "minecraft:water",
+      "amount": 2000
+    },
+    {
+      "type": "hbm:oxygen",
+      "amount": 2000
+    }
+  ],
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:ingot_calcium"
+    },
+    {
+      "count": 2,
+      "id": "hbm:sulfur"
+    }
+  ],
+  "power": 400
+}

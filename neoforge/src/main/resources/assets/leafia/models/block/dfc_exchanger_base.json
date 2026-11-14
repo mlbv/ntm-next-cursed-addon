@@ -1,0 +1,8 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "cursed": "leafia:models/leafia/dfc/core_exchanger",
+    "particle": "hbm:block/dfc_receiver"
+  }
+}

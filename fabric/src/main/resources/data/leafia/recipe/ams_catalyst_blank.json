@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_dfc"
+    }
+  ],
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "E": "#c:ingots/euphemium",
+    "T": "#c:dusts/tennessine"
+  },
+  "pattern": [
+    "TET",
+    "ETE",
+    "TET"
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_blank"
+  }
+}

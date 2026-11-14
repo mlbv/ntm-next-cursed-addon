@@ -1,0 +1,18 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "Blades"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/windturbine_upgright.obj",
+  "skins": {
+    "all": [
+      "Base"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/machines/wind_turbines/windturbine_upright",
+    "particle": "leafia:_integrated/machines/wind_turbines/windturbine_upright"
+  }
+}

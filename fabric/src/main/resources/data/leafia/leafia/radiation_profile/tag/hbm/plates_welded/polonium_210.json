@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 450.0
+  },
+  "targets": "#hbm:plates_welded/polonium_210"
+}

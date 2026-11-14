@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "contamination=0": {
+      "model": "leafia:block/waste_terracotta_0"
+    },
+    "contamination=1": {
+      "model": "leafia:block/waste_terracotta_1"
+    },
+    "contamination=2": {
+      "model": "leafia:block/waste_terracotta_2"
+    },
+    "contamination=3": {
+      "model": "leafia:block/waste_terracotta_3"
+    },
+    "contamination=4": {
+      "model": "leafia:block/waste_terracotta_4"
+    },
+    "contamination=5": {
+      "model": "leafia:block/waste_terracotta_5"
+    },
+    "contamination=6": {
+      "model": "leafia:block/waste_terracotta_6"
+    }
+  }
+}

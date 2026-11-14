@@ -1,0 +1,39 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 600,
+  "input_items": [
+    {
+      "count": 6,
+      "ingredient": "#hbm:shells/steel"
+    },
+    {
+      "count": 24,
+      "ingredient": "#hbm:plates_cast/copper"
+    },
+    {
+      "count": 16,
+      "ingredient": "#hbm:ingots/any_hard_plastic"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:circuit_controller_advanced"
+    },
+    {
+      "count": 16,
+      "ingredient": "hbm:circuit_capacitor_board"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:crystal_diamond"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:glass_quartz"
+    }
+  ],
+  "order": 108545,
+  "output_items": [
+    "leafia:sat_head_laser"
+  ],
+  "power": 100
+}

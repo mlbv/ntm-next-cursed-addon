@@ -1,0 +1,9 @@
+{
+  "radiation": {
+    "beta": 375.0,
+    "gamma": 150.0,
+    "neutrons": 75.0,
+    "xray": 375.0
+  },
+  "targets": "hbm:nuclear_waste"
+}

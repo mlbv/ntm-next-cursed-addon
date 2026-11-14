@@ -1,0 +1,31 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 90,
+  "input_fluids": [
+    {
+      "type": "hbm:coolant",
+      "amount": 2000
+    },
+    {
+      "type": "hbm:perfluoromethyl_cold",
+      "amount": 1800
+    }
+  ],
+  "input_items": [
+    {
+      "ingredient": "hbm:pellet_charged"
+    }
+  ],
+  "order": 22018,
+  "output_fluids": [
+    {
+      "type": "leafia:cryointer",
+      "amount": 2000
+    },
+    {
+      "type": "hbm:perfluoromethyl",
+      "amount": 1800
+    }
+  ],
+  "power": 500
+}

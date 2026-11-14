@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "type": "leafia:sharp",
+      "level": 40.0
+    }
+  ],
+  "targets": "hbm:blades_desh"
+}

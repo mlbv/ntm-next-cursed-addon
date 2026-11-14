@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 1.2500000186264515,
+    "xray": 1.2500000186264515
+  },
+  "targets": "#c:nuggets/plutonium_241"
+}

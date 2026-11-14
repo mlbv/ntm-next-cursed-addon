@@ -1,0 +1,16 @@
+{
+  "fusion": {
+    "type": "connecting",
+    "connections": {
+      "type": "match_state",
+      "block": "leafia:apr_component",
+      "properties": {
+        "variant": [
+          "hull",
+          "hull_assembled"
+        ]
+      }
+    },
+    "layout": "full"
+  }
+}

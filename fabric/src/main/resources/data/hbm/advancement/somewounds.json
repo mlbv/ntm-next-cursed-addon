@@ -1,0 +1,27 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "impossible": {
+      "trigger": "hbm:bled_out"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.someWounds.desc"
+    },
+    "icon": {
+      "id": "hbm:injector_knife"
+    },
+    "title": {
+      "translate": "achievement.someWounds"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "rewards": {
+    "experience": 17
+  }
+}

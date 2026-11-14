@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "contamination=2": {
+      "model": "leafia:block/scorched_earth_2"
+    },
+    "contamination=3": {
+      "model": "leafia:block/scorched_earth_3"
+    },
+    "contamination=4": {
+      "model": "leafia:block/scorched_earth_4"
+    },
+    "contamination=5": {
+      "model": "leafia:block/scorched_earth_5"
+    },
+    "contamination=6": {
+      "model": "leafia:block/scorched_earth_6"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "hbm:assembly",
+  "criteria": {
+    "crafting_hbm_machine_chemical_plant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_chemical_plant"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_machine_chemplant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_chemical_plant"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.chemplant.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_chemical_plant"
+    },
+    "title": {
+      "translate": "achievement.chemplant"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_machine_chemical_plant",
+      "crafting_hbm_machine_chemplant"
+    ]
+  ]
+}

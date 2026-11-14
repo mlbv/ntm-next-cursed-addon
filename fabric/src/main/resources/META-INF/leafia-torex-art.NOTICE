@@ -1,0 +1,13 @@
+LCE Torex effect source assets
+
+LCE simulation, renderer and nuclear sound samples originate from NTM-Cursed-Addon:
+https://github.com/Warfactory-Official/NTM-Cursed-Addon
+src/main/java/com/custom_hbm/contents/torex/{LCETorex,LCETorexRender}.java
+src/main/resources/assets/leafia/sounds/weapon/{nuclearExplosion,nuclearexplosion_louder,nuclear_distant_mix_overdrive,nuclear_mini,mukeExplosion}.ogg
+
+Particle artwork originates from HBM Nuclear Tech Community Edition:
+https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE
+src/main/resources/assets/hbm/textures/particle/{particle_base,flare}.png
+
+Source binary assets are retained without redrawing. Two mixed-case sample paths are lowercase in this
+port because Minecraft identifiers require lowercase paths.

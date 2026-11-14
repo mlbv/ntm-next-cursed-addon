@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:pwr_fragment",
+    "base": "leafia:item/lwr_piece",
+    "mesh": "leafia:models/leafia/pwrdebris/concrete_unwrap.obj"
+  }
+}

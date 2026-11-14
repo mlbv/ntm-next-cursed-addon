@@ -1,0 +1,43 @@
+{
+  "parent": "hbm:manhattan",
+  "criteria": {
+    "crafting_hbm_ingot_schrabidium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:ingot_schrabidium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_nugget_schrabidium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:nugget_schrabidium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.schrab.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "hbm:ingot_schrabidium"
+    },
+    "title": {
+      "translate": "achievement.schrab"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_ingot_schrabidium",
+      "crafting_hbm_nugget_schrabidium"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:fuel_retained",
+    "base": "leafia:item/leafia_rod_lead",
+    "casing": "leafia:item/leafia_rod_lead"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 32.5
+    }
+  ],
+  "targets": "#c:crystals/arsenic"
+}

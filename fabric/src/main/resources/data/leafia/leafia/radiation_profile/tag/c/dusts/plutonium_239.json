@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 15.0
+  },
+  "targets": "#c:dusts/plutonium_239"
+}

@@ -1,0 +1,10 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 5.6875
+    }
+  ],
+  "mutex": 1,
+  "targets": "hbm:crystal_lead"
+}

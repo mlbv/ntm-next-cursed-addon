@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:blanket_mysticite_bundle"
+  ],
+  "result": {
+    "count": 16,
+    "id": "leafia:blanket_mysticite"
+  }
+}

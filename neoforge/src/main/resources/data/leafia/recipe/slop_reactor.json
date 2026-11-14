@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:slop_reactor_casing",
+    "hbm:circuit_analog"
+  ],
+  "result": {
+    "id": "leafia:slop_reactor"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 6000,
+  "input_items": [
+    {
+      "count": 5,
+      "ingredient": "leafia:component_limiter"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 64,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 16,
+      "ingredient": "hbm:plate_dineutronium"
+    },
+    {
+      "count": 6,
+      "ingredient": "hbm:circuit_bismoid"
+    },
+    {
+      "count": 16,
+      "ingredient": "hbm:pipes_steel"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:motor"
+    },
+    {
+      "ingredient": "hbm:entanglement_kit"
+    }
+  ],
+  "order": 110396,
+  "output_items": [
+    "leafia:ams_limiter"
+  ],
+  "power": 100
+}

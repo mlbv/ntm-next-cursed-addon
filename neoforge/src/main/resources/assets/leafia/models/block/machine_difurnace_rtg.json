@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "leafia:block/rtg_difurnace_front_off",
+    "side": "leafia:block/machine_rtg_furnace_side_alt",
+    "top": "leafia:block/rtg_difurnace_top_off"
+  }
+}

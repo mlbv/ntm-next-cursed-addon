@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/plutonium"
+    }
+  ],
+  "order": 5888,
+  "output_items": [
+    "hbm:powder_euphemium"
+  ],
+  "required_flux": 2000000000
+}

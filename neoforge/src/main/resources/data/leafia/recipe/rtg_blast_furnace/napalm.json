@@ -1,0 +1,21 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "components": {
+        "hbm:fluid_content": {
+          "type": "hbm:gasoline",
+          "amount": 1000
+        }
+      },
+      "ingredient": "hbm:canister"
+    },
+    {
+      "ingredient": "#c:slime_balls"
+    }
+  ],
+  "order": 2048,
+  "output_items": [
+    "hbm:canister_napalm"
+  ]
+}

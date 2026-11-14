@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:nuggets/polonium_210",
+  "radiation": {
+    "alpha": 7.500000111758709
+  },
+  "targets": "#c:nuggets/polonium"
+}

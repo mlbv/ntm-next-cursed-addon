@@ -1,0 +1,34 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/tungsten",
+          "#c:plates/tungsten",
+          "#c:gems/tungsten",
+          "#c:dusts/tungsten"
+        ]
+      }
+    },
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#hbm:ingots/any_coke",
+          "#hbm:plates/any_coke",
+          "#hbm:gems/any_coke",
+          "#hbm:dusts/any_coke"
+        ]
+      }
+    }
+  ],
+  "order": 1792,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:neutron_reflector"
+    }
+  ]
+}

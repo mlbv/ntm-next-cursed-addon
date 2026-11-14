@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 40,
+  "input_items": [
+    {
+      "count": 6,
+      "ingredient": "#hbm:plates_welded/steel"
+    },
+    {
+      "ingredient": "hbm:circuit_basic"
+    }
+  ],
+  "order": 110402,
+  "output_items": [
+    "leafia:elevator_skyliftfloor"
+  ],
+  "power": 50
+}

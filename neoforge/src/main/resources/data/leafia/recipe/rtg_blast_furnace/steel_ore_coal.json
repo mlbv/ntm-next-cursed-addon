@@ -1,0 +1,26 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": "#c:ores/iron"
+    },
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/coal",
+          "#c:plates/coal",
+          "#c:gems/coal",
+          "#c:dusts/coal"
+        ]
+      }
+    }
+  ],
+  "order": 512,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:ingot_steel"
+    }
+  ]
+}

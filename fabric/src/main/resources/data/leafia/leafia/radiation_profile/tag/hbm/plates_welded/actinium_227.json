@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 180.0
+  },
+  "targets": "#hbm:plates_welded/actinium_227"
+}

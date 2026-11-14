@@ -1,0 +1,11 @@
+Special-pipe utility models and textures originate from NTM-Cursed-Addon
+https://github.com/Warfactory-Official/NTM-Cursed-Addon
+revision 7fbbf7953415bc05738c767fe169a9227f1e16e7
+assets/leafia/models/leafia/lftr/{pipe_ff_bright_flat,pump,converter}.obj
+assets/leafia/textures/models/leafia/lftr/{pipe_silver,pipe_silver_overlay,pipe_colored_overlay,pipe_converter,pipe_converter_arrow}.png
+assets/leafia/textures/items/leafia/fuzzy_identifier.png
+
+Rad-shielded special-pipe texture originates from HBM Nuclear Tech Community Edition
+https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE
+revision 9b990a27ad95139f51692199e59c3fe127577cd9
+src/main/resources/assets/hbm/textures/blocks/fluid_duct_solid_sealed.png

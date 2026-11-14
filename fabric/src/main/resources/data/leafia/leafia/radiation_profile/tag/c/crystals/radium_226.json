@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 75.0,
+    "radon": 50.0
+  },
+  "targets": "#c:crystals/radium_226"
+}

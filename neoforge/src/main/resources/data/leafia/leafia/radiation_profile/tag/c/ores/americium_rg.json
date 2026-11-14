@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 9.0
+  },
+  "targets": "#c:ores/americium_rg"
+}

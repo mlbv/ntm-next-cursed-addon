@@ -1,0 +1,9 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:lwr_port"
+  ],
+  "result": {
+    "id": "leafia:lwr_occs_in"
+  }
+}

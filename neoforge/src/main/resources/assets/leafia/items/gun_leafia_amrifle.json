@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:am_rifle",
+    "base": "leafia:item/gun_leafia_amrifle_base"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "leafia:ff_duct",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "style"
+              ]
+            }
+          ],
+          "name": "leafia:ff_duct"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:blocks/ff_duct"
+}

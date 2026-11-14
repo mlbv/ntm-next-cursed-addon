@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:reactor_element_blank"
+  ],
+  "result": {
+    "id": "leafia:reactor_element"
+  }
+}

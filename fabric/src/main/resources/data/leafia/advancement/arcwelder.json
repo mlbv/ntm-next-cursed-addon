@@ -1,0 +1,34 @@
+{
+  "parent": "leafia:progress_oil_1",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_arc_welder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.arcwelder.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_arc_welder"
+    },
+    "title": {
+      "translate": "advancement.leafia.arcwelder"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

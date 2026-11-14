@@ -1,0 +1,42 @@
+{
+  "parent": "leafia:progress_steel",
+  "criteria": {
+    "crafting_hbm_machine_assembler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_assembly_machine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_machine_assembly_machine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_assembly_machine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.assembly.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_assembly_machine"
+    },
+    "title": {
+      "translate": "achievement.assembly"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_machine_assembly_machine",
+      "crafting_hbm_machine_assembler"
+    ]
+  ]
+}

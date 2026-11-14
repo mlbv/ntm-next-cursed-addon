@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "leafia:waste_snow_block",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "contamination"
+              ]
+            }
+          ],
+          "name": "leafia:waste_snow_block"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:blocks/waste_snow_block"
+}

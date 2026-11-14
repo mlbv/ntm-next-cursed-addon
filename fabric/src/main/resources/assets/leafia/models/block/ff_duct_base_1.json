@@ -1,0 +1,9 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "all": "leafia:models/leafia/lftr/pipe_silver",
+    "overlay": "leafia:models/leafia/lftr/pipe_silver_overlay",
+    "particle": "leafia:models/leafia/lftr/pipe_silver"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "filter": true,
+  "hazards": [
+    "particle_coarse",
+    "gas_monoxide",
+    "particle_fine"
+  ],
+  "targets": "hbm:gas_mask_filter_mono"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:gas_centrifuge",
+  "consumed": 300,
+  "duration": 150,
+  "order": 1540,
+  "output_items": [
+    {
+      "count": 3,
+      "id": "hbm:nugget_u233"
+    },
+    "hbm:fluorite"
+  ],
+  "power": 200,
+  "requires_upgrade": true,
+  "stage": "heu233f6"
+}

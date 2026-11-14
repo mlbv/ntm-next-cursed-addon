@@ -1,0 +1,39 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 100,
+  "input_fluids": [
+    {
+      "type": "hbm:perfluoromethyl_cold",
+      "amount": 8000
+    },
+    {
+      "type": "hbm:stellar_flux",
+      "amount": 4000
+    }
+  ],
+  "input_items": [
+    {
+      "count": 48,
+      "ingredient": "#c:ingots/dineutronium"
+    },
+    {
+      "count": 32,
+      "ingredient": "hbm:powder_spark_mix"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:coil_magnetized_tungsten"
+    }
+  ],
+  "order": 22023,
+  "output_fluids": [
+    {
+      "type": "hbm:perfluoromethyl_hot",
+      "amount": 8000
+    }
+  ],
+  "output_items": [
+    "leafia:battery_pack_battery_spk"
+  ],
+  "power": 500000
+}

@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 5.000000149011612,
+    "gamma": 10.000000298023224,
+    "xray": 5.000000149011612
+  },
+  "targets": "#hbm:billets/cobalt_60"
+}

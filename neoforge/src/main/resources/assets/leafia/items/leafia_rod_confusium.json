@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "leafia:fuel_native",
+    "base": "leafia:item/leafia_rod_confusium",
+    "casing": "leafia:item/leafia_rod_confusium",
+    "special": true
+  }
+}

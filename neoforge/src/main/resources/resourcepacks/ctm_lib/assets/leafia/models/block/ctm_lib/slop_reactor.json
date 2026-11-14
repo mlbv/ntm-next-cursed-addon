@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "connected": "leafia:block/ctm_lib/slop_reactor_ctm",
+    "particle": "leafia:block/slop_reactor"
+  }
+}

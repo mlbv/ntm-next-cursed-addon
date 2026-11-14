@@ -1,0 +1,10 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "hbm:egg_balefire"
+    }
+  ],
+  "kind": "destroy",
+  "order": 3328
+}

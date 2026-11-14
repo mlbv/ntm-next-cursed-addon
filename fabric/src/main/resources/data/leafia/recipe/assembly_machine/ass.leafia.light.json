@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 20,
+  "input_fluids": [
+    {
+      "type": "hbm:mercury",
+      "amount": 5
+    }
+  ],
+  "input_items": [
+    {
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:nuggets/iron"
+    },
+    {
+      "ingredient": "minecraft:glass_pane"
+    },
+    {
+      "ingredient": "#c:fine_wires/mingrade"
+    }
+  ],
+  "order": 110376,
+  "output_items": [
+    "leafia:light_unlit"
+  ],
+  "power": 50
+}

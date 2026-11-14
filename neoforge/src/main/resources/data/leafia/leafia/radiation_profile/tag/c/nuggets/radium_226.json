@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 0.7500000111758709,
+    "radon": 0.5000000074505806
+  },
+  "targets": "#c:nuggets/radium_226"
+}

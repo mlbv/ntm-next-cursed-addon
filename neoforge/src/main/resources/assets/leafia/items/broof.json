@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:broof",
+    "base": "leafia:item/broof"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "hbm:centrifuge",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "leafia:block_xanaxium"
+    }
+  ],
+  "order": 1,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "leafia:powder_xanaxium"
+    },
+    {
+      "count": 2,
+      "id": "leafia:powder_xanaxium"
+    },
+    {
+      "count": 25,
+      "id": "leafia:powder_osmiridium"
+    },
+    {
+      "count": 25,
+      "id": "leafia:powder_osmiridium"
+    }
+  ],
+  "power": 200
+}

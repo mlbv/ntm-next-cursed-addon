@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:block_welded_osmiridium"
+  ],
+  "result": {
+    "count": 9,
+    "id": "hbm:plate_welded_osmiridium"
+  }
+}

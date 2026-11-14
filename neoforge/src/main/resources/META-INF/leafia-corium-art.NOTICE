@@ -1,0 +1,7 @@
+Baleonite and Chernobylite artwork
+
+The four sellafield_slaked textures and resources/ores/corium/chernobylite.png originate in NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339, src/main/resources/assets/leafia/textures/blocks/.
+
+The twenty-four Baleonite skins are generated from those four source textures using the original six color pairs and red-channel transform authored in BaleoniteBlock, followed by the original HBM Community Edition RGBMutatorInterpolatedComponentRemap equation. No new bitmap artwork is introduced.
+
+Retain the upstream project authorship and licence notices.

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 2.5
+  },
+  "targets": "#c:ingots/neptunium_237"
+}

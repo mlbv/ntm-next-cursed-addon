@@ -1,0 +1,13 @@
+{
+  "type": "hbm:press",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/fissite"
+    }
+  ],
+  "order": 2817,
+  "output_items": [
+    "leafia:plate_fissite"
+  ],
+  "stamp": "plate"
+}

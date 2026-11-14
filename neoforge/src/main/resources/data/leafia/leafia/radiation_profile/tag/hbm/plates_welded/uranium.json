@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 2.0999999999999996,
+    "radon": 1.5
+  },
+  "targets": "#hbm:plates_welded/uranium"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "hbm:particle_empty",
+    "#c:dusts/chydalium",
+    "hbm:pellet_charged"
+  ],
+  "result": {
+    "id": "leafia:particle_chydalium"
+  }
+}

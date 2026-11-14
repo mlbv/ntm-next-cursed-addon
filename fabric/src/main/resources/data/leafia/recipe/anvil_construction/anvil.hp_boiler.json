@@ -1,0 +1,26 @@
+{
+  "type": "hbm:anvil_construction",
+  "input_items": [
+    {
+      "count": 6,
+      "ingredient": "#hbm:plates_welded/steel"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "count": 3,
+      "ingredient": "#hbm:plates_welded/iron"
+    },
+    {
+      "ingredient": "#c:nuggets/bismuth"
+    }
+  ],
+  "order": 23044,
+  "output_items": [
+    "leafia:hp_boiler"
+  ],
+  "overlay": "construction",
+  "tier": 3
+}

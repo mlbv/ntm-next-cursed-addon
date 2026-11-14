@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 3000.0001192092896
+  },
+  "targets": "#c:tiny_dusts/lead_209"
+}

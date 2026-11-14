@@ -1,0 +1,12 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/fissite"
+    }
+  ],
+  "order": 1536,
+  "output_items": [
+    "leafia:ingot_mysticite"
+  ]
+}

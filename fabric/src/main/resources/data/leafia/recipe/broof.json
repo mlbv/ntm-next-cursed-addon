@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "C": "minecraft:green_carpet",
+    "P": "hbm:steel_beam"
+  },
+  "pattern": [
+    "CCC",
+    "P P"
+  ],
+  "result": {
+    "id": "leafia:broof"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "neoforge:definition_type": "hbm:ctm",
+  "connect_to": [
+    "leafia:slop_reactor_glass"
+  ],
+  "ctm_textures": {
+    "leafia:block/slop_reactor_glass": "leafia:block/ctm_lib/slop_reactor_glass"
+  },
+  "variants": {
+    "": {
+      "model": "leafia:block/slop_reactor_glass"
+    }
+  }
+}

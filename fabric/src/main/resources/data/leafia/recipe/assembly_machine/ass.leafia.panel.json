@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "ingredient": "hbm:circuit_analog"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 24,
+      "ingredient": "hbm:wire_fine_copper"
+    }
+  ],
+  "order": 110379,
+  "output_items": [
+    "leafia:control_panel_custom"
+  ],
+  "power": 100
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 10.0
+  },
+  "targets": "#c:ores/plutonium_238"
+}

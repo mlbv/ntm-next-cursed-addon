@@ -1,0 +1,18 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "#c:dusts/coal",
+    "#c:dusts/euphemium",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "hbm:canteen_cooldown": 0
+      },
+      "items": "hbm:canteen_vodka"
+    },
+    "leafia:powder_digammitite"
+  ],
+  "result": {
+    "id": "hbm:five_htp"
+  }
+}

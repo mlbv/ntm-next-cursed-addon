@@ -1,0 +1,219 @@
+CE prerequisite artwork for the Cursed addon
+
+Source project: HBM Nuclear Tech Mod - Community Edition
+Source repository: https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE
+Source revision: 75741874e407813f5a127a6657bc90c3ee4140f4
+
+The following source images are retained without redrawing. The source and
+included paths identify the retrieved material; they do not independently
+establish the original artist for each image. Upstream attribution and licensing
+information remain with the source project.
+
+Original path: src/main/resources/assets/hbm/textures/particle/hadron.png
+Source Git blob: e55f32eec072542493ea5b2a1d45b0256638eef3
+Included path: assets/hbm/textures/particle/hadron.png
+
+Original path: src/main/resources/assets/hbm/textures/particle/contrail.png
+Source Git blob: f94acf57bcb0d972245a69b6175f646e65126fdf
+Included path: assets/leafia/textures/particle/contrail.png
+
+Original path: src/main/resources/assets/hbm/textures/particle/flare.png
+Source Git blob: 2ebaa64d485a723629ae34653c426a554192d0e2
+Included path: assets/leafia/textures/particle/flare.png
+
+Original path: src/main/resources/assets/hbm/textures/particle/hadron.png
+Source Git blob: e55f32eec072542493ea5b2a1d45b0256638eef3
+Included path: assets/leafia/textures/particle/hadron.png
+
+Original path: src/main/resources/assets/hbm/textures/particle/particle_base.png
+Source Git blob: 7b446a35668837fc5e7d0944dfebbec5abad4b3b
+Included path: assets/leafia/textures/particle/particle_base.png
+
+Original path: src/main/resources/assets/hbm/textures/models/misc/control_panel.png
+Source Git blob: ba371c5e05babc2515f09eacd24af4101a1e7143
+Included path: assets/leafia/textures/block/control_panel.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/grid.png
+Source Git blob: 1f3d1a797e22215f0f208c3b39ec0eec171b1df0
+Included path: assets/leafia/textures/gui/control_panel/grid.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_base.png
+Source Git blob: 4401883c38750b5509a3c5fbbe29d626e800f7ae
+Included path: assets/leafia/textures/gui/control_panel/gui_base.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_linker_add_element.png
+Source Git blob: 6ea0ab1994ad808112c2fa952991ae5f823657c9
+Included path: assets/leafia/textures/gui/control_panel/gui_linker_add_element.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_placement_back.png
+Source Git blob: a075f18a4ac4a97a51307411c19510dbd6fa4e4a
+Included path: assets/leafia/textures/gui/control_panel/gui_placement_back.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_placement_front.png
+Source Git blob: 43038d45d79b8866a67dff7f93ac28a1fdaa854f
+Included path: assets/leafia/textures/gui/control_panel/gui_placement_front.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_resize_grid.png
+Source Git blob: 6ae45b3fd46d884f544ad043a87c8151b534e359
+Included path: assets/leafia/textures/gui/control_panel/gui_resize_grid.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/gui_variable_list_front.png
+Source Git blob: cd69c26280158dcdee7039341ba38f9941130afc
+Included path: assets/leafia/textures/gui/control_panel/gui_variable_list_front.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/node.png
+Source Git blob: 022e344269a6b5866b1fd36fd4ae71024c88b78a
+Included path: assets/leafia/textures/gui/control_panel/node.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/placement_grid.png
+Source Git blob: 1bd4428e8cb061f165013c21fc79dfbca1b88d68
+Included path: assets/leafia/textures/gui/control_panel/placement_grid.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/control_panel/resize_grids.png
+Source Git blob: d65f0854aabc0b12a6c46a2f276dc7dd904547f5
+Included path: assets/leafia/textures/gui/control_panel/resize_grids.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_emergency_push.png
+Source Git blob: d98924613a184507128c2ff7a48060330e323e19
+Included path: assets/leafia/textures/models/control_panel/button_emergency_push.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_emergency_push_gui.png
+Source Git blob: 84ad970f0e59c935067e90485a35cc9c9ccee6c2
+Included path: assets/leafia/textures/models/control_panel/button_emergency_push_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_encased_push.png
+Source Git blob: 0aa5af97b04e752c6882fd66fcd69e1e3ce7cbc0
+Included path: assets/leafia/textures/models/control_panel/button_encased_push.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_encased_push_gui.png
+Source Git blob: 2cd76678964c270c43aff79707d9c81a0259d22f
+Included path: assets/leafia/textures/models/control_panel/button_encased_push_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_push.png
+Source Git blob: e0813f55bf4809619dd8d661423af6d1f197b3f4
+Included path: assets/leafia/textures/models/control_panel/button_push.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/button_push_gui.png
+Source Git blob: 5ddff6eb7b4f0c7bfcf6fcfcabe7d6fbe6669ae3
+Included path: assets/leafia/textures/models/control_panel/button_push_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/dial_large.png
+Source Git blob: 284af001a251116c2b40934d34cee0a0d5fc1345
+Included path: assets/leafia/textures/models/control_panel/dial_large.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/dial_large_gui.png
+Source Git blob: 0f7905a544bd63f15d0cfb5c57d8b5f1a99cf3d2
+Included path: assets/leafia/textures/models/control_panel/dial_large_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/dial_square.png
+Source Git blob: a48c901b18028c764291042794b3608f1fef9be7
+Included path: assets/leafia/textures/models/control_panel/dial_square.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/dial_square_gui.png
+Source Git blob: 46cb92b1293432a8020e8f01236e19ca42b12732
+Included path: assets/leafia/textures/models/control_panel/dial_square_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/display_7seg.png
+Source Git blob: 7f76c253b2476cae12fd5a373b20aec6960e33fc
+Included path: assets/leafia/textures/models/control_panel/display_7seg.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/display_7seg_gui.png
+Source Git blob: d5db1edc798d08ab3944fc4f44677d1aac72ffa9
+Included path: assets/leafia/textures/models/control_panel/display_7seg_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/indicator_lamp_gui.png
+Source Git blob: d6f4041af17aed2c0084f66e39d3448b46b58c8c
+Included path: assets/leafia/textures/models/control_panel/indicator_lamp_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/knob_control.png
+Source Git blob: 3f12780139a5804b9e1be50c7a14a4bd13d52093
+Included path: assets/leafia/textures/models/control_panel/knob_control.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/knob_control_gui.png
+Source Git blob: 4704c45ef6acd6bae2d05383f287025d9680efa8
+Included path: assets/leafia/textures/models/control_panel/knob_control_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/slider_vertical.png
+Source Git blob: 360bd6727499ed40979736a8d4ca0e3e82312170
+Included path: assets/leafia/textures/models/control_panel/slider_vertical.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/slider_vertical_gui.png
+Source Git blob: 0779d9212e74b6c9b2b152c65c3370bf85f64979
+Included path: assets/leafia/textures/models/control_panel/slider_vertical_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/switch_rotary_toggle.png
+Source Git blob: 184f9b111303290bce831ada714a3f866cb0a416
+Included path: assets/leafia/textures/models/control_panel/switch_rotary_toggle.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/switch_rotary_toggle_gui.png
+Source Git blob: 208412d67729bcfea3cf769cad75c7f368b5efb2
+Included path: assets/leafia/textures/models/control_panel/switch_rotary_toggle_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/switch_toggle.png
+Source Git blob: f0bdb523a799e1d118816151bc3b1a8c9981d4bc
+Included path: assets/leafia/textures/models/control_panel/switch_toggle.png
+
+Original path: src/main/resources/assets/hbm/textures/models/control_panel/switch_toggle_gui.png
+Source Git blob: 83c4dcdbdebf1c702beb1802903e6b8bebae95dc
+Included path: assets/leafia/textures/models/control_panel/switch_toggle_gui.png
+
+Original path: src/main/resources/assets/hbm/textures/blocks/fluid_duct_solid_sealed.png
+Source Git blob: 6f18caae117ed9606e010a39e2e51fa6a9999535
+Included path: assets/leafia/textures/block/fluid_duct_solid_sealed.png
+
+Original path: src/main/resources/assets/hbm/textures/blocks/forgefluid/fluid_default_still.png
+Source Git blob: 6eb38797166d15acd63c01e52036424405894487
+Included path: assets/leafia/textures/block/forgefluid/fluid_default_still.png
+
+Original path: src/main/resources/assets/hbm/textures/blocks/forgefluid/fluid_viscous_default_still.png
+Source Git blob: c0345ac54b934b5de872b102017ecb19800cf59c
+Included path: assets/leafia/textures/block/forgefluid/fluid_viscous_default_still.png
+
+Original path: src/main/resources/assets/hbm/textures/blocks/forgefluid/gas_default.png
+Source Git blob: 07b4739c7825710462662ff3a93c3346efa278af
+Included path: assets/leafia/textures/block/forgefluid/gas_default.png
+
+Original path: src/main/resources/assets/hbm/textures/blocks/spinnylight.png
+Source Git blob: de3b0496e35ea9b0cd3a13decc246554adbccb0b
+Included path: assets/leafia/textures/block/spinnylight.png
+
+Original path: src/main/resources/assets/hbm/textures/models/turrets/bm_box_lever.png
+Source Git blob: c9cc23375cef8589fc19973d8e1ac6de78a9938b
+Included path: assets/leafia/textures/block/models/turrets/bm_box_lever.png
+
+Original path: src/main/resources/assets/hbm/textures/entity/glowingone.png
+Source Git blob: 78a098f7161043cb7503b7a5d937ade54ea2f31b
+Included path: assets/leafia/textures/entity/glowingone.png
+
+Original path: src/main/resources/assets/hbm/textures/gui/jei/gui_nei_dfc.png
+Source Git blob: bd14eb0986f35ce99dfb42ab16dd5d6da348ddae
+Included path: assets/leafia/textures/gui/jei/gui_nei_dfc.png
+
+Original path: src/main/resources/assets/hbm/textures/items/ams_muzzle.png
+Source Git blob: c13af34a89daec3de00d17f3919d57b80b34054d
+Included path: assets/leafia/textures/item/ams_muzzle.png
+
+Original path: src/main/resources/assets/hbm/textures/items/nugget_u238m2.png
+Source Git blob: 95a04822b70e8c3ba0912c5b521897fc7f9ae5f8
+Included path: assets/leafia/textures/item/nugget_u238m2.png
+
+Original path: src/main/resources/assets/hbm/textures/items/nugget_unobtainium_greater.png
+Source Git blob: 54a10344f50eab673e9475165c599fb7f86d7e66
+Included path: assets/leafia/textures/item/nugget_unobtainium_greater.png
+
+Original path: src/main/resources/assets/hbm/textures/items/nugget_unobtainium_lesser.png
+Source Git blob: aede3342cb93b475c335fd22b019afa22ef6a664
+Included path: assets/leafia/textures/item/nugget_unobtainium_lesser.png
+
+Original path: src/main/resources/assets/hbm/textures/items/powder_osmiridium.png
+Source Git blob: e248079d087184430eb2e4599e857820d4b508aa
+Included path: assets/leafia/textures/item/powder_osmiridium.png
+
+Original path: src/main/resources/assets/hbm/textures/items/sat_head_laser.png
+Source Git blob: 0fabf144d03d5c2d7a0d17699a4ac92751ea4511
+Included path: assets/leafia/textures/item/sat_head_laser.png
+
+Original path: src/main/resources/assets/hbm/textures/models/trinkets/leafia.png
+Source Git blob: 84d0f62cc6e13a5ac1c505f6ed69e3225c4ddc11
+Included path: assets/leafia/textures/models/trinkets/leafia.png
+

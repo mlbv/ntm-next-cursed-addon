@@ -1,0 +1,42 @@
+{
+  "model": {
+    "type": "hbm:mesh",
+    "base": "leafia:item/missile_customnuke",
+    "cull": false,
+    "mesh": "leafia:models/leafia/missileneon_mini_upscaled.obj",
+    "pose_suffix": {
+      "gui": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "skins": [
+      "leafia:textures/models/leafia/missileneonc.png"
+    ],
+    "spin": {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "divisor": 15,
+      "modulus": 360,
+      "rate": 1.0
+    }
+  },
+  "oversized_in_gui": true
+}

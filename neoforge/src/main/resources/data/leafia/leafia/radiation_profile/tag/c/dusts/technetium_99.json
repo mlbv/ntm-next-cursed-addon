@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 8.25
+  },
+  "targets": "#c:dusts/technetium_99"
+}

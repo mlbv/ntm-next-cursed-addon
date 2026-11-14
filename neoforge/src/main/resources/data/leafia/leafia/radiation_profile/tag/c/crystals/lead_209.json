@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 100000.0
+  },
+  "targets": "#c:crystals/lead_209"
+}

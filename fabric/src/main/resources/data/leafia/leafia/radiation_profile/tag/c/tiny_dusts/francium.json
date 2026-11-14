@@ -1,0 +1,13 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 6.0
+    }
+  ],
+  "radiation": {
+    "alpha": 45000.00178813934,
+    "gamma": 420000.01668930054
+  },
+  "targets": "#c:tiny_dusts/francium"
+}

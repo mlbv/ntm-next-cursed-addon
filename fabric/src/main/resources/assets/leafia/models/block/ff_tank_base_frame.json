@@ -1,0 +1,19 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "Body"
+  ],
+  "model": "leafia:models/storage/ff_tank/fftank.obj",
+  "skins": {
+    "all": [
+      "Frame"
+    ]
+  },
+  "smooth": false,
+  "textures": {
+    "all": "leafia:_integrated/fluids/ff/ngf_fftank/fftank",
+    "particle": "leafia:_integrated/fluids/ff/ngf_fftank/fftank"
+  }
+}

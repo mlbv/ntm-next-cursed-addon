@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 75.0
+  },
+  "targets": "#c:plates/polonium_210"
+}

@@ -1,0 +1,23 @@
+{
+  "values": [
+    "hbm:burning_earth",
+    "minecraft:coarse_dirt",
+    "hbm:dirt",
+    "minecraft:dirt",
+    "hbm:dirt_dead",
+    "hbm:dirt_oily",
+    "minecraft:dirt_path",
+    "minecraft:farmland",
+    "hbm:frozen_dirt",
+    "hbm:frozen_grass",
+    "hbm:impact_dirt",
+    "hbm:oil_spill",
+    "minecraft:podzol",
+    "hbm:sandbags",
+    "leafia:scorched_earth",
+    "leafia:waste_dirt",
+    "hbm:waste_earth",
+    "leafia:waste_gravel",
+    "hbm:waste_mycelium"
+  ]
+}

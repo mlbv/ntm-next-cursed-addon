@@ -1,0 +1,15 @@
+CE fluid compatibility artwork
+
+These unchanged textures and animation metadata originate in HBM Nuclear Tech Mod - Community Edition.
+Source repository: https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE.git
+Source revision: 520cec826697a76a20a659f1f5c08a38d52fe1a6
+Original directory: src/main/resources/assets/hbm/textures/blocks/forgefluid/
+
+Files:
+  gas_default.png
+  fluid_default_still.png
+  fluid_default_still.png.mcmeta
+  fluid_viscous_default_still.png
+  fluid_viscous_default_still.png.mcmeta
+
+The source repository retains the original authorship and licensing information for these files.

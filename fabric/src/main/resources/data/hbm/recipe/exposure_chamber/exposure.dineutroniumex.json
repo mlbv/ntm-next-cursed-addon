@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "expensive_mode"
+    }
+  ],
+  "type": "hbm:exposure_chamber",
+  "input_items": [
+    {
+      "ingredient": "leafia:particle_dineutron"
+    },
+    {
+      "ingredient": "hbm:item_expensive_degenerate_matter"
+    }
+  ],
+  "name": "exposure.dineutroniumEx",
+  "order": 1024,
+  "output_items": [
+    "hbm:ingot_dineutronium"
+  ]
+}

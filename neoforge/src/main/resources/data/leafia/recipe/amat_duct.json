@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "C": "#c:fine_wires/bscco",
+    "D": "hbm:fluid_pipe"
+  },
+  "pattern": [
+    "CCC",
+    "DDD",
+    "CCC"
+  ],
+  "result": {
+    "count": 3,
+    "id": "leafia:amat_duct"
+  }
+}

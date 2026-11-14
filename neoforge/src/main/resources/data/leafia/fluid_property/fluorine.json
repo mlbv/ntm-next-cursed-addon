@@ -1,0 +1,11 @@
+{
+  "type": "gaseous",
+  "color": "#c5b055",
+  "nfpa": {
+    "flame": 0,
+    "health": 4,
+    "react": 4
+  },
+  "symbol": "NOWATER",
+  "temperature": 20
+}

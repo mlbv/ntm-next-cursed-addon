@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "leafia:nugget_unobtainium_lesser"
+    }
+  ],
+  "order": 3840,
+  "output_items": [
+    "leafia:nugget_unobtainium_greater"
+  ],
+  "required_flux": 150000000
+}

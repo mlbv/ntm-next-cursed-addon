@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 25.5
+  },
+  "targets": "#c:dusts/americium_241"
+}

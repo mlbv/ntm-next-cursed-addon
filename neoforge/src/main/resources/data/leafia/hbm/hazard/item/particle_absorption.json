@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "type": "leafia:container_endo",
+      "level": 15.0
+    }
+  ],
+  "targets": "leafia:particle_absorption"
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:root",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:dosimeter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_dosimeter.desc"
+    },
+    "icon": {
+      "id": "hbm:dosimeter"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_dosimeter"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 7
+  }
+}

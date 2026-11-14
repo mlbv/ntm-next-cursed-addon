@@ -1,0 +1,29 @@
+{
+  "parent": "hbm:gascent",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "kinds": [
+          "nuke"
+        ]
+      },
+      "trigger": "hbm:detonation"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.manhattan.desc"
+    },
+    "icon": {
+      "id": "hbm:nuke_boy"
+    },
+    "title": {
+      "translate": "achievement.manhattan"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 20,
+  "input_items": [
+    {
+      "count": 16,
+      "ingredient": "leafia:blanket_mysticite"
+    }
+  ],
+  "order": 110385,
+  "output_items": [
+    "leafia:blanket_mysticite_bundle"
+  ],
+  "power": 10
+}

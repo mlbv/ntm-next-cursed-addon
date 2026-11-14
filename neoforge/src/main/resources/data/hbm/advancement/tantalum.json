@@ -1,0 +1,32 @@
+{
+  "parent": "hbm:chemplant",
+  "criteria": {
+    "crafting_hbm_gem_tantalium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:gem_tantalium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.tantalum.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:gem_tantalium"
+    },
+    "title": {
+      "translate": "achievement.tantalum"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_gem_tantalium"
+    ]
+  ]
+}

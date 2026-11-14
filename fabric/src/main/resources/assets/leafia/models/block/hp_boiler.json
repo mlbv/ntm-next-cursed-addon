@@ -1,0 +1,15 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "model": "leafia:models/machine/hp_boiler/boiler.obj",
+  "skins": {
+    "all": [
+      "mesh"
+    ]
+  },
+  "textures": {
+    "all": "leafia:_integrated/fluids/ntmf/ngf_hpboiler/boiler",
+    "particle": "leafia:_integrated/fluids/ntmf/ngf_hpboiler/boiler"
+  }
+}

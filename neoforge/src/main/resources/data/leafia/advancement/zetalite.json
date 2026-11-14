@@ -1,0 +1,37 @@
+{
+  "parent": "hbm:bismuth",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "leafia:ingot_nc279"
+          },
+          {
+            "items": "leafia:ingot_taintium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.zetalite.desc"
+    },
+    "icon": {
+      "id": "leafia:ore_corium_zetalite"
+    },
+    "title": {
+      "translate": "advancement.leafia.zetalite"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

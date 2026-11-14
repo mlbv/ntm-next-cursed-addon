@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "leafia:pwr_fragment",
+    "base": "leafia:item/lwr_shard",
+    "mesh": "leafia:models/leafia/pwrdebris/blank_unwrap.obj"
+  }
+}

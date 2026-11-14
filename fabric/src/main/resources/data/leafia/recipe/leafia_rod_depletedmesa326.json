@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    {
+      "fabric:type": "fabric:components",
+      "base": "leafia:waste_mes",
+      "components": {
+        "hbm:decay_heat": true
+      }
+    }
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_depletedmesa326"
+  }
+}

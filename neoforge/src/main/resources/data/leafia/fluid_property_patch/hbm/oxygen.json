@@ -1,0 +1,23 @@
+{
+  "flags": {
+    "magnetic": true
+  },
+  "traits": {
+    "dfceff": {
+      "dfc_modifier": 1.1
+    },
+    "heatable": {
+      "efficiency": {
+        "BOILER": 1.0
+      },
+      "steps": [
+        {
+          "amount_produced": 50,
+          "amount_req": 1,
+          "heat_req": 1,
+          "produces": "leafia:oxygen_gas"
+        }
+      ]
+    }
+  }
+}

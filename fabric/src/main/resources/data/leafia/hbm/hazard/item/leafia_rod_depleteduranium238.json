@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "type": "leafia:beta",
+      "level": 62.5
+    },
+    {
+      "type": "leafia:xray",
+      "level": 62.5
+    },
+    {
+      "type": "leafia:gamma",
+      "level": 25.0
+    },
+    {
+      "type": "leafia:neutrons",
+      "level": 12.5
+    }
+  ],
+  "targets": "leafia:leafia_rod_depleteduranium238"
+}

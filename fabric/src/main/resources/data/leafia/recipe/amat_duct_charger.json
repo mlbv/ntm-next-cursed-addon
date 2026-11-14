@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "D": "leafia:amat_duct",
+    "E": "hbm:battery_pack_capacitor_niobium",
+    "W": "#hbm:wires_dense/bscco"
+  },
+  "pattern": [
+    "DWD",
+    "WEW",
+    "DWD"
+  ],
+  "result": {
+    "id": "leafia:amat_duct_charger"
+  }
+}

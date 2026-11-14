@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 7.5
+  },
+  "targets": "#c:plates/plutonium"
+}

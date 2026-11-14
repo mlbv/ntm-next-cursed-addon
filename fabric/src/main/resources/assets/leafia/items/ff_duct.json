@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:ff_pipe",
+    "base": "leafia:item/ff_duct"
+  }
+}

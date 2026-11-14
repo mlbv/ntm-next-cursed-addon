@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/elevator_buffer",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "leafia:block/elevator_buffer",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "leafia:block/elevator_buffer"
+    },
+    "facing=west": {
+      "model": "leafia:block/elevator_buffer",
+      "y": 90
+    }
+  }
+}

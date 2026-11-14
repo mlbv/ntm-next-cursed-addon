@@ -1,0 +1,29 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 100,
+  "input_fluids": [
+    {
+      "type": "hbm:coalgas",
+      "amount": 1500
+    }
+  ],
+  "input_items": [
+    {
+      "count": 24,
+      "ingredient": "#c:ingots/workers_alloy"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:dusts/bakelite"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:dusts/red_phosphorus"
+    }
+  ],
+  "order": 22019,
+  "output_items": [
+    "leafia:battery_pack_battery_desh"
+  ],
+  "power": 15000
+}

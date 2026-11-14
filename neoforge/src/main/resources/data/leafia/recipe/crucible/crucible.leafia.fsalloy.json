@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible",
+  "frequency": 9,
+  "icon": {
+    "id": "leafia:ingot_fissite"
+  },
+  "input_materials": [
+    {
+      "amount": 64,
+      "material": "fissium"
+    },
+    {
+      "amount": 8,
+      "material": "mana"
+    }
+  ],
+  "order": 3074,
+  "output_materials": [
+    {
+      "amount": 72,
+      "material": "fissite"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "leafia:salt_separator",
+  "custom_localization": true,
+  "duration": 60,
+  "icon": {
+    "components": {
+      "hbm:fluid_content": {
+        "type": "leafia:uf6_233",
+        "amount": 0
+      },
+      "minecraft:custom_model_data": {
+        "colors": [
+          -3027266
+        ]
+      },
+      "minecraft:item_model": "leafia:fluid_icon_isotope_orange"
+    },
+    "id": "hbm:fluid_icon"
+  },
+  "input_fluids": [
+    {
+      "type": "hbm:fluorine",
+      "amount": 500
+    }
+  ],
+  "mixture": {
+    "u233": 3.0
+  },
+  "order": 0,
+  "output_fluids": [
+    {
+      "type": "leafia:flibe",
+      "amount": 1000
+    },
+    {
+      "type": "leafia:uf6_233",
+      "amount": 300
+    }
+  ],
+  "power": 400,
+  "salt": "leafia:flibe",
+  "salt_amount": 1000
+}

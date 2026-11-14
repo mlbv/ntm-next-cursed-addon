@@ -1,0 +1,43 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_reflector_compat"
+    }
+  ],
+  "type": "hbm:anvil_construction",
+  "input_items": [
+    {
+      "count": 5,
+      "ingredient": "hbm:rtg_unit"
+    },
+    {
+      "count": 8,
+      "ingredient": {
+        "fabric:type": "hbm:any",
+        "ingredients": [
+          "hbm:neutron_reflector",
+          "#c:dense_plates/lead"
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:ingots/tc_alloy"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:plates/steel"
+    }
+  ],
+  "order": 23043,
+  "output_items": [
+    "leafia:heater_rt"
+  ],
+  "overlay": "construction",
+  "tier": 4
+}

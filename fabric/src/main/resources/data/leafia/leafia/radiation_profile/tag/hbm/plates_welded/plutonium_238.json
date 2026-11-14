@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 60.0
+  },
+  "targets": "#hbm:plates_welded/plutonium_238"
+}

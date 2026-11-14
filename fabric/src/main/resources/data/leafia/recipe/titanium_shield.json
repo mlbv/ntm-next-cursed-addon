@@ -1,0 +1,15 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "A": "#c:ingots/iron",
+    "I": "#c:ingots/titanium"
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "id": "leafia:titanium_shield"
+  }
+}

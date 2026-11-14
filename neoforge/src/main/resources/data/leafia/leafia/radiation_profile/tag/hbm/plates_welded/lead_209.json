@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 60000.0
+  },
+  "targets": "#hbm:plates_welded/lead_209"
+}

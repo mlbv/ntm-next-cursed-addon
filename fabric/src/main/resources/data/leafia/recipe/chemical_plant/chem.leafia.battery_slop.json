@@ -1,0 +1,29 @@
+{
+  "type": "hbm:chemical_plant",
+  "duration": 100,
+  "input_fluids": [
+    {
+      "type": "leafia:radspice_slop",
+      "amount": 32000
+    }
+  ],
+  "input_items": [
+    {
+      "count": 24,
+      "ingredient": "hbm:powder_chlorophyte"
+    },
+    {
+      "count": 24,
+      "ingredient": "hbm:powder_balefire"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:nuggets/arsenic"
+    }
+  ],
+  "order": 22022,
+  "output_items": [
+    "leafia:battery_pack_battery_slop"
+  ],
+  "power": 300000
+}

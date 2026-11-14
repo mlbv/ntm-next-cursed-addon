@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 2.75
+  },
+  "targets": "#c:ores/technetium_99"
+}

@@ -1,0 +1,34 @@
+{
+  "type": "leafia:rtg_blast_furnace",
+  "input_items": [
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/copper",
+          "#c:plates/copper",
+          "#c:gems/copper",
+          "#c:dusts/copper"
+        ]
+      }
+    },
+    {
+      "ingredient": {
+        "neoforge:ingredient_type": "hbm:any",
+        "ingredients": [
+          "#c:ingots/redstone",
+          "#c:plates/redstone",
+          "#c:gems/redstone",
+          "#c:dusts/redstone"
+        ]
+      }
+    }
+  ],
+  "order": 1280,
+  "output_items": [
+    {
+      "count": 2,
+      "id": "hbm:ingot_red_copper"
+    }
+  ]
+}

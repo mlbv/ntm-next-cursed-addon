@@ -1,0 +1,6 @@
+The contrail sprite at assets/leafia/textures/particle/contrail.png is the original
+8x8 HBM CE sprite consumed by NTM-Cursed-Addon's ParticleRBMKSmoke. It is copied
+without pixel changes from Hbm-s-Nuclear-Tech-CE-master commit
+75741874e407813f5a127a6657bc90c3ee4140f4,
+src/main/resources/assets/hbm/textures/particle/contrail.png.
+HBM and HBM CE contributors retain their original authorship and licence.

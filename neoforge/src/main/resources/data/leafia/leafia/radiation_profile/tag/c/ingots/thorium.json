@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 0.1
+  },
+  "targets": "#c:ingots/thorium"
+}

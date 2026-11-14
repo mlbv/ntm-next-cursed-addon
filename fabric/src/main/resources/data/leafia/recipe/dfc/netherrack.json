@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "minecraft:netherrack"
+    }
+  ],
+  "order": 3584,
+  "output_items": [
+    "minecraft:nether_quartz_ore"
+  ],
+  "required_flux": 120000000
+}

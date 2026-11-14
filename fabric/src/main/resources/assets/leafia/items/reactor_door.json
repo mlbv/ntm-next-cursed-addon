@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:reactor_door",
+    "base": "leafia:item/reactor_door"
+  }
+}

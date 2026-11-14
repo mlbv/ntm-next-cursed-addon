@@ -1,0 +1,3 @@
+APR component artwork
+
+The APR Support, Hull, assembled Hull, Plating, dark Plating, Blades, Mechanical Parts and Gold Coil sprites, their three connected-texture sheets, and the Mysticite plate sprite are copied verbatim from NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339. Retain the upstream project authorship and licence notices. Sprite paths use the target block/ convention; the connected sheets are datagen inputs.

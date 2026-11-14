@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 2.250000089406967,
+    "radon": 1.5000000596046448
+  },
+  "targets": "#c:tiny_dusts/radium_226"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:cyclotron",
+  "amat": 15,
+  "input_items": [
+    {
+      "ingredient": "hbm:part_copper"
+    },
+    {
+      "ingredient": "leafia:particle_taint"
+    }
+  ],
+  "order": 10497,
+  "output_items": [
+    "leafia:particle_cloud"
+  ]
+}

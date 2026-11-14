@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:rbmk",
+  "criteria": {
+    "crafting_hbm_nugget_bismuth": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:nugget_bismuth"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.bismuth.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_bismuth"
+    },
+    "title": {
+      "translate": "achievement.bismuth"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_nugget_bismuth"
+    ]
+  ]
+}

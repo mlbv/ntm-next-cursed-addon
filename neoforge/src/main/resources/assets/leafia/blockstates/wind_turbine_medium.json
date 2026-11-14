@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/wind_turbine_medium"
+    },
+    "facing=north": {
+      "model": "leafia:block/wind_turbine_medium"
+    },
+    "facing=south": {
+      "model": "leafia:block/wind_turbine_medium"
+    },
+    "facing=west": {
+      "model": "leafia:block/wind_turbine_medium"
+    }
+  }
+}

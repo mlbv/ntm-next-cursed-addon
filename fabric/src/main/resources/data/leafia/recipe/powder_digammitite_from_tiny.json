@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny",
+    "leafia:powder_digammitite_tiny"
+  ],
+  "result": {
+    "id": "leafia:powder_digammitite"
+  }
+}

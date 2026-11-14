@@ -1,0 +1,9 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "obfuscated": true,
+    "translate": "jukebox_song.leafia.digamma"
+  },
+  "length_in_seconds": 177.23077,
+  "sound_event": "leafia:music.wtf"
+}

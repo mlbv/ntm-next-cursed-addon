@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "type": "leafia:alpha",
+      "level": 1.875
+    },
+    {
+      "type": "leafia:radon",
+      "level": 1.25
+    },
+    {
+      "type": "leafia:neutrons",
+      "level": 0.0
+    }
+  ],
+  "targets": "leafia:leafia_rod_ra226be"
+}

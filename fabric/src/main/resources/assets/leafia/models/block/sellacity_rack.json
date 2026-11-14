@@ -1,0 +1,22 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "hidden": [
+    "palletLower",
+    "palletUpper"
+  ],
+  "model": "leafia:models/rackfinal.obj",
+  "offset_z": -0.5,
+  "skins": {
+    "all": [
+      "rack",
+      "poles",
+      "support"
+    ]
+  },
+  "textures": {
+    "all": "leafia:block/rack",
+    "particle": "leafia:block/rack"
+  }
+}

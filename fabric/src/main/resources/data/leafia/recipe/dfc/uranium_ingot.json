@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/uranium"
+    }
+  ],
+  "order": 4352,
+  "output_items": [
+    "hbm:ingot_schrabidium"
+  ],
+  "required_flux": 200000000
+}

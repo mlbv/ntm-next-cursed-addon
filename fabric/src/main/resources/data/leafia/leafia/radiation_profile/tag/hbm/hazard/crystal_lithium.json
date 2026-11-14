@@ -1,0 +1,10 @@
+{
+  "additions": [
+    {
+      "type": "leafia:alkaline",
+      "level": 1.0
+    }
+  ],
+  "mutex": 1,
+  "targets": "#hbm:hazard/crystal_lithium"
+}

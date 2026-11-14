@@ -1,0 +1,13 @@
+The lgpl-assets component, shipped inside the leafia JAR and replaceable by a
+resource pack, contains artwork and translations inherited from HBM's Nuclear Tech
+Mod and its ports, under LGPL-3.0-only.
+REUSE.toml records the reviewed copyright holders and file-specific license exceptions.
+
+Kevin MacLeod's Local Forecast recording is credited under CC-BY-4.0.
+Lightning Splash recordings retain their CC-BY-SA-3.0 terms.
+See the supplied recording information and the corresponding REUSE.toml paths.
+
+Minecraft-derived artwork remains copyright Mojang AB. No new license is granted
+for that artwork or other unresolved recordings and artwork marked LicenseRef-No-Grant.
+
+The Gradle wrapper is copyright Gradle, Inc. and contributors, under Apache-2.0.

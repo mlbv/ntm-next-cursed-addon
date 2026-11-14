@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "expensive_mode"
+    },
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "ingredient": "hbm:item_expensive_steel_plating"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/boron"
+    },
+    {
+      "ingredient": "hbm:motor"
+    }
+  ],
+  "name": "ass.pwrcontrolEx",
+  "order": 60416,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "leafia:lwr_control"
+    }
+  ],
+  "power": 500
+}

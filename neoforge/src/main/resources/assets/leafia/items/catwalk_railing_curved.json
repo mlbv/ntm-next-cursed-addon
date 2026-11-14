@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:catwalk_railing_curved",
+    "base": "leafia:item/catwalk_railing_curved"
+  }
+}

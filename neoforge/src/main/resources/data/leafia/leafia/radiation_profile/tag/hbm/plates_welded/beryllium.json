@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 3.9375
+    }
+  ],
+  "targets": "#hbm:plates_welded/beryllium"
+}

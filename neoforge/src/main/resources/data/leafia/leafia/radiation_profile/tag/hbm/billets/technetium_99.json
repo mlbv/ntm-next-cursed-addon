@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 1.375
+  },
+  "targets": "#hbm:billets/technetium_99"
+}

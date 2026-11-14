@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "hbm:protection_charm",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "leafia:meteor_diverter"
+  }
+}

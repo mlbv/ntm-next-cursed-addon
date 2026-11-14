@@ -1,0 +1,15 @@
+{
+  "parent": "leafia:block/elevator_s6floor_base",
+  "hidden": [
+    "DoorL",
+    "DoorR",
+    "Wall"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/leafia/elevators/floor_walled.obj",
+  "skins": {
+    "all": [
+      "Frames"
+    ]
+  }
+}

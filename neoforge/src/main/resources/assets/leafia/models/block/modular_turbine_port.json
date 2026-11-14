@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "leafia:block/building/modular_turbine_connector",
+    "side": "leafia:block/building/modular_turbine",
+    "top": "leafia:block/building/modular_turbine_port"
+  }
+}

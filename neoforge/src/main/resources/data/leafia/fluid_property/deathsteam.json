@@ -1,0 +1,25 @@
+{
+  "type": "gaseous",
+  "color": "#7c0000",
+  "flags": [
+    "unsiphonable"
+  ],
+  "nfpa": {
+    "flame": 0,
+    "health": 4,
+    "react": 0
+  },
+  "symbol": "NONE",
+  "temperature": 900,
+  "traits": {
+    "coolable": {
+      "amount_produced": 10,
+      "amount_req": 1,
+      "cools_to": "hbm:ultrahotsteam",
+      "efficiency": {
+        "HEATEXCHANGER": 0.5
+      },
+      "heat_energy": 960
+    }
+  }
+}

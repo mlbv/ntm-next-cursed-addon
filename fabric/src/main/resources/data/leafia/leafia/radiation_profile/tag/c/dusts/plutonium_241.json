@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 37.5,
+    "xray": 37.5
+  },
+  "targets": "#c:dusts/plutonium_241"
+}

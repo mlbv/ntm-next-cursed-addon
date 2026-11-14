@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 1.0000000149011612,
+    "neutrons": 3.0000000447034836
+  },
+  "targets": "#c:nuggets/fissium"
+}

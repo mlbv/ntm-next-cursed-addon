@@ -1,0 +1,29 @@
+{
+  "type": "hbm:gas_centrifuge",
+  "consumed": 400,
+  "duration": 150,
+  "feed": "leafia:uf6_235",
+  "icon": {
+    "components": {
+      "hbm:fluid_content": {
+        "type": "leafia:uf6_235",
+        "amount": 0
+      },
+      "minecraft:custom_model_data": {
+        "colors": [
+          -3027266
+        ]
+      },
+      "minecraft:item_model": "leafia:fluid_icon_isotope_lime"
+    },
+    "id": "hbm:fluid_icon"
+  },
+  "next": "leu235f6",
+  "order": 1541,
+  "output_items": [
+    "hbm:nugget_u235"
+  ],
+  "power": 200,
+  "produced": 300,
+  "stage": "u235f6"
+}

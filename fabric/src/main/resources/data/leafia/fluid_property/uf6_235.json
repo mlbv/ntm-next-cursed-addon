@@ -1,0 +1,22 @@
+{
+  "type": "gaseous",
+  "color": "#d1cebe",
+  "nfpa": {
+    "flame": 0,
+    "health": 4,
+    "react": 2
+  },
+  "symbol": "RADIATION",
+  "temperature": 20,
+  "traits": {
+    "corrosive": {
+      "rating": 15
+    },
+    "dfceff": {
+      "dfc_modifier": 1.3
+    },
+    "ventradiation": {
+      "rad_per_mb": 0.2
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 10000.0
+  },
+  "targets": "#c:ingots/lead_209"
+}

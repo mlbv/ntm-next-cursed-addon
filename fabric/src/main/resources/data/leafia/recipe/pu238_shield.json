@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "I": "hbm:plate_polymer",
+    "P": "#c:ingots/polymer",
+    "X": "#c:ingots/plutonium_238"
+  },
+  "pattern": [
+    "IXI",
+    "PIP",
+    " P "
+  ],
+  "result": {
+    "id": "leafia:pu238_shield"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:material_distribution",
+  "materials": [
+    {
+      "amount": 72,
+      "material": "uranium"
+    },
+    {
+      "amount": 72,
+      "material": "zirconium"
+    },
+    {
+      "amount": 72,
+      "material": "silicon"
+    },
+    {
+      "amount": 8,
+      "material": "schrabidium"
+    },
+    {
+      "amount": 162,
+      "material": "corium"
+    }
+  ],
+  "targets": "#c:ores/chernobylite"
+}

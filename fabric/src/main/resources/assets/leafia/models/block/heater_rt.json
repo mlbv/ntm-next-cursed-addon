@@ -1,0 +1,15 @@
+{
+  "fabric:type": "hbm:obj",
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "model": "leafia:models/machine/rtg_heater/oilburner.obj",
+  "skins": {
+    "all": [
+      "Plane"
+    ]
+  },
+  "textures": {
+    "all": "leafia:models/radiothermal",
+    "particle": "leafia:models/radiothermal"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:block",
+  "pools": [],
+  "random_sequence": "leafia:blocks/multiblock_cell_reactor_door"
+}

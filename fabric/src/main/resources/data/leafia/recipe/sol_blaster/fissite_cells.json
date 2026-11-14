@@ -1,0 +1,13 @@
+{
+  "type": "leafia:sol_blaster",
+  "input_items": [
+    {
+      "ingredient": "leafia:cells_fissite"
+    }
+  ],
+  "kind": "fallback",
+  "order": 2304,
+  "output_items": [
+    "leafia:cells_mysticite"
+  ]
+}

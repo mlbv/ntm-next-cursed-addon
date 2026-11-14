@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 130,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "count": 2,
+      "ingredient": "hbm:circuit_basic"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:fine_wires/mingrade"
+    }
+  ],
+  "order": 65029,
+  "output_items": [
+    "leafia:reactor_conductor"
+  ],
+  "power": 100
+}

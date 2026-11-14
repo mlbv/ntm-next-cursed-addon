@@ -1,0 +1,31 @@
+{
+  "parent": "leafia:progress_anvil",
+  "criteria": {
+    "crafting_hbm_machine_press": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_press"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.burnerPress.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_press"
+    },
+    "title": {
+      "translate": "achievement.burnerPress"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_machine_press"
+    ]
+  ]
+}

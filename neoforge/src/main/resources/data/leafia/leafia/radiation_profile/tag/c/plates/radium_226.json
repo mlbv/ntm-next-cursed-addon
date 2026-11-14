@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 7.5,
+    "radon": 5.0
+  },
+  "targets": "#c:plates/radium_226"
+}

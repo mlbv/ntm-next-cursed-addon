@@ -1,0 +1,18 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "B": "#c:ingots/cmbsteel",
+    "C": "hbm:circuit_controller",
+    "S": "hbm:solinium_core",
+    "T": "hbm:solinium_igniter",
+    "U": "hbm:solinium_propellant"
+  },
+  "pattern": [
+    "CUB",
+    "USU",
+    "BUT"
+  ],
+  "result": {
+    "id": "leafia:grenade_filling_sol"
+  }
+}

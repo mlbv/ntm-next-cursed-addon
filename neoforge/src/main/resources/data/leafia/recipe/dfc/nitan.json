@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:powder_nitan_mix"
+    }
+  ],
+  "order": 4864,
+  "output_items": [
+    "hbm:powder_spark_mix"
+  ],
+  "required_flux": 250000000
+}

@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "beta": 15.0
+  },
+  "targets": "#hbm:billets/actinium_227"
+}

@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.004
+    }
+  ],
+  "targets": "#c:gems/osmiridium"
+}

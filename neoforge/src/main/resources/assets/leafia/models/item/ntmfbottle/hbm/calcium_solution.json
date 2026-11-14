@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/potion",
+    "layer1": "leafia:item/ntmfbottle/hbm/calcium_solution"
+  }
+}

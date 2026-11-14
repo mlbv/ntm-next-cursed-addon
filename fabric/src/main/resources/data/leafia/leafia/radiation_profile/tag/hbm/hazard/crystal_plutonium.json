@@ -1,0 +1,7 @@
+{
+  "mutex": 1,
+  "radiation": {
+    "alpha": 75.0
+  },
+  "targets": "#hbm:hazard/crystal_plutonium"
+}

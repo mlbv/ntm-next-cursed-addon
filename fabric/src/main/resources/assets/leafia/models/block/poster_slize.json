@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "south": {
+          "texture": "#0",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        1.0,
+        1.0,
+        0.1
+      ],
+      "to": [
+        15.0,
+        15.0,
+        0.1
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "leafia:missing",
+    "particle": "leafia:missing"
+  }
+}

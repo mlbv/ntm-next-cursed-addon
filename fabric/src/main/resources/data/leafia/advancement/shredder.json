@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:assembly",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_shredder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.shredder.desc"
+    },
+    "icon": {
+      "id": "hbm:machine_shredder"
+    },
+    "title": {
+      "translate": "advancement.leafia.shredder"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 47
+  }
+}

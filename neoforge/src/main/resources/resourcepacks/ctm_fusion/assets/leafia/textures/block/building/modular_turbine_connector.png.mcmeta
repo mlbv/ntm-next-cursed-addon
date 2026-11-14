@@ -1,0 +1,13 @@
+{
+  "fusion": {
+    "type": "connecting",
+    "connections": {
+      "type": "match_block",
+      "blocks": [
+        "leafia:modular_turbine_port",
+        "leafia:deco_turbine"
+      ]
+    },
+    "layout": "full"
+  }
+}

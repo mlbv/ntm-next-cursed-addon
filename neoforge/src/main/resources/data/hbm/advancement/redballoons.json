@@ -1,0 +1,109 @@
+{
+  "parent": "hbm:manhattan",
+  "criteria": {
+    "crafting_hbm_missile_doomsday": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:missile_doomsday"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_missile_nuclear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:missile_nuclear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_missile_nuclear_cluster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:missile_nuclear_cluster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_mp_warhead_10_nuclear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mp_warhead_10_nuclear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_mp_warhead_10_nuclear_large": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mp_warhead_10_nuclear_large"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_mp_warhead_15_boxcar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mp_warhead_15_boxcar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_mp_warhead_15_nuclear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mp_warhead_15_nuclear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crafting_hbm_mp_warhead_15_nuclear_shark": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:mp_warhead_15_nuclear_shark"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.redBalloons.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:missile_nuclear"
+    },
+    "title": {
+      "translate": "achievement.redBalloons"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_missile_nuclear",
+      "crafting_hbm_missile_nuclear_cluster",
+      "crafting_hbm_missile_doomsday",
+      "crafting_hbm_mp_warhead_10_nuclear",
+      "crafting_hbm_mp_warhead_10_nuclear_large",
+      "crafting_hbm_mp_warhead_15_nuclear",
+      "crafting_hbm_mp_warhead_15_nuclear_shark",
+      "crafting_hbm_mp_warhead_15_boxcar"
+    ]
+  ]
+}

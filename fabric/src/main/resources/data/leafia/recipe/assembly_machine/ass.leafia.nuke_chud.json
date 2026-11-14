@@ -1,0 +1,39 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 1200,
+  "input_items": [
+    {
+      "count": 6,
+      "ingredient": "hbm:circuit_controller"
+    },
+    {
+      "count": 32,
+      "ingredient": "hbm:yellow_barrel"
+    },
+    {
+      "count": 64,
+      "ingredient": "minecraft:dirt"
+    },
+    {
+      "count": 64,
+      "ingredient": "hbm:rag_piss"
+    },
+    {
+      "count": 64,
+      "ingredient": "hbm:rag_piss"
+    },
+    {
+      "count": 64,
+      "ingredient": "hbm:rag_piss"
+    },
+    {
+      "count": 64,
+      "ingredient": "hbm:rag_piss"
+    }
+  ],
+  "order": 110400,
+  "output_items": [
+    "leafia:nuke_chud"
+  ],
+  "power": 1000
+}

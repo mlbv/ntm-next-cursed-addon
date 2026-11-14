@@ -1,0 +1,75 @@
+{
+  "neoforge:definition_type": "hbm:ctm",
+  "connect_to": [
+    "leafia:apr_component"
+  ],
+  "connect_to_states": {
+    "leafia:block/apr/apr_empty": [
+      {
+        "Name": "leafia:apr_component",
+        "Properties": {
+          "variant": "hull"
+        }
+      },
+      {
+        "Name": "leafia:apr_component",
+        "Properties": {
+          "variant": "hull_assembled"
+        }
+      }
+    ],
+    "leafia:block/apr/apr_hull": [
+      {
+        "Name": "leafia:apr_component",
+        "Properties": {
+          "variant": "hull"
+        }
+      },
+      {
+        "Name": "leafia:apr_component",
+        "Properties": {
+          "variant": "hull_assembled"
+        }
+      }
+    ],
+    "leafia:block/apr/hadron_coil_gold": [
+      {
+        "Name": "leafia:apr_component",
+        "Properties": {
+          "variant": "coil"
+        }
+      }
+    ]
+  },
+  "ctm_textures": {
+    "leafia:block/apr/apr_empty": "leafia:block/ctm_lib/apr/apr_empty",
+    "leafia:block/apr/apr_hull": "leafia:block/ctm_lib/apr/apr_hull",
+    "leafia:block/apr/hadron_coil_gold": "leafia:block/ctm_lib/apr/hadron_coil_gold"
+  },
+  "variants": {
+    "variant=blades": {
+      "model": "leafia:block/apr_component_blades"
+    },
+    "variant=coil": {
+      "model": "leafia:block/apr_component_coil"
+    },
+    "variant=hull": {
+      "model": "leafia:block/apr_component_hull"
+    },
+    "variant=hull_assembled": {
+      "model": "leafia:block/apr_component_hull_assembled"
+    },
+    "variant=mechanical": {
+      "model": "leafia:block/apr_component_mechanical"
+    },
+    "variant=plating": {
+      "model": "leafia:block/apr_component_plating"
+    },
+    "variant=plating_dark": {
+      "model": "leafia:block/apr_component_plating_dark"
+    },
+    "variant=support": {
+      "model": "leafia:block/apr_component_support"
+    }
+  }
+}

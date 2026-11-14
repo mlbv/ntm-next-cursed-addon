@@ -1,0 +1,15 @@
+{
+  "fabric:type": "hbm:obj",
+  "parent": "leafia:block/elevator_skyliftfloor_base",
+  "hidden": [
+    "DoorL",
+    "DoorR",
+    "Wall"
+  ],
+  "model": "leafia:models/leafia/elevators/floor_walled.obj",
+  "skins": {
+    "all": [
+      "Frames"
+    ]
+  }
+}

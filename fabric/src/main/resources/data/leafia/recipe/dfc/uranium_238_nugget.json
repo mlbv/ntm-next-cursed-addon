@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:nuggets/uranium_238"
+    }
+  ],
+  "order": 7424,
+  "output_items": [
+    "leafia:nugget_u238m2"
+  ],
+  "required_flux": 4200000000
+}

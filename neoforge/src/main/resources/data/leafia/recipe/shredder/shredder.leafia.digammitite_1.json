@@ -1,0 +1,20 @@
+{
+  "type": "hbm:shredder",
+  "input_items": [
+    {
+      "components": {
+        "minecraft:block_state": {
+          "level": "1"
+        }
+      },
+      "ingredient": "leafia:digammitite"
+    }
+  ],
+  "order": 36610,
+  "output_items": [
+    {
+      "count": 4,
+      "id": "leafia:powder_digammitite_tiny"
+    }
+  ]
+}

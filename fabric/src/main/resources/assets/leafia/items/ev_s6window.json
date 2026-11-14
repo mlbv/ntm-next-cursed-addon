@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:elevator_body",
+    "base": "leafia:item/ev_s6window"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 5.0
+    }
+  ],
+  "targets": "#c:ingots/cadmium"
+}

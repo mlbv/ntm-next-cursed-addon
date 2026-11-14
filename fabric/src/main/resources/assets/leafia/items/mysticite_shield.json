@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:mysticite_shield",
+    "base": "leafia:item/mysticite_shield_base"
+  }
+}

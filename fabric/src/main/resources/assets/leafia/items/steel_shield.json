@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:steel_shield",
+    "base": "leafia:item/steel_shield_base"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/redstone"
+    }
+  ],
+  "order": 512,
+  "output_items": [
+    "hbm:nugget_mercury"
+  ],
+  "required_flux": 200000
+}

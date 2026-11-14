@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:fusion",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:ingot_cft"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.fullerene.desc"
+    },
+    "icon": {
+      "id": "hbm:ingot_cft"
+    },
+    "title": {
+      "translate": "advancement.leafia.fullerene"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

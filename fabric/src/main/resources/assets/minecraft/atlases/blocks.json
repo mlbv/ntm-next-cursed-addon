@@ -1,0 +1,575 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:gui/fluids/air"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:gui/fluids/uf6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:gui/fluids/water"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/catwalks/railings/curved"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/crimdoorlarge/texture"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_but_grayer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_geen_trefoilless"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_gray_trefoilless"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_trefoilless"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/fluids/ff/ngf_fftank/fftank"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/fluids/ff/ngf_vat/vat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/fluids/ntmf/ngf_hpboiler/boiler"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/fluids/ntmf/pipe_amat/pipe_amat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/fluids/ntmf/pipe_amat/pipe_amat_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/elec_shield"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/fissite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/mysticite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/pu238"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/steel_shield"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/items/shields/titanium_shield"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/ams_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/ams_destroyed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/ams_emitter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/ams_limiter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/balefire/ams_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/balefire/ams_emitter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/ams/balefire/ams_limiter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/crafting/solblaster/stain"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/generator3x3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/texture0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/texture0_glass"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/texture0_glass_smooth"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/texture0_smooth"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/modular_turbines/texture1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/research/ams/ams_base_fus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/research/ams/ams_emitter_fus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/machines/wind_turbines/windturbine_upright"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:_integrated/weapons/am_rifle/am_rifle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/control_panel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/concrete_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/concrete_static"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/corium_bale_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/corium_bale_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/fluid_default_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/fluid_viscous_default_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/fluoride_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/fluoride_flowing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/fluoride_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/forge_bucket_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/gas_default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/lox_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/lox_flowing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/lox_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/osmiridium_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:block/forgefluid/osmiridium_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:blocks/utility/regex_filter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/coolant_mal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/cryointer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/deathsteam"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/flibe"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/fluorine"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/hf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/n2o"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/oxygen_gas"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/pyrogel"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:gui/fluids/radspice_slop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/leafia/elevators/chip_s6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/leafia/elevators/chip_skylift"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/leafia/elevators/ev_radio"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/leafia/fix_survival"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/particle_absorption"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/particle_chydalium"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/particle_dineutron"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/pill_meltdown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/billets/fissium"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/ingots/fissite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/ingots/fissium"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/ingots/mysticite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/parts/fissite_cells"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/parts/mysticite_cells"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/parts/mysticite_cells_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/fissite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/fissite_thin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/fissite_thin_bundle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/mysticite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/mysticite_thin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/plates/mysticite_thin_bundle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/powders/digammitite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:items/resources/powders/digammitite_tiny"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:missing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/button_emergency_push"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/button_encased_push"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/button_push"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/dial_large"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/dial_square"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/display_7seg"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/knob_control"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/slider_vertical"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/switch_rotary_toggle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/control_panel/switch_toggle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/core_cemitter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/core_emitter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/core_exchanger"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/core_injector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/core_pulser"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/dfc/test_texture64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/elevator/buffer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/elevator/elevator_cable"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/lftr/pipe_colored_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/lftr/pipe_converter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/lftr/pipe_converter_arrow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/lftr/pipe_silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/lftr/pipe_silver_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/pipes/gauge"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/leafia/pipes/valve"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "leafia:models/radiothermal"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:_integrated/control_panel/instruments/largeswitch_palette"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:_integrated/control_panel/instruments/rbmk"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:_integrated/control_panel/instruments/textindicator_light"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:_integrated/decoration/broof/broof"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:_integrated/machines/reactors/apr/apr_core"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:items/leafia/crucifix"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:misc/white"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/fatchud"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/dfc/core_receiver"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/elevator/motor"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/elevator/s6/door"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/elevator/skylift/door"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/elevator/support"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/lftr/condenser"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/leafia/lftr/vacuum_distill"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_desh"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_electro"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_euphemium"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_saturnite"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_slop"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:models/machines/battery_spk"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:solid"
+    },
+    {
+      "type": "hbm:padded",
+      "resource": "leafia:solid_emissive"
+    },
+    {
+      "type": "leafia:sellafield"
+    }
+  ]
+}

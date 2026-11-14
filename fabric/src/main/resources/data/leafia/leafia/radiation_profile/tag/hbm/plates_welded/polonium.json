@@ -1,0 +1,7 @@
+{
+  "base_tag": "hbm:plates_welded/polonium_210",
+  "radiation": {
+    "alpha": 450.0
+  },
+  "targets": "#hbm:plates_welded/polonium"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "hbm:powder_balefire"
+    }
+  ],
+  "order": 2304,
+  "output_items": [
+    "hbm:egg_balefire_shard"
+  ],
+  "required_flux": 60000000
+}

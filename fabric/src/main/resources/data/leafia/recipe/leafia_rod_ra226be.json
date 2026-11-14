@@ -1,0 +1,10 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    "hbm:billet_ra226be"
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_ra226be"
+  }
+}

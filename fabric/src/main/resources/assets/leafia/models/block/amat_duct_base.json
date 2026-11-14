@@ -1,0 +1,9 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "all": "leafia:_integrated/fluids/ntmf/pipe_amat/pipe_amat",
+    "overlay": "leafia:_integrated/fluids/ntmf/pipe_amat/pipe_amat_overlay",
+    "particle": "leafia:_integrated/fluids/ntmf/pipe_amat/pipe_amat"
+  }
+}

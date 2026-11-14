@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:ingots/lead"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:bolts/tungsten"
+    },
+    {
+      "ingredient": "hbm:motor"
+    }
+  ],
+  "order": 65025,
+  "output_items": [
+    "leafia:reactor_control"
+  ],
+  "power": 100
+}

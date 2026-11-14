@@ -1,0 +1,8 @@
+{
+  "radiation": {
+    "beta": 125.0,
+    "gamma": 125.0,
+    "xray": 125.0
+  },
+  "targets": "#hbm:billets/gold_198"
+}

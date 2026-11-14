@@ -1,0 +1,26 @@
+{
+  "parent": "hbm:fusion",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.meltdown.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "hbm:powder_balefire"
+    },
+    "title": {
+      "translate": "achievement.meltdown"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

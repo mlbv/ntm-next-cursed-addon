@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 10.0,
+    "radon": 3.75
+  },
+  "targets": "#c:storage_blocks/uranium_235"
+}

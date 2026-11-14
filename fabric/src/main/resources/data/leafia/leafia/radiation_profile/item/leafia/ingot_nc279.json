@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:hot",
+      "level": 4.0
+    }
+  ],
+  "targets": "leafia:ingot_nc279"
+}

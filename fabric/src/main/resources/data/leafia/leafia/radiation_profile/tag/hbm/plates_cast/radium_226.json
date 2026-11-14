@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 22.5,
+    "radon": 15.0
+  },
+  "targets": "#hbm:plates_cast/radium_226"
+}

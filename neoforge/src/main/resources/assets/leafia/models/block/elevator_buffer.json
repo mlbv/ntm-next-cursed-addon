@@ -1,0 +1,40 @@
+{
+  "ambientocclusion": false,
+  "groups": [
+    {
+      "matrix": [
+        0.7164179,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7164179,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7164179,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "Base"
+      ],
+      "texture": "all"
+    }
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Move",
+    "Scale"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/leafia/elevators/buffer.obj",
+  "textures": {
+    "all": "leafia:models/leafia/elevator/buffer",
+    "particle": "leafia:models/leafia/elevator/buffer"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "block": "leafia:apr_component",
+            "condition": "minecraft:block_state_property",
+            "properties": {
+              "variant": "hull_assembled"
+            }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "leafia:apr_component",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "variant"
+              ]
+            }
+          ],
+          "name": "leafia:apr_component"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "block": "leafia:apr_component",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "variant": "hull_assembled"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "minecraft:block_state": {
+                  "variant": "hull"
+                }
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "leafia:apr_component"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "block": "leafia:apr_component",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "variant": "hull_assembled"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:bolt_steel"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "block": "leafia:apr_component",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "variant": "hull_assembled"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "leafia:blanket_mysticite"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "leafia:blocks/apr_component"
+}

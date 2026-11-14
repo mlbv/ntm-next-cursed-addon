@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:titanium_shield",
+    "base": "leafia:item/titanium_shield_base"
+  }
+}

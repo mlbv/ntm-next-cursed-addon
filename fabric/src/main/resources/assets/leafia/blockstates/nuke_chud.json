@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=2": {
+      "model": "leafia:block/nuke_chud",
+      "y": 90
+    },
+    "facing=3": {
+      "model": "leafia:block/nuke_chud",
+      "y": 270
+    },
+    "facing=4": {
+      "model": "leafia:block/nuke_chud"
+    },
+    "facing=5": {
+      "model": "leafia:block/nuke_chud",
+      "y": 180
+    }
+  }
+}

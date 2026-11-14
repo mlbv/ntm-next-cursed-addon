@@ -1,0 +1,31 @@
+{
+  "parent": "hbm:omega12",
+  "criteria": {
+    "event": {
+      "conditions": {
+        "kind": "dgomega"
+      },
+      "trigger": "leafia:pwr_event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.leafia.dgomega.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "leafia:leafia_rod_dgomega"
+    },
+    "title": {
+      "translate": "advancement.leafia.dgomega"
+    }
+  },
+  "requirements": [
+    [
+      "event"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

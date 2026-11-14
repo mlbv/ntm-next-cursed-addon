@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "ingredient": "hbm:missile_assembly"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:circuit_controller_advanced"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:dyes/gray"
+    }
+  ],
+  "order": 110399,
+  "output_items": [
+    "leafia:missile_customnuke"
+  ],
+  "power": 100
+}

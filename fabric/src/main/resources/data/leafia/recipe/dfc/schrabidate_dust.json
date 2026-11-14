@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/schrabidate"
+    }
+  ],
+  "order": 6656,
+  "output_items": [
+    "hbm:powder_dineutronium"
+  ],
+  "required_flux": 20000000000
+}

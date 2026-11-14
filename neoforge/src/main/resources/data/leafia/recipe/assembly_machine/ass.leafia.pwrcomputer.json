@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "hbm:flag",
+      "name": "leafia_computercraft"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:plates_cast/lead"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:dusts/redstone"
+    },
+    {
+      "count": 8,
+      "ingredient": "hbm:circuit_basic"
+    },
+    {
+      "count": 2,
+      "ingredient": "hbm:circuit_capacitor"
+    }
+  ],
+  "order": 65030,
+  "output_items": [
+    "leafia:lwr_signal"
+  ],
+  "power": 500
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 3.750000149011612,
+    "xray": 3.750000149011612
+  },
+  "targets": "#c:tiny_dusts/plutonium_241"
+}

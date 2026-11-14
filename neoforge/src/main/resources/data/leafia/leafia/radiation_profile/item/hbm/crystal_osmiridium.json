@@ -1,0 +1,10 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.04
+    }
+  ],
+  "mutex": 1,
+  "targets": "hbm:crystal_osmiridium"
+}

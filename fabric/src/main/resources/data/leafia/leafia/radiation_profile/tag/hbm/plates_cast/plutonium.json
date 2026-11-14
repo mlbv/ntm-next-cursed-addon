@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 22.5
+  },
+  "targets": "#hbm:plates_cast/plutonium"
+}

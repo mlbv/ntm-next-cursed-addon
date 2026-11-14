@@ -1,0 +1,24 @@
+{
+  "ambientocclusion": false,
+  "blackout": [
+    "Core"
+  ],
+  "gui_light": "side",
+  "hidden": [
+    "Lens",
+    "DiskInner",
+    "DiskOuter"
+  ],
+  "loader": "hbm:obj",
+  "model": "leafia:models/leafia/debug/blackhole.obj",
+  "shade": false,
+  "skins": {
+    "all": [
+      "Core"
+    ]
+  },
+  "textures": {
+    "all": "leafia:solid",
+    "particle": "leafia:solid"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:root",
+  "criteria": {
+    "crafting_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:anvil_iron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "hbm.achievement.progress_anvil.desc"
+    },
+    "icon": {
+      "id": "hbm:anvil_iron"
+    },
+    "title": {
+      "translate": "hbm.achievement.progress_anvil"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_table"
+    ]
+  ],
+  "rewards": {
+    "experience": 17
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cover_side": "leafia:block/rbmk/rbmk_element_realersim_cover_side",
+    "cover_top": "leafia:block/rbmk/rbmk_element_realersim_cover_top",
+    "glass_side": "leafia:block/rbmk/rbmk_element_realersim_glass_side",
+    "glass_top": "leafia:block/rbmk/rbmk_element_realersim_glass_top",
+    "inner": "hbm:block/rbmk/rbmk_element_inner",
+    "particle": "leafia:block/rbmk/rbmk_element_realersim_side",
+    "side": "leafia:block/rbmk/rbmk_element_realersim_side",
+    "top": "leafia:block/rbmk/rbmk_element_realersim_top"
+  }
+}

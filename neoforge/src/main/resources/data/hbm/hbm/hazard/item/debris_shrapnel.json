@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "type": "leafia:sharp",
+      "level": 1.0
+    }
+  ],
+  "targets": "hbm:debris_shrapnel"
+}

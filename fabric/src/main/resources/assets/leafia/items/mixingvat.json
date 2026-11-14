@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:mixing_vat",
+    "base": "leafia:item/mixingvat"
+  }
+}

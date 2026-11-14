@@ -1,0 +1,121 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Leafia
+ * SPDX-FileCopyrightText: 2026 movblock <admin@movblock.mov>
+ * SPDX-License-Identifier: LicenseRef-PolyForm-Shield-1.0.0
+ *
+ * Copyright (C) 2026 movblock. All rights reserved.
+ * Copyright (C) 2026 Leafia. All rights reserved.
+ *
+ * Licensed under the PolyForm Shield License 1.0.0.
+ * You may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://polyformproject.org/licenses/shield/1.0.0/
+ *
+ * or in the LICENSE file in this repository.
+ *
+ * Required Notice: Copyright 2026 Leafia (https://github.com/ntmleafia)
+ * Required Notice: Copyright 2026 movblock <admin@movblock.mov> (https://github.com/mlbv)
+ */
+
+package com.leafia.client.model;
+
+import com.hbm.client.model.BlockModel;
+import com.hbm.client.model.Boxes;
+import com.hbm.client.model.SimpleBlockModel;
+import com.hbm.util.Facing;
+import com.leafia.blocks.machine.SolBlasterBlock;
+import com.mojang.math.Transformation;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ResolvableModel;
+import net.minecraft.client.resources.model.SimpleModelWrapper;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Matrix4f;
+
+public final class SolBlasterModel implements BlockStateModel {
+    private final List<BlockStateModelPart> parts;
+    private final Material.Baked particle;
+    private final int flags;
+
+    private SolBlasterModel(List<BlockStateModelPart> parts, Material.Baked particle, int flags) {
+        this.parts = List.copyOf(parts);
+        this.particle = particle;
+        this.flags = flags;
+    }
+
+    @Override
+    public void collectParts(RandomSource random, List<BlockStateModelPart> output) {
+        output.addAll(parts);
+    }
+
+    @Override
+    public Material.Baked particleMaterial() {
+        return particle;
+    }
+
+    @Override
+    public int materialFlags() {
+        return flags;
+    }
+
+    public record Family() implements SimpleBlockModel {
+        @Override
+        public BlockStateModel.UnbakedRoot root(Block block, BlockState state) {
+            return new Root(
+                    BlockModel.base(block),
+                    Facing.yaw(state.getValue(SolBlasterBlock.FACING), 180));
+        }
+    }
+
+    public record Root(Identifier base, float yaw) implements BlockStateModel.UnbakedRoot {
+        private List<Identifier> carriers() {
+            return List.of(
+                    base,
+                    base.withSuffix("_containment"),
+                    base.withSuffix("_inside"),
+                    base.withSuffix("_black"),
+                    base.withSuffix("_stain"));
+        }
+
+        @Override
+        public void resolveDependencies(ResolvableModel.Resolver resolver) {
+            for (var id : carriers()) resolver.markDependency(id);
+        }
+
+        @Override
+        public BlockStateModel bake(BlockState state, ModelBaker baker) {
+            var pose =
+                    Boxes.pose(
+                            new Transformation(
+                                    new Matrix4f().rotateY((float) Math.toRadians(yaw))));
+            var parts = new ArrayList<BlockStateModelPart>();
+            Material.Baked particle = null;
+            int flags = 0;
+            for (var id : carriers()) {
+                var model = baker.getModel(id);
+                var slots = model.getTopTextureSlots();
+                var material = model.resolveParticleMaterial(slots, baker);
+                if (particle == null) particle = material;
+                var part =
+                        new SimpleModelWrapper(
+                                model.bakeTopGeometry(slots, baker, pose), false, material);
+                parts.add(part);
+                flags |= part.materialFlags();
+            }
+            return new SolBlasterModel(parts, particle, flags);
+        }
+
+        @Override
+        public Object visualEqualityGroup(BlockState state) {
+            return this;
+        }
+    }
+}

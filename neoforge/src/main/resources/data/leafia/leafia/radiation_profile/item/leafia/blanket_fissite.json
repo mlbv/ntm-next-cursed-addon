@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "gamma": 0.0625,
+    "neutrons": 0.1875
+  },
+  "targets": "leafia:blanket_fissite"
+}

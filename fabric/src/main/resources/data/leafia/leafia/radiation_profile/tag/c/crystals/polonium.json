@@ -1,0 +1,7 @@
+{
+  "base_tag": "c:crystals/polonium_210",
+  "radiation": {
+    "alpha": 750.0
+  },
+  "targets": "#c:crystals/polonium"
+}

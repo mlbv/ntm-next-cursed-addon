@@ -1,0 +1,8 @@
+com.leafia.blockentity.machine.dfc.DfcContentConfig
+com.leafia.world.CursedWorldClientConfig
+com.leafia.world.CursedWorldServerConfig
+com.leafia.entity.effect.LeafiaTorexConfig
+com.leafia.blockentity.machine.pwr.PWRContentConfig
+com.leafia.world.gen.sellacity.SellacityWorldConfig
+com.leafia.client.CursedSplashes
+com.leafia.handler.seismic.SeismicConfig

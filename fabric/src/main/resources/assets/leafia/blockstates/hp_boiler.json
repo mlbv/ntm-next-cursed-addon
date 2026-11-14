@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "leafia:block/hp_boiler",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "leafia:block/hp_boiler",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "leafia:block/hp_boiler"
+    },
+    "facing=west": {
+      "model": "leafia:block/hp_boiler",
+      "y": 90
+    }
+  }
+}

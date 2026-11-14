@@ -1,0 +1,32 @@
+{
+  "parent": "leafia:root_misc",
+  "criteria": {
+    "crafting_hbm_battery_potatos": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:battery_potatos"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.potato.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "hbm:battery_potatos"
+    },
+    "title": {
+      "translate": "achievement.potato"
+    }
+  },
+  "requirements": [
+    [
+      "crafting_hbm_battery_potatos"
+    ]
+  ]
+}

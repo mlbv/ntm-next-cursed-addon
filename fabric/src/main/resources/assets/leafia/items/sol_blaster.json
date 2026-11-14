@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:sol_blaster",
+    "base": "leafia:item/sol_blaster"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "beta": 250.0,
+    "gamma": 70.0
+  },
+  "targets": "#c:ingots/nc279"
+}

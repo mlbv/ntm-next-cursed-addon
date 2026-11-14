@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly_machine",
+  "duration": 200,
+  "input_items": [
+    {
+      "count": 4,
+      "ingredient": "#hbm:plates_welded/steel"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:storage_blocks/lead"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:bolts/tungsten"
+    },
+    {
+      "count": 4,
+      "ingredient": "#c:ingots/rubber"
+    }
+  ],
+  "order": 110380,
+  "output_items": [
+    "leafia:reactor_door"
+  ],
+  "power": 150
+}

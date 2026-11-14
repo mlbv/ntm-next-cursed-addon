@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "B": "#c:ingots/graphite",
+    "G": "#c:storage_blocks/graphite",
+    "R": "leafia:rbmk_rod_realersim"
+  },
+  "pattern": [
+    "BGB",
+    "GRG",
+    "BGB"
+  ],
+  "result": {
+    "id": "leafia:rbmk_rod_realersim_mod"
+  }
+}

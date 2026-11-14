@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 4.5
+  },
+  "targets": "#hbm:plates_cast/schrabidate"
+}

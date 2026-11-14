@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "hbm:toxic",
+      "level": 1.4437500052154064
+    }
+  ],
+  "targets": "#c:tiny_dusts/lead"
+}

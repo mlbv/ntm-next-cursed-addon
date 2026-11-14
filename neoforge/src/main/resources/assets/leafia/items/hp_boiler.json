@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "leafia:hp_boiler",
+    "base": "leafia:item/hp_boiler"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:digamma",
+      "level": 0.04
+    }
+  ],
+  "targets": "#c:crystals/osmiridium"
+}

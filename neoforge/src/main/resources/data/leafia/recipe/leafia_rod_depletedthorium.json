@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crafting_shapeless",
+  "ingredients": [
+    "leafia:leafia_rod",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "hbm:decay_heat": true
+      },
+      "items": "hbm:waste_thorium"
+    }
+  ],
+  "result": {
+    "id": "leafia:leafia_rod_depletedthorium"
+  }
+}

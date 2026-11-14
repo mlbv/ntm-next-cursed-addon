@@ -1,0 +1,14 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "side",
+  "textures": {
+    "particle": "leafia:_integrated/decoration/doors/reactordoor/reactordoor",
+    "sheet0": "leafia:_integrated/decoration/doors/reactordoor/reactordoor",
+    "sheet1": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_trefoilless",
+    "sheet2": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_yellow",
+    "sheet3": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_gray",
+    "sheet4": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_gray_trefoilless",
+    "sheet5": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_but_grayer",
+    "sheet6": "leafia:_integrated/decoration/doors/reactordoor/reactordoor_geen_trefoilless"
+  }
+}

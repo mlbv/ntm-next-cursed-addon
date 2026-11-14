@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 8.5
+  },
+  "targets": "#c:ingots/americium_241"
+}

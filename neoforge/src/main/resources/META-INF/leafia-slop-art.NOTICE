@@ -1,0 +1,3 @@
+Slop reactor artwork
+
+The Slop GUI, controller texture and emissive mask, and the controller/casing/glass connected-texture atlases are copied from NTM-Cursed-Addon commit 7fe03514ea8ed88af60071e825338487d2c95339. Original image basenames and decoded pixels are retained. The CTM atlases are datagen inputs. NTM-Cursed-Addon and its required CE dependency declare suffix.emissive=_e for the authored glow masks. Retain the upstream project authorship and licence notices.

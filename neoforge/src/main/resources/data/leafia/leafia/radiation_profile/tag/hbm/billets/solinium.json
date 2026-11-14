@@ -1,0 +1,6 @@
+{
+  "radiation": {
+    "alpha": 8.75
+  },
+  "targets": "#hbm:billets/solinium"
+}

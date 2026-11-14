@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "leafia:block/digamma/sellafield_slaked_1-3-copy"
+  }
+}

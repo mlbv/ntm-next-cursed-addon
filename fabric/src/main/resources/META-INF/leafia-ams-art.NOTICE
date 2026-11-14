@@ -1,0 +1,7 @@
+AMS and added battery artwork/audio
+
+The AMS meshes, seven body skins, three GUI sheets, six battery pack sheets and apeboss_death.ogg are copied from NTM-Cursed-Addon at commit 7fe03514ea8ed88af60071e825338487d2c95339. Original object and image basenames are retained; OBJ files move from textures/_integrated/machines/ams into models/ams. The battery sheets are the actual assets/hbm overrides consumed by ItemBatteryPack, relocated to this addon namespace. Retain the upstream project authorship and licence notices. Runtime spheres reuse NTM sphere_ruv; the solid emissive pixel is the existing addon resource.
+
+models/ams/sphere_iuv.obj is copied byte-for-byte from Hbm-s-Nuclear-Tech-GIT's original models/sphere_iuv.obj. The inward shell restores the outer-shell call authored by NTM-Cursed-Addon commit c4396e287c1f744183ddad027052db5d93b8b8d4 and subsequently broken in e42a44df9f0d32395d796bf354d0b71a375af52a.
+
+textures/item/ams_muzzle.png is copied from Hbm-s-Nuclear-Tech-GIT history immediately before its retirement in commit 2f1bf11bef9f16e66ea8aaa165070180b7587716. Its decoded pixels match the surviving Hbm-s-Nuclear-Tech-CE muzzle sprite. The addon restores this retired dependency consumed by Cursed's AMS emitter. Original NTM authorship and licence notices apply to both restored NTM assets.

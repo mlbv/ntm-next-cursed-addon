@@ -1,0 +1,7 @@
+{
+  "radiation": {
+    "alpha": 2.5,
+    "radon": 1.0
+  },
+  "targets": "#c:crystals/uranium_238"
+}

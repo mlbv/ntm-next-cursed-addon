@@ -1,0 +1,17 @@
+{
+  "type": "hbm:particle_accelerator",
+  "input_items": [
+    {
+      "ingredient": "hbm:particle_sparkticle"
+    },
+    {
+      "ingredient": "leafia:powder_digammitite"
+    }
+  ],
+  "momentum": 13000,
+  "order": 2561,
+  "output_items": [
+    "leafia:particle_dineutron",
+    "hbm:dust"
+  ]
+}

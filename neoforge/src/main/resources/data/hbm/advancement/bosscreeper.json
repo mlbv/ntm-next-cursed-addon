@@ -1,0 +1,34 @@
+{
+  "parent": "hbm:manhattan",
+  "criteria": {
+    "impossible": {
+      "conditions": {
+        "kinds": [
+          "nuclear_creeper"
+        ]
+      },
+      "trigger": "hbm:detonation"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "achievement.bossCreeper.desc"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "hbm:coin_creeper"
+    },
+    "title": {
+      "translate": "achievement.bossCreeper"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

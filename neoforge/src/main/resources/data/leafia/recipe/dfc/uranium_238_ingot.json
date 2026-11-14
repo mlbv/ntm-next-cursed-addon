@@ -1,0 +1,13 @@
+{
+  "type": "leafia:dfc",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/uranium_238"
+    }
+  ],
+  "order": 7168,
+  "output_items": [
+    "hbm:ingot_u238m2"
+  ],
+  "required_flux": 40000000000
+}

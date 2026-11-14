@@ -1,0 +1,22 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 50,
+  "input_fluids": [
+    {
+      "type": "hbm:sulfuric_acid",
+      "amount": 1000
+    }
+  ],
+  "input_items": [
+    {
+      "ingredient": "#c:dusts/fluorite"
+    }
+  ],
+  "order": 17665,
+  "output_fluids": [
+    {
+      "type": "leafia:hf",
+      "amount": 1000
+    }
+  ]
+}

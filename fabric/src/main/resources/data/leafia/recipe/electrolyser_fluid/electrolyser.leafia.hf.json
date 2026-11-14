@@ -1,0 +1,21 @@
+{
+  "type": "hbm:electrolyser_fluid",
+  "duration": 20,
+  "input_fluids": [
+    {
+      "type": "leafia:hf",
+      "amount": 4000
+    }
+  ],
+  "order": 1793,
+  "output_fluids": [
+    {
+      "type": "hbm:hydrogen",
+      "amount": 2000
+    },
+    {
+      "type": "hbm:fluorine",
+      "amount": 2000
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "hbm:flag",
+      "name": "leafia_pwr"
+    }
+  ],
+  "type": "hbm:assembly_machine",
+  "duration": 100,
+  "input_items": [
+    {
+      "count": 3,
+      "ingredient": "hbm:coil_copper_torus"
+    },
+    {
+      "count": 3,
+      "ingredient": "#c:ingots/steel"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 12,
+      "ingredient": "hbm:plate_polymer"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:ingots/saturnite"
+    },
+    {
+      "count": 32,
+      "ingredient": "leafia:lwr_exchanger"
+    },
+    {
+      "count": 16,
+      "ingredient": "hbm:watz_cooler"
+    }
+  ],
+  "order": 65031,
+  "output_items": [
+    "leafia:supercooler"
+  ],
+  "power": 100
+}
