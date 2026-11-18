@@ -53,7 +53,6 @@ import com.leafia.blocks.generic.CoriumOreBlock;
 import com.leafia.blocks.generic.CursedBuildingBlocks;
 import com.leafia.blocks.generic.CursedDigammaBuildingBlock;
 import com.leafia.blocks.generic.CursedDoorBlock;
-import com.leafia.blocks.generic.CursedGradedEarthBlock;
 import com.leafia.blocks.generic.CursedPosterBlock;
 import com.leafia.blocks.generic.CursedScorchedBlock;
 import com.leafia.blocks.generic.CursedWasteBlock;
@@ -356,6 +355,15 @@ public final class CursedBlocks {
                                                             : 0),
                     (block, properties) -> new DescBlockItem(block, properties, 2));
 
+    public static final Reg.Handle<Block> DECO_RBMK_PANEL =
+            cleanPanel("deco_rbmk_panel", "deco_rbmk_panel", "2x2 RBMK Panel Deco Block");
+
+    public static final Reg.Handle<Block> DECO_RBMK_SMOOTH_PANEL =
+            cleanPanel(
+                    "deco_rbmk_smooth_panel",
+                    "deco_rbmk_panel_smooth",
+                    "1x1 RBMK Panel Deco Block");
+
     public static final List<CursedBuildingBlocks.Mixed> MIXED = createMixed();
 
     public static final Reg.Handle<Block> DECO_TURBINE =
@@ -535,12 +543,6 @@ public final class CursedBlocks {
                                     .requiresCorrectToolForDrops()
                                     .randomTicks(),
                     CursedBuildingBlastInfoItem::new);
-
-    public static final Reg.Handle<CursedGradedEarthBlock> WASTE_MYCELIUM =
-            pwrFalloutRegister("waste_mycelium", true);
-
-    public static final Reg.Handle<CursedGradedEarthBlock> WASTE_EARTH =
-            pwrFalloutRegister("waste_earth", false);
 
     public static final Reg.Handle<CursedWasteGrassBlock> WASTE_GRASS_TALL =
             Cursed.REG.blockItem(
@@ -1683,6 +1685,18 @@ public final class CursedBlocks {
         return List.copyOf(result);
     }
 
+    private static Reg.Handle<Block> cleanPanel(String id, String texture, String name) {
+        return Cursed.REG.blockItem(
+                id,
+                Block::new,
+                () ->
+                        BlockBehaviour.Properties.of()
+                                .mapColor(MapColor.METAL)
+                                .strength(5, 6)
+                                .sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops());
+    }
+
     private static Reg.Handle<CursedDigammaBuildingBlock> digamma(String id) {
         return Cursed.REG.blockItem(
                 id,
@@ -1819,29 +1833,7 @@ public final class CursedBlocks {
         return List.copyOf(blocks);
     }
 
-    private static Reg.Handle<CursedGradedEarthBlock> pwrFalloutRegister(
-            String id, boolean mycelium) {
-        return Cursed.REG.blockItem(
-                id,
-                properties -> new CursedGradedEarthBlock(properties, mycelium),
-                () ->
-                        BlockBehaviour.Properties.of()
-                                .mapColor(MapColor.GRASS)
-                                .strength(.5F, .6F)
-                                .sound(SoundType.GRAVEL)
-                                .randomTicks()
-                                .lightLevel(state -> mycelium ? 3 : 0)
-                                .isValidSpawn(
-                                        (state, level, pos, type) ->
-                                                type.builtInRegistryHolder()
-                                                        .is(HbmEntityTypeTags.RADIATION_IMMUNE)));
-    }
-
     public static void pwrFalloutRegister() {
-        CursedCreativeContents.append(
-                CreativeContents.Tab.BLOCKS, () -> new ItemStack(WASTE_MYCELIUM.get()));
-        CursedCreativeContents.append(
-                CreativeContents.Tab.BLOCKS, () -> new ItemStack(WASTE_EARTH.get()));
         CursedCreativeContents.append(
                 CreativeContents.Tab.PARTS, () -> new ItemStack(WASTE_GRASS_TALL.get()));
     }

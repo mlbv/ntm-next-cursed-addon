@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 375.0
+    }
+  ],
+  "targets": "#c:tiny_dusts/xenon_135"
+}

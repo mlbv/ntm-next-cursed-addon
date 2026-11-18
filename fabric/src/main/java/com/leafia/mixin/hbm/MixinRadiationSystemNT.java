@@ -21,9 +21,12 @@
 package com.leafia.mixin.hbm;
 
 import com.hbm.handler.radiation.RadiationSystemNT;
+import com.leafia.blocks.generic.CursedWasteGrassBlock;
 import com.leafia.items.armor.RadGlassesItem;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -31,6 +34,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = RadiationSystemNT.class, remap = false)
 public abstract class MixinRadiationSystemNT {
+    @WrapWithCondition(
+            method = "decayLocal",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lcom/hbm/handler/radiation/RadiationWorldHandler;decayBlock(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V"))
+    private static boolean leafia$witherGrass(ServerLevel level, BlockPos pos, BlockState state) {
+        return !CursedWasteGrassBlock.wither(level, pos, state);
+    }
+
     @Inject(
             method =
                     "incrementRad(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;D)V",

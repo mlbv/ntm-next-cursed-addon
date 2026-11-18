@@ -3,6 +3,10 @@
     {
       "type": "leafia:alkaline",
       "level": 1.5
+    },
+    {
+      "type": "leafia:contaminating",
+      "level": 4.5
     }
   ],
   "targets": "#c:tiny_dusts/strontium_90"

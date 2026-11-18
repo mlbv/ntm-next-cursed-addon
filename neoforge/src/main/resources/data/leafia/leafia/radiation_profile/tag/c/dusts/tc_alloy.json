@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 0.21000000834465027
+    }
+  ],
+  "targets": "#c:dusts/tc_alloy"
+}

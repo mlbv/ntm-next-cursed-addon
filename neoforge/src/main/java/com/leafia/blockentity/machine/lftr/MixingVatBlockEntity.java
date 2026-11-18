@@ -177,6 +177,7 @@ public final class MixingVatBlockEntity extends MachineBlockEntity
 
     @Override
     public void tickServer() {
+        networkPackNTTracking();
         setPower(power + ItemEnergyTransfer.extract(this, 0, MAX_POWER - power, false));
         CursedTaggedFluidItems.loadInto(this, 13, 14, input, MSRPlugBlockEntity::coolant);
         var product = product();
@@ -219,7 +220,6 @@ public final class MixingVatBlockEntity extends MachineBlockEntity
                 right.getOpposite());
         FFNetwork.provide(
                 server, this, output, worldPosition.relative(front, 2).relative(right, 2), right);
-        networkPackNTTracking();
     }
 
     private void updateFilter() {

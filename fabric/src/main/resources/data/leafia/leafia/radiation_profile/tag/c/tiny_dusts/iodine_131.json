@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 45.0
+    }
+  ],
+  "targets": "#c:tiny_dusts/iodine_131"
+}

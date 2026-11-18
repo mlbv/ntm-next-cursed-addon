@@ -49,6 +49,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public class DfcConditionalModel implements BlockStateModel {
+    private static final ObjUnbakedGeometry.Overrides NO_CULL =
+            new ObjUnbakedGeometry.Overrides(
+                    null, null, null, new String[] {"Core", "Frame", "Arm"});
     private final DfcModelParts.Kind kind;
     private final Direction facing;
     private final HFRWavefrontObject cursed;
@@ -117,7 +120,10 @@ public class DfcConditionalModel implements BlockStateModel {
                     ObjUnbakedGeometry.Group.rawSmooth(
                             cursed, new String[] {part.name()}, material, part.pose()));
         return new SimpleModelWrapper(
-                ObjUnbakedGeometry.bakeGroups(groups, 0, 0, 0), false, particle);
+                ObjUnbakedGeometry.bakeGroups(
+                        groups, List.of(), 0, ObjUnbakedGeometry.RAW_OFFSET_Y, 0, NO_CULL),
+                false,
+                particle);
     }
 
     @Override

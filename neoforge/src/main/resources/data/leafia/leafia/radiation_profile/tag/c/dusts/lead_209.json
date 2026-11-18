@@ -1,4 +1,10 @@
 {
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 30000.0
+    }
+  ],
   "radiation": {
     "beta": 30000.0
   },

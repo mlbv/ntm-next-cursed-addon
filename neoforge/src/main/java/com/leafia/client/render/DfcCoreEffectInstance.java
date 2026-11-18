@@ -64,4 +64,6 @@ public final class DfcCoreEffectInstance extends AbstractInstance {
         MemoryUtil.memPutFloat(p + 80, d);
         setChanged();
     }
+
+    public static void initTypes() {}
 }

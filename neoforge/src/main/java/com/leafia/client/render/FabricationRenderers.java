@@ -82,7 +82,11 @@ public final class FabricationRenderers {
     }
 
     public static Model smokeModel() {
-        return Assets.MODEL;
+        return Models.MODEL;
+    }
+
+    public static void initModels() {
+        Models.init();
     }
 
     private static final class Assets {
@@ -93,6 +97,9 @@ public final class FabricationRenderers {
                                 .withTexture("Sampler0", SMOKE_TEXTURE)
                                 .useLightmap()
                                 .createRenderSetup());
+    }
+
+    private static final class Models {
         private static final Model MODEL =
                 new SingleMeshModel(
                         FogQuadMesh.INSTANCE,
@@ -113,5 +120,7 @@ public final class FabricationRenderers {
                                 .backfaceCulling(false)
                                 .fog(FogShaders.LINEAR)
                                 .build());
+
+        static void init() {}
     }
 }

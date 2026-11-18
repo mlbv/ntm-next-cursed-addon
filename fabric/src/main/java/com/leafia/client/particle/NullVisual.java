@@ -81,6 +81,8 @@ public final class NullVisual
     private SectionCollector sections;
     private AABB previousBounds;
 
+    public static void initModels() {}
+
     public NullVisual(VisualizationContext context, NullActor actor) {
         this.actor = actor;
         origin = context.renderOrigin();

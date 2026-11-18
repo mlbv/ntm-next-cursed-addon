@@ -32,6 +32,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -39,6 +40,19 @@ public final class CursedHazardTooltip {
     private CursedHazardTooltip() {}
 
     public static void append(ItemStack stack, @Nullable Player player, List<Component> lines) {
+        if (CursedHazardData.ENABLE_CONTAMINATION_ON_GROUND.get()
+                && stack.getItem() instanceof BlockItem item
+                && CursedContaminationTerrain.isClean(item.getBlock())) {
+            lines.add(
+                    Component.literal("[")
+                            .append(Component.translatable("trait.cleanroom"))
+                            .append("]")
+                            .withStyle(ChatFormatting.DARK_AQUA));
+            lines.add(
+                    Component.literal(" ")
+                            .append(Component.translatable("trait.cleanroom.desc"))
+                            .withStyle(ChatFormatting.AQUA));
+        }
         double alpha = 0,
                 beta = 0,
                 xray = 0,

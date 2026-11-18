@@ -332,6 +332,10 @@
   "jei.dfc": "Recette de caisse DFC",
   "jei.leafia.dfc": "Recette de caisse DFC",
   "trait.blastres": "Résistance aux explosions : %s",
+  "trait.cleanroom": "Faire le ménage",
+  "trait.cleanroom.desc": "Les objets contaminants tombés ne disparaissent pas",
+  "trait.contaminating": "Goutte contaminante",
+  "trait.contaminating.radius": "Rayon : %sm",
   "trait.leafia.radshield": "[Protection contre les radiations]",
   "trait.leafia.unstable": "Instable",
   "trait.unstable": "Instable"

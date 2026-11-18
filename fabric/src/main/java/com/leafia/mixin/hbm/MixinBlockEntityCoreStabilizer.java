@@ -70,6 +70,7 @@ abstract class MixinBlockEntityCoreStabilizer extends MachineBlockEntity
     private void leafia$tick(CallbackInfo callback) {
         if (!DfcRuntimeData.enabled()) return;
         callback.cancel();
+        networkPackNT(250);
         int oldWatts = watts, oldLens = leafia$lens, oldBeam = beam;
         long oldPower = power;
         boolean oldActive = leafia$active;
@@ -120,7 +121,6 @@ abstract class MixinBlockEntityCoreStabilizer extends MachineBlockEntity
             syncUnitsChanged(1, 1L);
         }
         if (oldBeam != beam) syncUnitsChanged(1, 1L << 2);
-        networkPackNT(250);
     }
 
     @Override

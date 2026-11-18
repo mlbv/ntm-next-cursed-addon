@@ -197,6 +197,7 @@ public final class ElevatorPulleyBlockEntity extends MachineBlockEntity
     }
 
     public void tickServer() {
+        networkPackNTTracking();
         retireMissing();
         var cabin = cabin();
         var weight = counterweight();
@@ -209,7 +210,6 @@ public final class ElevatorPulleyBlockEntity extends MachineBlockEntity
             markChanged();
         }
         if (power >= CONSUMPTION) setPower(power - CONSUMPTION);
-        networkPackNTTracking();
     }
 
     @Override

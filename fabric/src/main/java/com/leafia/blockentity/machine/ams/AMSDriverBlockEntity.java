@@ -211,6 +211,7 @@ public final class AMSDriverBlockEntity extends MachineBlockEntity
 
     @Override
     public void tickServer() {
+        networkPackNTTracking();
         var server = (ServerLevel) level;
         long previousPower = power;
         int previousHeat = heat,
@@ -273,7 +274,6 @@ public final class AMSDriverBlockEntity extends MachineBlockEntity
                 || previousWarning != warning
                 || previousMode != mode
                 || previousLocked != locked) stateChanged();
-        networkPackNTTracking();
     }
 
     private void destroyed(ServerLevel server) {

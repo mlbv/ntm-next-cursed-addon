@@ -20,7 +20,7 @@
 
 package com.leafia.blocks.generic;
 
-import com.leafia.blocks.CursedBlocks;
+import com.hbm.blocks.ModBlocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class PWRFalloutContent {
@@ -28,8 +28,7 @@ public final class PWRFalloutContent {
     private PWRFalloutContent() {}
 
     public static BlockState state(boolean mycelium, int grade) {
-        return (mycelium ? CursedBlocks.WASTE_MYCELIUM : CursedBlocks.WASTE_EARTH)
-                .get()
+        return (mycelium ? ModBlocks.WASTE_MYCELIUM.get() : ModBlocks.WASTE_EARTH.get())
                 .defaultBlockState()
                 .setValue(CursedWasteBlock.CONTAMINATION, grade);
     }

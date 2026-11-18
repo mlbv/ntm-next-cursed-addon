@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crafting_shaped",
+  "key": {
+    "P": "#c:plates/steel",
+    "R": "hbm:deco_rbmk_smooth"
+  },
+  "pattern": [
+    "P",
+    "R"
+  ],
+  "result": {
+    "id": "leafia:deco_rbmk_smooth_panel"
+  }
+}

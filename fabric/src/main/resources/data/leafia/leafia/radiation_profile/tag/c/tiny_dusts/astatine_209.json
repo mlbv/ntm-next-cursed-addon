@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 2250.0
+    }
+  ],
+  "targets": "#c:tiny_dusts/astatine_209"
+}

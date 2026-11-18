@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "contamination=0": {
+      "model": "hbm:block/waste_trinitite_red_0"
+    },
+    "contamination=1": {
+      "model": "hbm:block/waste_trinitite_red_1"
+    },
+    "contamination=2": {
+      "model": "hbm:block/waste_trinitite_red_2"
+    },
+    "contamination=3": {
+      "model": "hbm:block/waste_trinitite_red_3"
+    },
+    "contamination=4": {
+      "model": "hbm:block/waste_trinitite_red_4"
+    },
+    "contamination=5": {
+      "model": "hbm:block/waste_trinitite_red_5"
+    },
+    "contamination=6": {
+      "model": "hbm:block/waste_trinitite_red_6"
+    }
+  }
+}

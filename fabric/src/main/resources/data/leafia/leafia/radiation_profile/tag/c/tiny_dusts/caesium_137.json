@@ -3,6 +3,10 @@
     {
       "type": "leafia:alkaline",
       "level": 5.0
+    },
+    {
+      "type": "leafia:contaminating",
+      "level": 6.0
     }
   ],
   "targets": "#c:tiny_dusts/caesium_137"

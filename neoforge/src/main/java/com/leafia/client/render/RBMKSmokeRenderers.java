@@ -112,7 +112,11 @@ public final class RBMKSmokeRenderers {
     }
 
     public static Model model() {
-        return Assets.MODEL;
+        return Models.MODEL;
+    }
+
+    public static void initModels() {
+        Models.init();
     }
 
     private static final class Assets {
@@ -123,6 +127,9 @@ public final class RBMKSmokeRenderers {
                                 .withTexture("Sampler0", TEXTURE)
                                 .useLightmap()
                                 .createRenderSetup());
+    }
+
+    private static final class Models {
         private static final Model MODEL =
                 new SingleMeshModel(
                         FogQuadMesh.INSTANCE,
@@ -143,5 +150,7 @@ public final class RBMKSmokeRenderers {
                                 .backfaceCulling(true)
                                 .fog(FogShaders.LINEAR)
                                 .build());
+
+        static void init() {}
     }
 }

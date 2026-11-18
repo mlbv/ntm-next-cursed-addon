@@ -1,4 +1,10 @@
 {
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 1.0499999523162842
+    }
+  ],
   "radiation": {
     "alpha": 1.0499999999999998,
     "radon": 0.75

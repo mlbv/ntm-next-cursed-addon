@@ -129,6 +129,7 @@ abstract class MixinBlockEntityCoreEmitter extends MachineBlockEntity
     private void leafia$tick(CallbackInfo callback) {
         if (!DfcRuntimeData.enabled()) return;
         callback.cancel();
+        networkPackNT(250);
         boolean oldActive = leafia$active;
         long oldAccepted = leafia$accepted, oldDissipated = leafia$dissipated;
         int oldBeam = beam;
@@ -175,7 +176,6 @@ abstract class MixinBlockEntityCoreEmitter extends MachineBlockEntity
                 || oldAccepted != leafia$accepted
                 || oldDissipated != leafia$dissipated) units |= 1L << 18;
         if (units != 0) syncUnitsChanged(1, units);
-        networkPackNT(250);
     }
 
     @Unique

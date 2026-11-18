@@ -81,6 +81,7 @@ public final class CorePulserBlockEntity extends DfcTargetMachine implements Ene
     @Override
     public void tickServer() {
         if (!DfcRuntimeData.enabled()) return;
+        networkPackNT(250);
         var core = resolveCore();
         if (isOn && core != null) {
             DfcCore producer = ((com.leafia.blockentity.machine.dfc.DfcCore) (core));
@@ -90,7 +91,6 @@ public final class CorePulserBlockEntity extends DfcTargetMachine implements Ene
                 else setPower(power - CONSUMPTION);
             }
         }
-        networkPackNT(250);
     }
 
     @Override

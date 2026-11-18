@@ -42,4 +42,8 @@ public final class LeafiaFuelRenderers {
     public static void forEachPipeline(Consumer<RenderPipeline> registrar) {
         LeafiaFuelRenderTypes.forEach(registrar);
     }
+
+    public static void registerWarmupVariants() {
+        LeafiaFuelRenderer.registerWarmupVariants();
+    }
 }

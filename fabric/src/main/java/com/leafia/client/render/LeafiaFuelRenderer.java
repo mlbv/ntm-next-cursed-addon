@@ -41,6 +41,7 @@ import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.material.SimpleMaterial;
 import dev.engine_room.flywheel.lib.model.SimpleModel;
+import dev.engine_room.flywheel.lib.util.ShaderWarmupRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -294,6 +295,10 @@ class LeafiaFuelRenderer implements SpecialModelRenderer<LeafiaFuelRenderer.Argu
                 for (int z = 0; z < 2; z++) output.accept(new Vector3f(x, y, z == 0 ? low : high));
     }
 
+    static void registerWarmupVariants() {
+        ShaderWarmupRegistry.register(ColdVisual.alphaReplace().variant());
+    }
+
     static final class Retained extends LeafiaFuelRenderer
             implements ItemVisuals.Factory<Argument> {
         Retained(Draw casing, TextureAtlasSprite heat, TextureAtlasSprite baleHeat) {
@@ -334,9 +339,12 @@ class LeafiaFuelRenderer implements SpecialModelRenderer<LeafiaFuelRenderer.Argu
         }
 
         private static Material alphaReplace(Identifier atlas) {
-            return SimpleMaterial.builderOf(ItemMaterials.cutout(atlas, true))
-                    .transparency(Transparency.TRANSLUCENT_ALPHA_REPLACE)
-                    .build();
+            return alphaReplace().texture(atlas).build();
+        }
+
+        private static SimpleMaterial.Builder alphaReplace() {
+            return ItemMaterials.cutoutBuilder(true)
+                    .transparency(Transparency.TRANSLUCENT_ALPHA_REPLACE);
         }
 
         @Override

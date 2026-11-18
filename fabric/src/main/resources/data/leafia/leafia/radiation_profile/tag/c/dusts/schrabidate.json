@@ -1,4 +1,10 @@
 {
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 4.5
+    }
+  ],
   "radiation": {
     "alpha": 4.5
   },

@@ -20,15 +20,21 @@
 
 package com.leafia.blocks.generic;
 
+import com.hbm.blocks.ModBlocks;
 import com.leafia.blocks.CursedBlocks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.TallGrassBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -73,7 +79,36 @@ public final class CursedWasteGrassBlock extends VegetationBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(CursedBlocks.WASTE_EARTH.get())
-                || state.is(CursedBlocks.WASTE_MYCELIUM.get());
+        return supports(state);
+    }
+
+    private static boolean supports(BlockState state) {
+        return state.is(ModBlocks.WASTE_EARTH.get()) || state.is(ModBlocks.WASTE_MYCELIUM.get());
+    }
+
+    public static boolean wither(ServerLevel level, BlockPos pos, BlockState state) {
+        if (state.is(Blocks.GRASS_BLOCK)) {
+            pos = pos.above();
+            state = level.getBlockState(pos);
+        }
+        boolean doublePlant = state.getBlock() instanceof DoublePlantBlock;
+        if (!doublePlant && !(state.getBlock() instanceof TallGrassBlock)) return false;
+        BlockPos lower =
+                doublePlant && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER
+                        ? pos.below()
+                        : pos.immutable();
+        BlockPos soilPos = lower.below();
+        BlockState soil = level.getBlockState(soilPos);
+        if (soil.is(Blocks.GRASS_BLOCK)) soil = ModBlocks.WASTE_EARTH.get().defaultBlockState();
+        else if (soil.is(Blocks.MYCELIUM))
+            soil = ModBlocks.WASTE_MYCELIUM.get().defaultBlockState();
+        else if (!supports(soil)) return false;
+
+        int staged = UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE;
+        level.setBlock(soilPos, soil, staged);
+        if (doublePlant) level.setBlock(lower.above(), Blocks.AIR.defaultBlockState(), staged);
+        level.setBlock(
+                lower, CursedBlocks.WASTE_GRASS_TALL.get().defaultBlockState(), UPDATE_CLIENTS);
+        return true;
     }
 }

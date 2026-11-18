@@ -392,6 +392,10 @@
   "jei.dfc": "DFC-Kistenrezept",
   "jei.leafia.dfc": "DFC-Kistenrezept",
   "trait.blastres": "Explosionswiderstand: %s",
+  "trait.cleanroom": "Sauber",
+  "trait.cleanroom.desc": "Heruntergefallene kontaminierende Gegenstände verschwinden nicht",
+  "trait.contaminating": "Kontaminierender Tropfen",
+  "trait.contaminating.radius": "Radius: %sm",
   "trait.leafia.radshield": "[Strahlenschutz]",
   "trait.leafia.unstable": "Instabil",
   "trait.unstable": "Instabil"

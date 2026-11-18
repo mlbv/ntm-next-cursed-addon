@@ -39,7 +39,8 @@ public interface CursedClientRegistration {
                     new CursedDoorClientRegistration(),
                     new DuctEquipmentClientRegistration(),
                     new AMRifleClientRegistration(),
-                    new DebugClientRegistration());
+                    new DebugClientRegistration(),
+                    new FlywheelMaterialRegistration());
 
     default void registerBlockEntityRenderers(
             ClientRegistry.BlockEntityRendererRegistrar registrar) {}

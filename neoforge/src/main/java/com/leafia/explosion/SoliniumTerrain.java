@@ -103,9 +103,7 @@ public final class SoliniumTerrain {
         if (block == Blocks.GRASS_BLOCK
                 || block == Blocks.MYCELIUM
                 || block == ModBlocks.WASTE_EARTH.get()
-                || block == ModBlocks.WASTE_MYCELIUM.get()
-                || block == CursedBlocks.WASTE_EARTH.get()
-                || block == CursedBlocks.WASTE_MYCELIUM.get()) result = soil(level);
+                || block == ModBlocks.WASTE_MYCELIUM.get()) result = soil(level);
         else if (block == ModBlocks.SELLAFIELD_SLAKED.get()) result = Blocks.STONE;
         else if (block == ModBlocks.WASTE_TRINITITE.get()) result = Blocks.SAND;
         else if (block == ModBlocks.WASTE_TRINITITE_RED.get()) result = Blocks.RED_SAND;

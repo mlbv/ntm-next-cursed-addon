@@ -20,6 +20,7 @@
 
 package com.leafia.hazard;
 
+import com.hbm.hazard.HazardAssignment;
 import com.hbm.hazard.HazardData;
 import com.hbm.hazard.HazardEntry;
 import com.hbm.hazard.HazardRegistry;
@@ -72,6 +73,25 @@ public final class CursedHazardBindings {
         CursedHazardData.applyDataPack(registries);
         var profiles =
                 registries.lookupOrThrow(CursedRadiationProfile.REGISTRY).listElements().toList();
+        for (var holder : profiles) {
+            var profile = holder.value();
+            profile.targets()
+                    .unwrap()
+                    .ifLeft(
+                            tag ->
+                                    tags.computeIfPresent(
+                                            tag,
+                                            (_, data) ->
+                                                    addContaminating(data, profile)))
+                    .ifRight(
+                            members -> {
+                                for (var member : members)
+                                    items.computeIfPresent(
+                                            member.value(),
+                                            (_, data) ->
+                                                    addContaminating(data, profile));
+                            });
+        }
         Map<TagKey<Item>, HazardData> baseTags = new HashMap<>();
         for (var holder : profiles)
             holder.value().baseTag().ifPresent(tag -> baseTags.put(tag, tags.get(tag)));
@@ -122,16 +142,35 @@ public final class CursedHazardBindings {
 
     private static boolean active(CursedRadiationProfile profile) {
         return CursedHazardData.ENABLE_CLASSIFICATION.get() && profile.radiation().isPresent()
-                || !profile.additions().isEmpty();
+                || profile.additions().stream().anyMatch(CursedHazardBindings::ordinaryAddition);
+    }
+
+    private static boolean ordinaryAddition(HazardAssignment.Entry entry) {
+        return entry.type() != CursedHazards.CONTAMINATING;
+    }
+
+    private static HazardData addContaminating(
+            HazardData original, CursedRadiationProfile profile) {
+        if (original == null
+                || !CursedHazardData.ENABLE_CONTAMINATION_ON_GROUND.get()
+                || profile.additions().stream().allMatch(CursedHazardBindings::ordinaryAddition))
+            return original;
+        HazardData result = copy(original);
+        for (var entry : profile.additions())
+            if (!ordinaryAddition(entry)) result.addEntry(entry.type(), entry.level());
+        return result;
     }
 
     public static HazardData applyProfile(HazardData original, CursedRadiationProfile profile) {
         boolean classify =
                 CursedHazardData.ENABLE_CLASSIFICATION.get() && profile.radiation().isPresent();
-        if (!classify && profile.additions().isEmpty()) return original;
+        if (!classify
+                && profile.additions().stream().noneMatch(CursedHazardBindings::ordinaryAddition))
+            return original;
         HazardData result =
                 classify ? replace(original, profile.radiation().orElseThrow()) : copy(original);
-        for (var entry : profile.additions()) result.addEntry(entry.type(), entry.level());
+        for (var entry : profile.additions())
+            if (ordinaryAddition(entry)) result.addEntry(entry.type(), entry.level());
         profile.mutex().ifPresent(result::setMutex);
         return result;
     }

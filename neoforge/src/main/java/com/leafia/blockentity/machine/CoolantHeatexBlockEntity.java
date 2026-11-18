@@ -349,6 +349,7 @@ public final class CoolantHeatexBlockEntity extends MachineBlockEntity
 
     @Override
     public void tickServer() {
+        networkPackNTTracking();
         setPower(power + ItemEnergyTransfer.extract(this, 1, MAX_POWER - power, false));
         var identifier = getItem(0);
         if (identifier.getItem() instanceof FluidIdentifierItem)
@@ -387,7 +388,6 @@ public final class CoolantHeatexBlockEntity extends MachineBlockEntity
                     CapRole.FLUID_OUT,
                     (cell, side) ->
                             FFNetwork.provide(server, this, ffOutputA, cell.relative(side), side));
-        networkPackNTTracking();
     }
 
     @Override

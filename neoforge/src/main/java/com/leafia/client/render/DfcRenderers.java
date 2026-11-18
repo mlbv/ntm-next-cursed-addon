@@ -64,6 +64,8 @@ public final class DfcRenderers {
 
     public static void registerRetained() {
         DfcBeamSegmentInstance.initType();
+        DfcCoreEffectInstance.initTypes();
+        DfcFloatColorInstance.initTypes();
         SimpleBlockEntityVisualizer.builder(ModBlockEntities.CORE_CORE.get())
                 .factory(
                         (context, entity, partial) ->

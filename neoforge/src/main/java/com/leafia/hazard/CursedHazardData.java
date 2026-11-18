@@ -39,6 +39,8 @@ public final class CursedHazardData {
     public static final DataGroups.Param<Boolean> ENABLE_CLASSIFICATION =
             HAZARDS.bool("enable_rad_classification", true);
     public static final DataGroups.Param<Boolean> ENABLE_RADON = HAZARDS.bool("enable_radon", true);
+    public static final DataGroups.Param<Boolean> ENABLE_CONTAMINATION_ON_GROUND =
+            HAZARDS.bool("enable_contamination_on_ground", false);
 
     private CursedHazardData() {}
 

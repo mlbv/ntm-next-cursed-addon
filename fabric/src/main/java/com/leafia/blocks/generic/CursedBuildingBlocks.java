@@ -47,5 +47,13 @@ public final class CursedBuildingBlocks {
                 CreativeContents.Tab.BLOCKS,
                 Identifier.parse("hbm:brick_concrete"),
                 () -> new ItemStack(CursedBlocks.DECO_TURBINE.get()));
+        CreativeContents.insertAfter(
+                CreativeContents.Tab.BLOCKS,
+                Identifier.parse("hbm:deco_rbmk_smooth"),
+                () -> new ItemStack(CursedBlocks.DECO_RBMK_PANEL.get()));
+        CreativeContents.insertAfter(
+                CreativeContents.Tab.BLOCKS,
+                Identifier.parse("hbm:deco_rbmk_smooth"),
+                () -> new ItemStack(CursedBlocks.DECO_RBMK_SMOOTH_PANEL.get()));
     }
 }

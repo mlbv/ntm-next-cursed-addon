@@ -421,6 +421,10 @@
   "jei.dfc": "Przepis na skrzynię DFC",
   "jei.leafia.dfc": "Przepis na skrzynię DFC",
   "trait.blastres": "Odporność na wybuch: %s",
+  "trait.cleanroom": "Czysty",
+  "trait.cleanroom.desc": "Upuszczone, zanieczyszczające przedmioty nie znikają",
+  "trait.contaminating": "Zanieczyszczająca kropla",
+  "trait.contaminating.radius": "Promień: %sm",
   "trait.leafia.radshield": "[Osłona przed promieniowaniem]",
   "trait.leafia.unstable": "Niestabilny",
   "trait.unstable": "Niestabilny"

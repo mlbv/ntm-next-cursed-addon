@@ -155,10 +155,13 @@
     "hbm.MixinNtmContracts",
     "hbm.MixinPeripherals",
     "hbm.MixinRadiationSystemNT",
+    "hbm.MixinRelease14Fix",
     "hbm.MixinReg",
     "hbm.MixinResolvedCapCache",
     "hbm.MixinTemplateStructurePiece",
-    "hbm.MixinUpgradeManager"
+    "hbm.MixinUpgradeManager",
+    "hbm.MixinWasteEarth",
+    "hbm.MixinWasteTrinitite"
   ],
   "client": [
     "MixinAbstractClientPlayer",

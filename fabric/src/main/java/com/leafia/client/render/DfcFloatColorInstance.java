@@ -56,4 +56,6 @@ public final class DfcFloatColorInstance extends AbstractInstance {
         ExtraMemoryOps.putMatrix4f(p + 16, pose);
         setChanged();
     }
+
+    public static void initTypes() {}
 }

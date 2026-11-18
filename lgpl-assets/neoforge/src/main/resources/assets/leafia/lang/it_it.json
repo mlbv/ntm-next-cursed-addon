@@ -361,5 +361,9 @@
   "jei.dfc": "Ricetta cassa DFC",
   "jei.leafia.dfc": "Ricetta cassa DFC",
   "trait.blastres": "Resistenza all'esplosione: %s",
+  "trait.cleanroom": "Pulito",
+  "trait.cleanroom.desc": "Gli oggetti contaminanti caduti non scompaiono",
+  "trait.contaminating": "Goccia contaminante",
+  "trait.contaminating.radius": "Raggio: %s mq",
   "trait.leafia.radshield": "[Schermatura contro le radiazioni]"
 }

@@ -31,6 +31,7 @@ import dev.engine_room.flywheel.lib.material.CutoutShaders;
 import dev.engine_room.flywheel.lib.material.LightShaders;
 import dev.engine_room.flywheel.lib.material.SimpleMaterial;
 import dev.engine_room.flywheel.lib.util.RendererReloadCache;
+import dev.engine_room.flywheel.lib.util.ShaderWarmupRegistry;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
@@ -51,27 +52,35 @@ public final class ElevatorMeshes {
 
     private static Model create(Key key) {
         var material =
-                SimpleMaterial.builder()
+                material(key.unlit(), key.item(), key.gui(), key.cull())
                         .texture(key.texture())
-                        .mipmap(false)
-                        .cutout(CutoutShaders.ONE_TENTH)
-                        .light(LightShaders.SMOOTH)
-                        .useLight(!key.unlit())
-                        .useOverlay(false)
-                        .ambientOcclusion(false)
-                        .cardinalLightingMode(
-                                key.unlit()
-                                        ? CardinalLightingMode.OFF
-                                        : CardinalLightingMode.ENTITY)
-                        .backfaceCulling(key.cull())
-                        .transparency(
-                                key.item()
-                                        ? (key.gui()
-                                                ? Transparency.TRANSLUCENT
-                                                : Transparency.TRANSLUCENT_ALPHA_REPLACE)
-                                        : Transparency.OPAQUE)
                         .build();
         return MeshPart.obj(group(key), true, material).model();
+    }
+
+    public static void registerWarmupVariants() {
+        for (boolean unlit : new boolean[] {false, true})
+            ShaderWarmupRegistry.register(material(unlit, true, false, true).variant());
+    }
+
+    private static SimpleMaterial.Builder material(
+            boolean unlit, boolean item, boolean gui, boolean cull) {
+        return SimpleMaterial.builder()
+                .mipmap(false)
+                .cutout(CutoutShaders.ONE_TENTH)
+                .light(LightShaders.SMOOTH)
+                .useLight(!unlit)
+                .useOverlay(false)
+                .ambientOcclusion(false)
+                .cardinalLightingMode(
+                        unlit ? CardinalLightingMode.OFF : CardinalLightingMode.ENTITY)
+                .backfaceCulling(cull)
+                .transparency(
+                        item
+                                ? (gui
+                                        ? Transparency.TRANSLUCENT
+                                        : Transparency.TRANSLUCENT_ALPHA_REPLACE)
+                                : Transparency.OPAQUE);
     }
 
     private static final GroupObject QUAD =

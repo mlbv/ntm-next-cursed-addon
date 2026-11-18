@@ -5,6 +5,7 @@
     "#c:dusts/americium_242",
     "#c:dusts/americium_rg",
     "#c:dusts/arsenic",
+    "#c:dusts/astatine_209",
     "#c:dusts/beryllium",
     "#c:dusts/cadmium",
     "#c:dusts/caesium",
@@ -18,6 +19,7 @@
     "#c:dusts/fissium",
     "#c:dusts/francium",
     "#c:dusts/gold_198",
+    "#c:dusts/iodine_131",
     "#c:dusts/iron",
     "#c:dusts/lead",
     "#c:dusts/lead_209",
@@ -49,13 +51,16 @@
     "#c:dusts/strontium",
     "#c:dusts/strontium_90",
     "#c:dusts/taintium",
+    "#c:dusts/tc_alloy",
     "#c:dusts/technetium_99",
+    "#c:dusts/tennessine",
     "#c:dusts/thorium",
     "#c:dusts/tungsten",
     "#c:dusts/uranium",
     "#c:dusts/uranium_233",
     "#c:dusts/uranium_235",
     "#c:dusts/uranium_238",
-    "#c:dusts/xanaxium"
+    "#c:dusts/xanaxium",
+    "#c:dusts/xenon_135"
   ]
 }

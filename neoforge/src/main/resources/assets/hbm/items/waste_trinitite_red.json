@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "block_state_property": "contamination",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_0"
+        },
+        "when": "0"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_1"
+        },
+        "when": "1"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_2"
+        },
+        "when": "2"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_3"
+        },
+        "when": "3"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_4"
+        },
+        "when": "4"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_5"
+        },
+        "when": "5"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "hbm:block/waste_trinitite_red_6"
+        },
+        "when": "6"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "hbm:block/waste_trinitite_red_0"
+    },
+    "property": "minecraft:block_state"
+  }
+}

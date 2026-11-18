@@ -25,6 +25,7 @@ import com.hbm.hazard.HazardSystem;
 import com.hbm.hazard.type.HazardKind;
 import com.hbm.registration.Registrar;
 import com.leafia.hazard.type.CursedAlkalineHazard;
+import com.leafia.hazard.type.CursedContaminatingHazard;
 import com.leafia.hazard.type.CursedEndothermicHazard;
 import com.leafia.hazard.type.CursedRadiationHazard;
 import com.leafia.hazard.type.CursedSharpHazard;
@@ -36,6 +37,7 @@ public final class CursedHazards {
     public static final HazardKind SHARP = new CursedSharpHazard();
     public static final HazardKind ALKALINE = new CursedAlkalineHazard();
     public static final HazardKind CONTAINER_ENDO = new CursedEndothermicHazard();
+    public static final HazardKind CONTAMINATING = new CursedContaminatingHazard();
 
     private CursedHazards() {}
 
@@ -51,6 +53,7 @@ public final class CursedHazards {
         HazardRegistry.registerType(Identifier.parse("leafia:sharp"), SHARP);
         HazardRegistry.registerType(Identifier.parse("leafia:alkaline"), ALKALINE);
         HazardRegistry.registerType(Identifier.parse("leafia:container_endo"), CONTAINER_ENDO);
+        HazardRegistry.registerType(Identifier.parse("leafia:contaminating"), CONTAMINATING);
         HazardSystem.addon(CursedHazardBindings::removeLegacyHydroactive);
         CursedHazardBindings.add(CursedHazardBindings::apply);
         CursedSkinDamage.register();

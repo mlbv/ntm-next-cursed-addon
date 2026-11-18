@@ -58,6 +58,41 @@ SPDX-License-Identifier = "LicenseRef-PolyForm-Shield-1.0.0"
 
 [[annotations]]
 path = [
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_0.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_1.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_2.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_3.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_4.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_5.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_6.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_0.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_1.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_2.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_3.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_4.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_5.png",
+    "fabric/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_6.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_0.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_1.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_2.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_3.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_4.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_5.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/red_trinitite/waste_trinitite_red_6.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_0.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_1.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_2.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_3.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_4.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_5.png",
+    "neoforge/src/main/resources/assets/hbm/textures/block/contamination/trinitite/waste_trinitite_6.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2025-2026 Leafia <https://github.com/ntmleafia>"]
+SPDX-License-Identifier = "LicenseRef-PolyForm-Shield-1.0.0"
+
+[[annotations]]
+path = [
     "fabric/src/main/resources/assets/hbm/textures/item/grenade_filling.null.png",
     "fabric/src/main/resources/assets/hbm/textures/item/grenade_filling.sol.png",
     "fabric/src/main/resources/assets/leafia/models/_integrated/fluids/ntmf/pipe_amat/pipe_amat.hbm_mesh",
@@ -1715,6 +1750,17 @@ path = [
 ]
 precedence = "override"
 SPDX-FileCopyrightText = ["2025-2026 Leafia <https://github.com/ntmleafia>", "Contributors to HBM's Nuclear Tech Mod and its ports"]
+SPDX-License-Identifier = "LGPL-3.0-only"
+
+[[annotations]]
+path = [
+    "lgpl-assets/fabric/src/main/resources/assets/leafia/textures/block/deco_rbmk_panel.png",
+    "lgpl-assets/fabric/src/main/resources/assets/leafia/textures/block/deco_rbmk_panel_smooth.png",
+    "lgpl-assets/neoforge/src/main/resources/assets/leafia/textures/block/deco_rbmk_panel.png",
+    "lgpl-assets/neoforge/src/main/resources/assets/leafia/textures/block/deco_rbmk_panel_smooth.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Leafia <https://github.com/ntmleafia>", "Contributors to HBM's Nuclear Tech Mod and its ports"]
 SPDX-License-Identifier = "LGPL-3.0-only"
 
 [[annotations]]

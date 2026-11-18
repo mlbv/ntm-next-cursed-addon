@@ -1,0 +1,9 @@
+{
+  "additions": [
+    {
+      "type": "leafia:contaminating",
+      "level": 360.0
+    }
+  ],
+  "targets": "#c:dusts/tennessine"
+}

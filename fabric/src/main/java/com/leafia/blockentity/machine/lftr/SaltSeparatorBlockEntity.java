@@ -318,6 +318,7 @@ public final class SaltSeparatorBlockEntity extends MachineBlockEntity
 
     @Override
     public void tickServer() {
+        networkPackNTTracking();
         var selected = module.getRecipe();
         long maximum = Math.max(Math.max(power, maxPower), 100000);
         if (selected != null)
@@ -363,7 +364,6 @@ public final class SaltSeparatorBlockEntity extends MachineBlockEntity
         if (module.markDirty) ordinaryChanged();
         if (previousProgress != module.progress || previousProcess != didProcess) stateChanged();
         flush.provide(server, this);
-        networkPackNTTracking();
     }
 
     @Override

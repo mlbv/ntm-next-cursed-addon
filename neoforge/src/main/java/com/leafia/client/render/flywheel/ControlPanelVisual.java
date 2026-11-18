@@ -46,6 +46,7 @@ import dev.engine_room.flywheel.lib.material.SimpleMaterial;
 import dev.engine_room.flywheel.lib.material.SimpleMaterialShaders;
 import dev.engine_room.flywheel.lib.util.RendererReloadCache;
 import dev.engine_room.flywheel.lib.util.ResourceUtil;
+import dev.engine_room.flywheel.lib.util.ShaderWarmupRegistry;
 import dev.engine_room.flywheel.lib.visual.AbstractDynamicExtentBlockEntityVisual;
 import dev.engine_room.flywheel.lib.visual.CulledDynamicVisual;
 import java.util.ArrayList;
@@ -109,42 +110,64 @@ public final class ControlPanelVisual
 
     private static Model model(ModelKey key) {
         var surface = key.surface();
+        var material =
+                material(
+                                surface.blend(),
+                                surface.lighting(),
+                                surface.depthWrite(),
+                                surface.text(),
+                                surface.grayscale())
+                        .texture(surface.texture())
+                        .build();
+        return MeshPart.create(PackedQuadMesh.of(key.vertices(), null, null), material).model();
+    }
+
+    public static void registerWarmupVariants() {
+        for (InstrumentCanvas.Blend blend : InstrumentCanvas.Blend.values()) {
+            ShaderWarmupRegistry.register(material(blend, false, true, false, false).variant());
+            for (boolean grayscale : new boolean[] {false, true})
+                ShaderWarmupRegistry.register(
+                        material(blend, false, true, true, grayscale).variant());
+        }
+    }
+
+    private static SimpleMaterial.Builder material(
+            InstrumentCanvas.Blend blend,
+            boolean lighting,
+            boolean depthWrite,
+            boolean text,
+            boolean grayscale) {
         var builder =
                 SimpleMaterial.builder()
-                        .texture(surface.texture())
                         .mipmap(false)
                         .useOverlay(false)
                         .light(LightShaders.SMOOTH)
                         .ambientOcclusion(false)
                         .cutout(CutoutShaders.ONE_TENTH)
                         .cardinalLightingMode(
-                                surface.lighting()
-                                        ? CardinalLightingMode.CHUNK
-                                        : CardinalLightingMode.OFF)
+                                lighting ? CardinalLightingMode.CHUNK : CardinalLightingMode.OFF)
                         .backfaceCulling(true);
-        if (surface.blend() == InstrumentCanvas.Blend.ADDITIVE) builder.fog(EffectVisuals.FADE);
-        if (surface.text()) {
+        if (blend == InstrumentCanvas.Blend.ADDITIVE) builder.fog(EffectVisuals.FADE);
+        if (text) {
             builder.backfaceCulling(false)
                     .transparency(
-                            surface.blend() == InstrumentCanvas.Blend.ADDITIVE
+                            blend == InstrumentCanvas.Blend.ADDITIVE
                                     ? Transparency.ORDER_INDEPENDENT_ADDITIVE
                                     : Transparency.TRANSLUCENT)
-                    .writeMask(surface.depthWrite() ? WriteMask.COLOR_DEPTH : WriteMask.COLOR);
-            if (surface.blend() == InstrumentCanvas.Blend.ADDITIVE)
-                builder.cutout(CutoutShaders.OFF);
-            if (surface.grayscale())
+                    .writeMask(depthWrite ? WriteMask.COLOR_DEPTH : WriteMask.COLOR);
+            if (blend == InstrumentCanvas.Blend.ADDITIVE) builder.cutout(CutoutShaders.OFF);
+            if (grayscale)
                 builder.shaders(
                         new SimpleMaterialShaders(
                                 ResourceUtil.rl("material/default.vert"),
                                 ResourceUtil.rl("material/nametag.frag")));
-        } else if (surface.blend() == InstrumentCanvas.Blend.ALPHA)
+        } else if (blend == InstrumentCanvas.Blend.ALPHA)
             builder.transparency(Transparency.ORDER_INDEPENDENT).writeMask(WriteMask.COLOR);
-        else if (surface.blend() == InstrumentCanvas.Blend.ADDITIVE)
+        else if (blend == InstrumentCanvas.Blend.ADDITIVE)
             builder.transparency(Transparency.ORDER_INDEPENDENT_ADDITIVE)
                     .writeMask(WriteMask.COLOR);
-        else builder.writeMask(surface.depthWrite() ? WriteMask.COLOR_DEPTH : WriteMask.COLOR);
-        return MeshPart.create(PackedQuadMesh.of(key.vertices(), null, null), builder.build())
-                .model();
+        else builder.writeMask(depthWrite ? WriteMask.COLOR_DEPTH : WriteMask.COLOR);
+        return builder;
     }
 
     private void request() {

@@ -1,4 +1,5 @@
 {
+  "enable_contamination_on_ground": false,
   "enable_rad_classification": true,
   "enable_radon": true
 }
