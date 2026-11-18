@@ -21,7 +21,6 @@
 package com.leafia.blocks.machine.elevator;
 
 import com.hbm.blocks.SectionGeometryProvider;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -38,16 +37,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class ElevatorShaftBlock extends HorizontalDirectionalBlock
         implements SectionGeometryProvider {
-    public static final MapCodec<ElevatorShaftBlock> CODEC = simpleCodec(ElevatorShaftBlock::new);
-
     public ElevatorShaftBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<ElevatorShaftBlock> codec() {
-        return CODEC;
     }
 
     @Override

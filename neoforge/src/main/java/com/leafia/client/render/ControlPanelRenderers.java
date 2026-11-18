@@ -23,7 +23,7 @@ package com.leafia.client.render;
 import com.leafia.blockentity.machine.ControlPanelBlockEntity;
 import com.leafia.blocks.CursedBlockEntities;
 import com.leafia.client.render.flywheel.ControlPanelVisual;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;

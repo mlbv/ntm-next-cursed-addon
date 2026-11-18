@@ -26,7 +26,7 @@ import com.leafia.client.render.DfcTextureGlitch;
 import com.leafia.client.render.NullApparitions;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
@@ -66,8 +66,7 @@ public abstract class MixinMinecraft {
             at =
                     @At(
                             value = "INVOKE",
-                            target =
-                                    "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V",
+                            target = "Lnet/minecraft/client/renderer/GameRenderer;render()V",
                             shift = At.Shift.AFTER))
     private void leafia$captureAfterFrame(CallbackInfo ci) {
         NullApparitions.afterFrame();
@@ -96,7 +95,7 @@ public abstract class MixinMinecraft {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lcom/mojang/blaze3d/systems/GpuSurface;blitFromTexture(Lcom/mojang/blaze3d/systems/CommandEncoder;Lcom/mojang/blaze3d/textures/GpuTextureView;)V"),
+                                    "Lcom/mojang/renderpearl/api/device/GpuSurface;blitFromTexture(Lcom/mojang/renderpearl/api/commands/CommandEncoder;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"),
             index = 1)
     private GpuTextureView leafia$textureGlitch(GpuTextureView input) {
         return DfcTextureGlitch.presentation(input);

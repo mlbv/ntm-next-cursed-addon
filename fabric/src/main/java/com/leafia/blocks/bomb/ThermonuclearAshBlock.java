@@ -26,11 +26,11 @@ import com.hbm.items.ModItems;
 import com.hbm.potion.HbmPotion;
 import com.leafia.inventory.fluid.CoriumReactions;
 import com.leafia.particle.CursedParticles;
-import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundAddTransientBlockPacket;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -62,8 +62,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class ThermonuclearAshBlock extends FallingBlock {
-    public static final MapCodec<ThermonuclearAshBlock> CODEC =
-            simpleCodec(ThermonuclearAshBlock::new);
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     private static final VoxelShape[] SHAPES =
             Block.boxes(8, height -> Block.column(16, 0, height * 2));
@@ -71,11 +69,6 @@ public final class ThermonuclearAshBlock extends FallingBlock {
     public ThermonuclearAshBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LAYERS, 1));
-    }
-
-    @Override
-    protected MapCodec<ThermonuclearAshBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -204,6 +197,9 @@ public final class ThermonuclearAshBlock extends FallingBlock {
         level.getChunkSource()
                 .chunkMap
                 .sendToTrackingPlayers(entity, new ClientboundBlockUpdatePacket(pos, state));
+        level.getChunkSource()
+                .chunkMap
+                .sendToTrackingPlayers(entity, new ClientboundAddTransientBlockPacket(pos, state));
         return true;
     }
 

@@ -29,7 +29,6 @@ import com.hbm.inventory.recipes.ingredient.CountIngredient;
 import com.hbm.util.InventoryUtil;
 import com.leafia.client.APRComponentOverlay;
 import com.leafia.items.CursedItems;
-import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -48,8 +47,6 @@ import org.jspecify.annotations.Nullable;
 
 public final class APRComponentBlock extends Block
         implements ToolInteractionHandler, LookOverlayProvider {
-    public static final MapCodec<APRComponentBlock> CODEC = simpleCodec(APRComponentBlock::new);
-
     public enum Type implements StringRepresentable {
         SUPPORT,
         HULL,
@@ -71,11 +68,6 @@ public final class APRComponentBlock extends Block
     public APRComponentBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(TYPE, Type.SUPPORT));
-    }
-
-    @Override
-    protected MapCodec<APRComponentBlock> codec() {
-        return CODEC;
     }
 
     @Override

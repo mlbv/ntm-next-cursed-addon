@@ -63,7 +63,7 @@ public final class CursedAlkalineHazard implements HazardKind {
     public void onDropped(ItemEntity item, float base) {
         double level = base;
         if (!(item.level() instanceof ServerLevel world)) return;
-        ((Entity) item).setInvulnerable(true);
+        ((Entity) item).setPermanentlyInvulnerable(true);
         BlockPos pos = item.blockPosition();
         var chunk = world.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         boolean wet =

@@ -86,7 +86,7 @@ public final class CursedDoorRenderer
         int group = mesh.partId("Light");
         poseStack.pushPose();
         poseStack.translate(.5D, 0D, .5D);
-        poseStack.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.door.door.facingYaw()));
+        poseStack.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.door.door.facingYaw()));
         collector.submitCustomGeometry(
                 poseStack,
                 CursedDoorRenderTypes.lamp(state.lamp),

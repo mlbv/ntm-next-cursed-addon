@@ -39,6 +39,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -46,6 +47,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoveSimulationType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
@@ -179,6 +181,11 @@ public final class PWRDebrisEntity extends Entity {
     }
 
     @Override
+    public MoveSimulationType getMoveSimulationType() {
+        return MoveSimulationType.SERVER_AND_CLIENT;
+    }
+
+    @Override
     public void tick() {
         int limit = flammability(), consumed = combustion();
         boolean extinguished = extinguished();
@@ -287,7 +294,7 @@ public final class PWRDebrisEntity extends Entity {
         if (!level().isClientSide() && isAlive()) {
             ItemStack output = pickup();
             discard();
-            player.getInventory().placeItemBackInInventory(output);
+            player.getInventory().placeItemBackInInventory(output, Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

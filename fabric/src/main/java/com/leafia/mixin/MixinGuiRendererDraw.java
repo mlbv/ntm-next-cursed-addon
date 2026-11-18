@@ -22,7 +22,7 @@ package com.leafia.mixin;
 
 import com.leafia.client.gui.PWRGuiDraw;
 import com.leafia.client.render.PWRGuiFuel;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.StagedVertexBuffer;

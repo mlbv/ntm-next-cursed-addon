@@ -22,6 +22,7 @@ package com.leafia.blocks.generic;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -70,7 +71,7 @@ public final class CursedPosterBlock extends Block {
             if (level.getBlockState(pos.relative(side)).is(Blocks.CACTUS)) return false;
         BlockState support =
                 level.getBlockState(pos.relative(state.getValue(FACING).getOpposite()));
-        return support.blocksMotion() && !support.liquid();
+        return support.is(BlockTags.BLOCKS_MOTION) && !support.liquid();
     }
 
     @Override
