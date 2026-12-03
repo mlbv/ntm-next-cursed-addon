@@ -62,7 +62,7 @@ public final class FabricationAudio implements SoundHandle {
         boolean audible = isPlaying();
         Minecraft.getInstance().getSoundManager().stop(loop);
         loop = null;
-        if (arc && audible && Minecraft.getInstance().level == owner.getLevel())
+        if (arc && audible)
             owner.getLevel()
                     .playLocalSound(
                             owner.getBlockPos(),
@@ -96,8 +96,6 @@ public final class FabricationAudio implements SoundHandle {
         }
 
         @Override
-        public void tick() {
-            if (owner.isRemoved() || Minecraft.getInstance().level != owner.getLevel()) stop();
-        }
+        public void tick() {}
     }
 }

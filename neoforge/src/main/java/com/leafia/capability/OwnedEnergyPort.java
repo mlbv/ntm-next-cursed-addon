@@ -21,13 +21,14 @@
 package com.leafia.capability;
 
 import com.hbm.api.energymk2.EnergyHandler;
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import com.hbm.capability.NtmCapabilities;
 import com.hbm.capability.port.PortView;
-import com.hbm.util.ChunkUtil;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
 
-public final class OwnedEnergyPort implements PortView {
+public final class OwnedEnergyPort implements PortView, Binding {
     private static final EnergyHandler[] NO_BUFFERS = new EnergyHandler[0];
     private static final int[] NO_SLOTS = new int[0];
     private static final OwnedEnergyPort NONE =
@@ -37,7 +38,8 @@ public final class OwnedEnergyPort implements PortView {
     private final int[] receive, provide;
     private final @Nullable Receiver receiverView;
     private final @Nullable Provider providerView;
-    private boolean retired;
+    private final Surface surfaceSwitch = new Surface();
+    private boolean retired, severed;
 
     public interface StorageView extends EnergyHandler {
         OwnedEnergyPort energyStorage();
@@ -70,7 +72,10 @@ public final class OwnedEnergyPort implements PortView {
             int[] provide) {
         if (buffers.length != 1)
             throw new IllegalArgumentException("Owned energy ports require one canonical buffer");
-        return new OwnedEnergyPort(owner, surface, buffers, receive, provide);
+        var port = new OwnedEnergyPort(owner, surface, buffers, receive, provide);
+        ForeignBridges.of(owner).bind(port);
+        ForeignBridges.of(surface).bind(port.surfaceSwitch);
+        return port;
     }
 
     public @Nullable BlockEntity storageOwner() {
@@ -82,20 +87,24 @@ public final class OwnedEnergyPort implements PortView {
     }
 
     public boolean storageReadable() {
-        BlockEntity owner = this.owner;
-        if (owner == null) return true;
-        BlockEntity surface = this.surface;
-        return !retired
-                && !owner.isRemoved()
-                && !surface.isRemoved()
-                && ChunkUtil.blockEntityIfLoaded(owner.getLevel(), owner.getBlockPos()) == owner
-                && ChunkUtil.blockEntityIfLoaded(surface.getLevel(), surface.getBlockPos())
-                        == surface;
+        return owner == null || !retired && !severed && !surfaceSwitch.severed;
     }
 
     public void retire() {
         if (owner == null) throw new IllegalStateException("Cannot retire an unowned energy port");
         retired = true;
+        ForeignBridges.of(owner).unbind(this);
+        ForeignBridges.of(surface).unbind(surfaceSwitch);
+    }
+
+    @Override
+    public void sever() {
+        severed = true;
+    }
+
+    @Override
+    public void rearm(BlockEntity be) {
+        severed = false;
     }
 
     @Override
@@ -196,6 +205,20 @@ public final class OwnedEnergyPort implements PortView {
                 buffer.setPower(buffer.getPower() - take);
                 left -= take;
             }
+        }
+    }
+
+    private static final class Surface implements Binding {
+        boolean severed;
+
+        @Override
+        public void sever() {
+            severed = true;
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            severed = false;
         }
     }
 }

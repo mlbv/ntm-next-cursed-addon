@@ -48,7 +48,6 @@ public final class OwnedEnergyStaging {
     }
 
     public boolean readable(EnergyHandler handler) {
-        if (be.isRemoved()) return false;
         OwnedEnergyPort port = portOf(handler);
         return port != null
                 && port.storageOwner() == be
@@ -125,9 +124,7 @@ public final class OwnedEnergyStaging {
             for (int i = 0; i < originCount; i++)
                 if (!origins[i].storageReadable())
                     throw new IllegalStateException("Owned energy view retired during transaction");
-            if (be.isRemoved()
-                    || EnergyConversion.heFromFe(insertFe)
-                            > machine.getMaxPower() - machine.getPower()
+            if (EnergyConversion.heFromFe(insertFe) > machine.getMaxPower() - machine.getPower()
                     || EnergyConversion.heFromFe(extractFe) > machine.getPower())
                 throw new IllegalStateException("Owned energy storage changed during transaction");
             if (insertFe > 0) machine.transferPower(EnergyConversion.heFromFe(insertFe));
@@ -142,13 +139,11 @@ public final class OwnedEnergyStaging {
     }
 
     public long amountFe() {
-        return be.isRemoved()
-                ? 0
-                : Math.max(0, EnergyConversion.feFromHe(machine.getPower()) + insertFe - extractFe);
+        return Math.max(0, EnergyConversion.feFromHe(machine.getPower()) + insertFe - extractFe);
     }
 
     public long capacityFe() {
-        return be.isRemoved() ? 0 : EnergyConversion.feFromHe(machine.getMaxPower());
+        return EnergyConversion.feFromHe(machine.getMaxPower());
     }
 
     public record Saved(long insertFe, long extractFe, OwnedEnergyPort[] origins) {}

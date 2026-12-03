@@ -47,6 +47,8 @@ public final class DfcClientComponentTick {
                         machine.getBlockPos(),
                         target.dfc$target(),
                         DfcRuntimeData.COMPONENT_RANGE.get()));
+        target.dfc$coreSample(
+                DfcTarget.CoreSample.of(machine.getBlockPos(), target.dfc$lastCore()));
         boolean active = false;
         int sound = 1;
         if (machine instanceof DfcEmitterBlockEntity emitter) {

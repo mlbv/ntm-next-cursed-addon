@@ -26,7 +26,6 @@ import com.hbm.items.machine.CassetteItem.SoundType;
 import com.hbm.items.machine.CassetteItem.TrackType;
 import com.hbm.sound.ModSounds;
 import com.hbm.sound.SoundHandle;
-import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 
@@ -68,12 +67,10 @@ public final class SirenAudio implements SoundHandle {
     }
 
     private static final class Loop extends AudioDynamic {
-        private final SirenBlockEntity owner;
         private final int intended;
 
         Loop(SirenBlockEntity owner, TrackType track) {
             super(ModSounds.SIREN_TRACK[track.ordinal()].get(), SoundSource.BLOCKS);
-            this.owner = owner;
             intended = track.getVolume();
             setPosition(
                     owner.getBlockPos().getX() + .5F,
@@ -87,12 +84,6 @@ public final class SirenAudio implements SoundHandle {
         @Override
         public float volumeAtDistance(float distance) {
             return SirenAudio.volumeAtDistance(intended, distance);
-        }
-
-        @Override
-        public void tick() {
-            if (owner.isRemoved() || Minecraft.getInstance().level != owner.getLevel()) stopSound();
-            else super.tick();
         }
     }
 }

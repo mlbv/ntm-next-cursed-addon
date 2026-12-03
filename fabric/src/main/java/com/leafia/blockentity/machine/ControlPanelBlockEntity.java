@@ -130,6 +130,7 @@ public final class ControlPanelBlockEntity extends BlockEntity
     private CompoundTag configuration = prepareConfiguration(panel, null);
     private long configurationVersion;
     private long clientRevision;
+    public @Nullable Object instrumentScene;
     private @Nullable Block skin;
     private boolean published;
     private final byte[] inputPower = new byte[6];
@@ -1098,6 +1099,7 @@ public final class ControlPanelBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -1326,6 +1328,12 @@ public final class ControlPanelBlockEntity extends BlockEntity
     public void setRemoved() {
         super.setRemoved();
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 
     public void stripPersistent(ValueOutput output) {

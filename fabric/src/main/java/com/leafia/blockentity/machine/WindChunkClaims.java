@@ -24,8 +24,7 @@ import com.hbm.platform.ServerEvents;
 import com.hbm.registration.Registrar;
 import com.hbm.registration.RegistryHandle;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import java.util.IdentityHashMap;
-import java.util.Map;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import net.minecraft.server.MinecraftServer;
@@ -43,19 +42,25 @@ public final class WindChunkClaims {
                                     0,
                                     TicketType.FLAG_LOADING
                                             | TicketType.FLAG_KEEP_DIMENSION_ACTIVE));
-    private static final Map<ServerLevel, Long2ObjectOpenHashMap<Claim>> LEVELS =
-            new IdentityHashMap<>();
+    private final Long2ObjectOpenHashMap<Claim> claims = new Long2ObjectOpenHashMap<>();
+    final ReferenceOpenHashSet<WindObstructionQuery> active = new ReferenceOpenHashSet<>();
 
     private WindChunkClaims() {}
 
     public static void register() {
-        final Consumer<MinecraftServer> callback = WindChunkClaims::serverStopped;
-        ServerEvents.STOPPING.add(callback);
-        final Consumer<MinecraftServer> callback2 =
+        final Consumer<MinecraftServer> callback =
                 server -> {
                     if (server.tickRateManager().runsNormally()) WindObstructionQuery.tick(server);
                 };
-        ServerEvents.TICK_POST.add(callback2);
+        ServerEvents.TICK_POST.add(callback);
+    }
+
+    static WindChunkClaims of(ServerLevel level) {
+        var claims = ((com.leafia.extprop.CursedLevelState) (level)).leafia$windClaims();
+        if (claims == null)
+            ((com.leafia.extprop.CursedLevelState) (level))
+                    .leafia$windClaims(claims = new WindChunkClaims());
+        return claims;
     }
 
     private static final class Claim {
@@ -76,7 +81,7 @@ public final class WindChunkClaims {
     }
 
     static void acquire(ServerLevel level, long key) {
-        var claims = LEVELS.computeIfAbsent(level, ignored -> new Long2ObjectOpenHashMap<>());
+        var claims = of(level).claims;
         Claim claim = claims.get(key);
         if (claim == null) {
             var future =
@@ -87,21 +92,14 @@ public final class WindChunkClaims {
     }
 
     static void check(ServerLevel level, long key) {
-        LEVELS.get(level).get(key).check();
+        ((com.leafia.extprop.CursedLevelState) (level)).leafia$windClaims().claims.get(key).check();
     }
 
     static void release(ServerLevel level, long key) {
-        var claims = LEVELS.get(level);
+        var claims = ((com.leafia.extprop.CursedLevelState) (level)).leafia$windClaims().claims;
         Claim claim = claims.get(key);
         if (--claim.owners != 0) return;
         claims.remove(key);
         level.getChunkSource().removeTicketWithRadius(TYPE.get(), ChunkPos.unpack(key), 0);
-        if (claims.isEmpty()) LEVELS.remove(level);
-    }
-
-    static void serverStopped(MinecraftServer server) {
-        WindObstructionQuery.stop(server);
-        if (LEVELS.keySet().stream().anyMatch(level -> level.getServer() == server))
-            throw new IllegalStateException("Unreleased wind scan chunk claims");
     }
 }

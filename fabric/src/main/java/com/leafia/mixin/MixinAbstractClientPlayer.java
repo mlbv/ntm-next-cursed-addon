@@ -20,20 +20,36 @@
 
 package com.leafia.mixin;
 
+import com.leafia.client.CraterAuraViewer;
 import com.leafia.client.DigammaClientEffects;
 import com.leafia.client.SeismicPresentation;
 import com.leafia.client.render.LaserItemModel;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(AbstractClientPlayer.class)
-public abstract class MixinAbstractClientPlayer {
+public abstract class MixinAbstractClientPlayer implements CraterAuraViewer {
+    @Unique private boolean leafia$craterAura;
+
+    @Override
+    public boolean leafia$craterAura() {
+        return leafia$craterAura;
+    }
+
+    @Override
+    public void leafia$craterAura(boolean allowed) {
+        leafia$craterAura = allowed;
+    }
+
     @ModifyReturnValue(method = "getFieldOfViewModifier", at = @At("RETURN"))
     private float leafia$doseFov(float original) {
-        return original * (1 - DigammaClientEffects.dose() * .21428571428F);
+        var level = (ClientLevel) ((AbstractClientPlayer) (Object) this).level();
+        return original * (1 - DigammaClientEffects.dose(level) * .21428571428F);
     }
 
     @ModifyReturnValue(method = "getFieldOfViewModifier", at = @At("RETURN"))
@@ -46,8 +62,9 @@ public abstract class MixinAbstractClientPlayer {
 
     @ModifyReturnValue(method = "getFieldOfViewModifier", at = @At("RETURN"))
     private float leafia$earthquakeFov(float original) {
-        return (Object) this == Minecraft.getInstance().player
-                ? original * SeismicPresentation.fov()
+        var player = (AbstractClientPlayer) (Object) this;
+        return player == Minecraft.getInstance().player
+                ? original * SeismicPresentation.fov((ClientLevel) player.level())
                 : original;
     }
 }

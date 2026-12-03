@@ -21,7 +21,6 @@
 package com.leafia.inventory.container;
 
 import com.hbm.inventory.container.BlockEntityMenu;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.network.DuctGaugeBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -35,11 +34,9 @@ public final class DuctGaugeMenu extends BlockEntityMenu<DuctGaugeBlockEntity> {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         var gauge = blockEntity();
-        return !gauge.isRemoved()
-                && gauge.getLevel() == player.level()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), gauge.getBlockPos()) == gauge
+        return gauge.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(gauge.getBlockPos())) <= 64;
     }
 

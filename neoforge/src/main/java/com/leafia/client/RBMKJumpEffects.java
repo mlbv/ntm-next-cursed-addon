@@ -34,10 +34,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 
 public final class RBMKJumpEffects {
-    private static final Long2ObjectOpenHashMap<RBMKJumpBodyParticle> BODIES =
-            new Long2ObjectOpenHashMap<>();
+    public static final class LevelState {
+        private final Long2ObjectOpenHashMap<RBMKJumpBodyParticle> bodies =
+                new Long2ObjectOpenHashMap<>();
+    }
 
     private RBMKJumpEffects() {}
+
+    private static Long2ObjectOpenHashMap<RBMKJumpBodyParticle> bodies(ClientLevel level) {
+        return CursedClientLevel.of(level).leafia$rbmkJumps().bodies;
+    }
 
     public static void jet(RBMKJetPayload payload) {
         var minecraft = Minecraft.getInstance();
@@ -55,48 +61,38 @@ public final class RBMKJumpEffects {
                 || !level.dimension().identifier().equals(payload.dimension)
                 || !(level.getBlockEntity(payload.core) instanceof RBMKBaseBlockEntity owner))
             return;
+        var bodies = bodies(level);
         long key = payload.core.asLong();
-        var old = BODIES.get(key);
+        var old = bodies.get(key);
         if (old != null && old.isAlive() && old.owner == owner) return;
         if (old != null) old.remove();
         var actor = new RBMKJumpBodyParticle(level, owner);
-        BODIES.put(key, actor);
+        bodies.put(key, actor);
         minecraft.particleEngine.add(actor);
     }
 
     public static void retire(RBMKJumpBodyParticle actor) {
-        BODIES.remove(actor.core.asLong(), actor);
+        bodies(actor.level()).remove(actor.core.asLong(), actor);
     }
 
     public static void blockChanged(ClientLevel level, BlockPos position) {
-        for (var actor : List.copyOf(BODIES.values()))
-            if (actor.level() == level && actor.depends(position)) {
-                if (level.getBlockEntity(actor.core) != actor.owner) actor.remove();
-                else actor.rebuild();
-            }
+        for (var actor : List.copyOf(bodies(level).values()))
+            if (actor.depends(position)) actor.rebuild();
     }
 
     public static void chunkChanged(ClientLevel level, ChunkPos chunk) {
-        for (var actor : List.copyOf(BODIES.values()))
-            if (actor.level() == level) {
-                for (long position : actor.geometry().dependencies())
-                    if ((BlockPos.getX(position) >> 4) == chunk.x()
-                            && (BlockPos.getZ(position) >> 4) == chunk.z()) {
-                        if (level.getBlockEntity(actor.core) != actor.owner) actor.remove();
-                        else actor.rebuild();
-                        break;
-                    }
-            }
+        for (var actor : List.copyOf(bodies(level).values()))
+            for (long position : actor.geometry().dependencies())
+                if ((BlockPos.getX(position) >> 4) == chunk.x()
+                        && (BlockPos.getZ(position) >> 4) == chunk.z()) {
+                    actor.rebuild();
+                    break;
+                }
     }
 
     public static void reload() {
         RBMKJumpBlockMeshes.clear();
-        for (var actor : List.copyOf(BODIES.values())) actor.rebuild();
-    }
-
-    public static void clear() {
-        for (var actor : List.copyOf(BODIES.values())) actor.remove();
-        BODIES.clear();
-        RBMKJumpBlockMeshes.clear();
+        var level = Minecraft.getInstance().level;
+        if (level != null) for (var actor : List.copyOf(bodies(level).values())) actor.rebuild();
     }
 }

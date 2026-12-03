@@ -27,6 +27,7 @@ import com.leafia.command.OperatorShakeSettings;
 import com.leafia.entity.effect.LeafiaTorexCurves;
 import java.util.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -129,7 +130,6 @@ public final class DfcCameraEffects {
     private static final FractalSimplexNoise NOISE =
             new FractalSimplexNoise(RandomSource.create().nextLong(), 1);
     private static final List<Shake> SHAKES = new ArrayList<>();
-    private static DfcChamberBlockEntity glitch;
     private static float glitchX, glitchY, glitchZ;
     public static float blur, bloom;
 
@@ -137,7 +137,6 @@ public final class DfcCameraEffects {
 
     public static void clear() {
         SHAKES.clear();
-        glitch = null;
         glitchX = glitchY = glitchZ = 0;
         blur = 0;
         bloom = 0;
@@ -285,10 +284,10 @@ public final class DfcCameraEffects {
     }
 
     static void glitch(DfcChamberBlockEntity core) {
-        glitch = core;
+        DfcClientEffects.state((ClientLevel) core.getLevel()).camera.hold(core);
     }
 
-    static void tick() {
+    static void tick(DfcClientEffects.LevelState state) {
         long now = GameTime.millis();
         SHAKES.removeIf(shake -> now - shake.start >= shake.duration * 1000);
         for (var shake : SHAKES)
@@ -296,7 +295,7 @@ public final class DfcCameraEffects {
                 shake.x = RANDOM.nextFloat() - .5F;
                 shake.y = RANDOM.nextFloat() - .5F;
             }
-        if (glitch != null) {
+        if (state.camera.core != null) {
             glitchX = RANDOM.nextFloat() - .5F;
             glitchY = RANDOM.nextFloat() - .5F;
             glitchZ = RANDOM.nextFloat() - .5F;
@@ -351,9 +350,8 @@ public final class DfcCameraEffects {
         }
         blur = (float) sumBlur;
         bloom = (float) sumBloom;
+        var glitch = DfcClientEffects.state(client.level).camera.core;
         if (glitch != null
-                && !glitch.isRemoved()
-                && glitch.getLevel() == client.level
                 && ((com.leafia.blockentity.machine.dfc.DfcCore) (glitch)).dfc$temperature() >= 100
                 && ((com.leafia.blockentity.machine.dfc.DfcCore) (glitch)).dfc$coreType() == 3) {
             double distance = player.position().distanceTo(Vec3.atCenterOf(glitch.getBlockPos()));

@@ -27,12 +27,13 @@ import com.hbm.interfaces.LookOverlay;
 import com.hbm.interfaces.LookOverlayProvider;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.turbine.TurbineComponentBlockEntity;
-import com.leafia.blockentity.machine.turbine.TurbineFluidPortBlockEntity;
 import com.leafia.blockentity.machine.turbine.TurbineFlywheelBlockEntity;
 import com.leafia.blockentity.machine.turbine.TurbineLookOverlay;
 import com.leafia.blockentity.machine.turbine.TurbinePart;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,6 +50,21 @@ public class TurbineComponentBlock extends MultiblockCoreBlock
 
     public TurbinePart part() {
         return part;
+    }
+
+    @Override
+    protected float placementYaw(Player player) {
+        return player.isShiftKeyDown() ? player.getYRot() + 180F : player.getYRot();
+    }
+
+    @Override
+    public PlacementTarget playerPlacement(
+            BlockPos clicked, @Nullable Direction face, Player player) {
+        var target = super.playerPlacement(clicked, face, player);
+        if (!player.isShiftKeyDown()) return target;
+        Direction direction = target.facing();
+        return new PlacementTarget(
+                target.core().relative(direction, part.dimensions()[2] + part.offset()), direction);
     }
 
     @Override
@@ -72,12 +88,6 @@ public class TurbineComponentBlock extends MultiblockCoreBlock
     public void cellNeighborChanged(ServerLevel level, BlockPos core, BlockPos cell) {
         if (ChunkUtil.blockEntityIfLoaded(level, core)
                 instanceof TurbineComponentBlockEntity component) component.refreshGeometryEdge();
-    }
-
-    @Override
-    public void hbm$blockEntityRemoved(ServerLevel level, BlockEntity entity) {
-        if (entity instanceof TurbineFluidPortBlockEntity port) port.retireForUnload();
-        super.hbm$blockEntityRemoved(level, entity);
     }
 
     public static @Nullable TurbineComponentBlockEntity resolve(

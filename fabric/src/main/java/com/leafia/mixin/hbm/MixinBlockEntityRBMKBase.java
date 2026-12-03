@@ -141,7 +141,7 @@ abstract class MixinBlockEntityRBMKBase extends MachineBlockEntity
         return cursed$jumpHeight;
     }
 
-    @Inject(method = "tickServer", at = @At("HEAD"), remap = false)
+    @Inject(method = "tickServer", at = @At("HEAD"), cancellable = true, remap = false)
     private void cursed$overheat(CallbackInfo callback) {
         int before = cursed$damage;
         if (heat > maxHeat() && !MachineData.RBMK_DISABLE_MELTDOWNS.get()) {
@@ -152,8 +152,11 @@ abstract class MixinBlockEntityRBMKBase extends MachineBlockEntity
             }
         } else cursed$damage = Math.max(0, cursed$damage - 1);
         if (before != cursed$damage) markChanged();
-        if (cursed$damage > LIMIT) meltdown();
-        if (isRemoved()) return;
+        if (cursed$damage > LIMIT) {
+            meltdown();
+            callback.cancel();
+            return;
+        }
         cursed$lastHeat = heat;
         double previous = cursed$jumpHeight;
         cursed$jump((ServerLevel) getLevel());

@@ -23,6 +23,7 @@ package com.leafia.items.armor;
 import com.hbm.packet.PacketWire;
 import com.hbm.packet.layout.MarkerLayout;
 import com.hbm.platform.ServerEvents;
+import com.hbm.util.Frame;
 import com.leafia.items.CursedItems;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -48,6 +49,8 @@ public final class RadGlassesItem extends Item {
     public static final double RANGE = 256;
     public static final int COLOR = 0xAAFF11;
     public static final int LIFETIME_MILLIS = 10_000;
+
+    @Frame
     private static final Map<ServerPlayer, Map<BlockPos, Component>> PENDING =
             new LinkedHashMap<>();
 

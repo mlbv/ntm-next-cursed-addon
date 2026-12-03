@@ -37,8 +37,6 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 final class PanelPlacementPage implements PanelPage {
-    private static final Identifier FRONT =
-            Identifier.parse("leafia:textures/gui/control_panel/gui_placement_front.png");
     private static final Identifier GRID =
             Identifier.parse("leafia:textures/gui/control_panel/placement_grid.png");
     private static @Nullable InstrumentClipboard clipboard;
@@ -200,7 +198,8 @@ final class PanelPlacementPage implements PanelPage {
     public void background(GuiGraphicsExtractor graphics, int x, int y, float partialTick) {
         mouseX = x;
         mouseY = y;
-        screen.base(graphics, ControlPanelScreen.BASE);
+        screen.base(graphics, NodeDraw.BACKGROUND);
+        screen.base(graphics, NodeDraw.FRAME);
         graphics.enableScissor(
                 screen.left() + 56, screen.top() + 50, screen.left() + 248, screen.top() + 242);
         float[] box = panelBox();
@@ -229,7 +228,6 @@ final class PanelPlacementPage implements PanelPage {
             }
         }
         graphics.disableScissor();
-        screen.base(graphics, FRONT);
     }
 
     private void preview(GuiGraphicsExtractor graphics, Control control, boolean selected) {

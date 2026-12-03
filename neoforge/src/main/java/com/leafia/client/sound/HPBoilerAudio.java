@@ -115,9 +115,7 @@ public final class HPBoilerAudio implements SoundHandle {
 
         @Override
         public void tick() {
-            if (!playing
-                    || owner.isRemoved()
-                    || Minecraft.getInstance().level != owner.getLevel()) {
+            if (!playing) {
                 stop();
                 return;
             }

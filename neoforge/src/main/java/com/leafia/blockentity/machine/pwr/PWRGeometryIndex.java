@@ -20,7 +20,8 @@
 
 package com.leafia.blockentity.machine.pwr;
 
-import com.hbm.util.ChunkUtil;
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -42,18 +43,13 @@ public final class PWRGeometryIndex {
         }
     }
 
-    private final ServerLevel level;
     private final LongOpenHashSet unreadable = new LongOpenHashSet();
     private final Long2ObjectOpenHashMap<Reference2IntOpenHashMap<PWRGeometryListener>>
             chunkListeners = new Long2ObjectOpenHashMap<>();
     private final Long2ObjectOpenHashMap<Reference2IntOpenHashMap<PWRGeometryListener>> listeners =
             new Long2ObjectOpenHashMap<>();
-    private final Reference2ObjectOpenHashMap<PWRGeometryListener, LongOpenHashSet[]> reads =
+    private final Reference2ObjectOpenHashMap<PWRGeometryListener, Reads> reads =
             new Reference2ObjectOpenHashMap<>();
-
-    public PWRGeometryIndex(ServerLevel level) {
-        this.level = level;
-    }
 
     public static void changed(ServerLevel level, BlockPos position) {
         var index =
@@ -70,58 +66,59 @@ public final class PWRGeometryIndex {
     }
 
     public void replace(PWRGeometryListener listener, Role role, LongSet positions) {
-        LongOpenHashSet[] owned =
-                reads.computeIfAbsent(listener, key -> new LongOpenHashSet[Role.COUNT]);
-        LongOpenHashSet previous = owned[role.ordinal()];
-        if (previous != null)
-            for (long chunk : chunks(previous)) remove(chunkListeners, chunk, listener, role.bit());
-        if (previous != null)
-            for (long position : previous) {
-                var peers = listeners.get(position);
-                int remaining = peers.getInt(listener) & ~role.bit();
-                if (remaining == 0) peers.removeInt(listener);
-                else peers.put(listener, remaining);
-                if (peers.isEmpty()) listeners.remove(position);
-            }
+        Reads entry = reads.get(listener);
+        if (entry == null) {
+            reads.put(listener, entry = new Reads(listener));
+            ForeignBridges.of((BlockEntity) listener).bind(entry);
+        }
+        LongOpenHashSet previous = entry.owned[role.ordinal()];
         LongOpenHashSet next = new LongOpenHashSet(positions);
-        owned[role.ordinal()] = next;
-        for (long chunk : chunks(next)) {
-            var peers =
-                    chunkListeners.computeIfAbsent(chunk, key -> new Reference2IntOpenHashMap<>());
-            peers.put(listener, peers.getInt(listener) | role.bit());
-        }
-        for (long position : next) {
-            var peers =
-                    listeners.computeIfAbsent(position, key -> new Reference2IntOpenHashMap<>());
-            peers.put(listener, peers.getInt(listener) | role.bit());
-        }
-        if (previous != null)
-            for (long chunk : chunks(previous))
-                if (!chunkListeners.containsKey(chunk)) unreadable.remove(chunk);
+        entry.owned[role.ordinal()] = next;
+        if (entry.severed) return;
+        if (previous != null) unlink(listener, role.bit(), previous);
+        link(listener, role.bit(), next);
+        if (previous != null) dropUnread(previous);
     }
 
     public void forget(PWRGeometryListener listener) {
-        LongOpenHashSet[] owned = reads.remove(listener);
-        if (owned == null) return;
-        for (LongOpenHashSet positions : owned) {
-            if (positions == null) continue;
-            for (long chunk : chunks(positions)) {
-                var peers = chunkListeners.get(chunk);
-                if (peers != null) {
-                    peers.removeInt(listener);
-                    if (peers.isEmpty()) {
-                        chunkListeners.remove(chunk);
-                        unreadable.remove(chunk);
-                    }
-                }
-            }
-            for (long position : positions) {
-                var peers = listeners.get(position);
-                if (peers == null) continue;
-                peers.removeInt(listener);
-                if (peers.isEmpty()) listeners.remove(position);
-            }
+        Reads entry = reads.remove(listener);
+        if (entry == null) return;
+        LongOpenHashSet[] owned = entry.owned;
+        for (int role = 0; role < owned.length; role++) {
+            if (owned[role] != null && !entry.severed) unlink(listener, 1 << role, owned[role]);
         }
+        for (LongOpenHashSet positions : owned) {
+            if (positions != null) dropUnread(positions);
+        }
+        ForeignBridges.of((BlockEntity) listener).unbind(entry);
+    }
+
+    private void link(PWRGeometryListener listener, int roles, LongOpenHashSet positions) {
+        for (long chunk : chunks(positions)) {
+            var peers =
+                    chunkListeners.computeIfAbsent(chunk, key -> new Reference2IntOpenHashMap<>());
+            peers.put(listener, peers.getInt(listener) | roles);
+        }
+        for (long position : positions) {
+            var peers =
+                    listeners.computeIfAbsent(position, key -> new Reference2IntOpenHashMap<>());
+            peers.put(listener, peers.getInt(listener) | roles);
+        }
+    }
+
+    private void unlink(PWRGeometryListener listener, int roles, LongOpenHashSet positions) {
+        for (long chunk : chunks(positions)) remove(chunkListeners, chunk, listener, roles);
+        for (long position : positions) remove(listeners, position, listener, roles);
+    }
+
+    private void dropUnread(LongOpenHashSet positions) {
+        for (long chunk : chunks(positions))
+            if (!chunkListeners.containsKey(chunk)) unreadable.remove(chunk);
+    }
+
+    private boolean live(PWRGeometryListener listener) {
+        Reads entry = reads.get(listener);
+        return entry != null && !entry.severed;
     }
 
     private static LongOpenHashSet chunks(LongSet positions) {
@@ -155,13 +152,7 @@ public final class PWRGeometryIndex {
         var snapshot = new Reference2IntOpenHashMap<>(peers);
         for (var entry : snapshot.reference2IntEntrySet()) {
             PWRGeometryListener listener = entry.getKey();
-            BlockEntity owner = (BlockEntity) listener;
-            var owned = ChunkUtil.chunkIfLoaded(level, owner.getBlockPos());
-            if (owned == null || !ChunkUtil.resident(owner, owned) || !readable(owned.getPos())) {
-                forget(listener);
-                continue;
-            }
-            listener.pwrResidencyChanged(chunk, entry.getIntValue());
+            if (live(listener)) listener.pwrResidencyChanged(chunk, entry.getIntValue());
         }
     }
 
@@ -172,13 +163,7 @@ public final class PWRGeometryIndex {
         for (var entry : snapshot.reference2IntEntrySet()) {
             if ((entry.getIntValue() & Role.ASSEMBLY.bit()) == 0) continue;
             PWRGeometryListener listener = entry.getKey();
-            BlockEntity owner = (BlockEntity) listener;
-            var chunk = ChunkUtil.chunkIfLoaded(level, owner.getBlockPos());
-            if (chunk == null || !ChunkUtil.resident(owner, chunk) || !readable(chunk.getPos())) {
-                forget(listener);
-                continue;
-            }
-            listener.pwrPayloadChanged();
+            if (live(listener)) listener.pwrPayloadChanged();
         }
     }
 
@@ -188,13 +173,35 @@ public final class PWRGeometryIndex {
         var snapshot = new Reference2IntOpenHashMap<>(peers);
         for (var entry : snapshot.reference2IntEntrySet()) {
             PWRGeometryListener listener = entry.getKey();
-            BlockEntity owner = (BlockEntity) listener;
-            var chunk = ChunkUtil.chunkIfLoaded(level, owner.getBlockPos());
-            if (chunk == null || !ChunkUtil.resident(owner, chunk) || !readable(chunk.getPos())) {
-                forget(listener);
-                continue;
+            if (live(listener)) listener.pwrGeometryChanged(position, entry.getIntValue());
+        }
+    }
+
+    private final class Reads implements Binding {
+        final PWRGeometryListener listener;
+        final LongOpenHashSet[] owned = new LongOpenHashSet[Role.COUNT];
+        boolean severed;
+
+        Reads(PWRGeometryListener listener) {
+            this.listener = listener;
+        }
+
+        @Override
+        public void sever() {
+            if (severed) return;
+            severed = true;
+            for (int role = 0; role < owned.length; role++) {
+                if (owned[role] != null) unlink(listener, 1 << role, owned[role]);
             }
-            listener.pwrGeometryChanged(position, entry.getIntValue());
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            if (!severed) return;
+            severed = false;
+            for (int role = 0; role < owned.length; role++) {
+                if (owned[role] != null) link(listener, 1 << role, owned[role]);
+            }
         }
     }
 }

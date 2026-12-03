@@ -27,8 +27,8 @@
       "ingredient": "hbm:circuit_bismoid"
     },
     {
-      "count": 16,
-      "ingredient": "hbm:pipes_steel"
+      "count": 64,
+      "ingredient": "#hbm:pipes/steel"
     },
     {
       "count": 12,

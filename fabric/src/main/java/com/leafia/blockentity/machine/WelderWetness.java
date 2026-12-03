@@ -22,73 +22,86 @@ package com.leafia.blockentity.machine;
 
 import com.hbm.blockentity.ChunkPublication;
 import com.hbm.blockentity.processing.ArcWelderBlockEntity;
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import com.hbm.util.ChunkUtil;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class WelderWetness {
-    private static final Reference2ObjectOpenHashMap<
-                    ServerLevel, Long2ObjectOpenHashMap<ReferenceOpenHashSet<ArcWelderBlockEntity>>>
-            LEVELS = new Reference2ObjectOpenHashMap<>();
-    private static final Reference2ObjectOpenHashMap<ServerLevel, LongOpenHashSet> UNREADABLE =
-            new Reference2ObjectOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<ReferenceOpenHashSet<ArcWelderBlockEntity>> chunks =
+            new Long2ObjectOpenHashMap<>();
+    private final LongOpenHashSet unreadable = new LongOpenHashSet();
 
     private WelderWetness() {}
 
-    public static void clear() {
-        LEVELS.clear();
-        UNREADABLE.clear();
+    public static void attach(ServerLevel level, ArcWelderBlockEntity welder) {
+        register(level, welder);
+        ForeignBridges.of(welder).bind(new Indexed(welder));
     }
 
-    public static void register(ServerLevel level, ArcWelderBlockEntity welder) {
-        var chunks = LEVELS.computeIfAbsent(level, key -> new Long2ObjectOpenHashMap<>());
+    private record Indexed(ArcWelderBlockEntity welder) implements Binding {
+        @Override
+        public void sever() {
+            remove((ServerLevel) welder.getLevel(), welder);
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            register((ServerLevel) welder.getLevel(), welder);
+        }
+    }
+
+    private static void register(ServerLevel level, ArcWelderBlockEntity welder) {
+        var wetness = ((com.leafia.extprop.CursedLevelState) (level)).leafia$welderWetness();
+        if (wetness == null)
+            ((com.leafia.extprop.CursedLevelState) (level))
+                    .leafia$welderWetness(wetness = new WelderWetness());
         BlockPos core = welder.getBlockPos();
         for (int x = (core.getX() - 2) >> 4; x <= (core.getX() + 2) >> 4; x++)
             for (int z = (core.getZ() - 2) >> 4; z <= (core.getZ() + 2) >> 4; z++)
-                chunks.computeIfAbsent(ChunkPos.pack(x, z), key -> new ReferenceOpenHashSet<>())
+                wetness.chunks
+                        .computeIfAbsent(ChunkPos.pack(x, z), key -> new ReferenceOpenHashSet<>())
                         .add(welder);
-        refresh(level, welder, Long.MIN_VALUE);
+        refresh(level, wetness, welder, Long.MIN_VALUE);
     }
 
-    public static void remove(ServerLevel level, ArcWelderBlockEntity welder) {
-        var chunks = LEVELS.get(level);
-        if (chunks == null) return;
+    private static void remove(ServerLevel level, ArcWelderBlockEntity welder) {
+        var wetness = ((com.leafia.extprop.CursedLevelState) (level)).leafia$welderWetness();
+        if (wetness == null) return;
         BlockPos core = welder.getBlockPos();
         for (int x = (core.getX() - 2) >> 4; x <= (core.getX() + 2) >> 4; x++)
             for (int z = (core.getZ() - 2) >> 4; z <= (core.getZ() + 2) >> 4; z++) {
                 long key = ChunkPos.pack(x, z);
-                var peers = chunks.get(key);
+                var peers = wetness.chunks.get(key);
                 if (peers != null) {
                     peers.remove(welder);
-                    if (peers.isEmpty()) chunks.remove(key);
+                    if (peers.isEmpty()) wetness.chunks.remove(key);
                 }
             }
-        if (chunks.isEmpty()) {
-            LEVELS.remove(level);
-            UNREADABLE.remove(level);
-        }
+        if (wetness.chunks.isEmpty()) wetness.unreadable.clear();
     }
 
     public static void changed(ServerLevel level, BlockPos pos) {
-        var chunks = LEVELS.get(level);
-        if (chunks == null) return;
-        var peers = chunks.get(ChunkPos.pack(pos.getX() >> 4, pos.getZ() >> 4));
+        var wetness = ((com.leafia.extprop.CursedLevelState) (level)).leafia$welderWetness();
+        if (wetness == null) return;
+        var peers = wetness.chunks.get(ChunkPos.pack(pos.getX() >> 4, pos.getZ() >> 4));
         if (peers == null) return;
         for (var welder : peers) {
             BlockPos core = welder.getBlockPos();
-            if (!welder.isRemoved()
-                    && Math.abs(pos.getX() - core.getX()) <= 2
+            if (Math.abs(pos.getX() - core.getX()) <= 2
                     && Math.abs(pos.getZ() - core.getZ()) <= 2
                     && pos.getY() >= core.getY()
-                    && pos.getY() <= core.getY() + 2) refresh(level, welder, Long.MIN_VALUE);
+                    && pos.getY() <= core.getY() + 2)
+                refresh(level, wetness, welder, Long.MIN_VALUE);
         }
     }
 
@@ -99,30 +112,28 @@ public final class WelderWetness {
     }
 
     public static void residency(ServerLevel level, ChunkPos pos, boolean readable) {
-        var chunks = LEVELS.get(level);
-        if (chunks == null) return;
-        var peers = chunks.get(pos.pack());
+        var wetness = ((com.leafia.extprop.CursedLevelState) (level)).leafia$welderWetness();
+        if (wetness == null) return;
+        var peers = wetness.chunks.get(pos.pack());
         if (peers == null) return;
-        if (readable) {
-            var set = UNREADABLE.get(level);
-            if (set != null) set.remove(pos.pack());
-        } else UNREADABLE.computeIfAbsent(level, key -> new LongOpenHashSet()).add(pos.pack());
+        if (readable) wetness.unreadable.remove(pos.pack());
+        else wetness.unreadable.add(pos.pack());
         for (var welder : peers)
-            if (!welder.isRemoved()) refresh(level, welder, readable ? Long.MIN_VALUE : pos.pack());
+            refresh(level, wetness, welder, readable ? Long.MIN_VALUE : pos.pack());
     }
 
-    private static void refresh(ServerLevel level, ArcWelderBlockEntity welder, long excluded) {
+    private static void refresh(
+            ServerLevel level, WelderWetness wetness, ArcWelderBlockEntity welder, long excluded) {
         BlockPos core = welder.getBlockPos();
         var cursor = new BlockPos.MutableBlockPos();
         boolean water = false;
-        var unreadable = UNREADABLE.get(level);
         search:
         for (int x = -2; x <= 2; x++)
             for (int y = 0; y <= 2; y++)
                 for (int z = -2; z <= 2; z++) {
                     cursor.setWithOffset(core, x, y, z);
                     long key = ChunkPos.pack(cursor.getX() >> 4, cursor.getZ() >> 4);
-                    if (key == excluded || unreadable != null && unreadable.contains(key)) continue;
+                    if (key == excluded || wetness.unreadable.contains(key)) continue;
                     var chunk = ChunkUtil.chunkIfLoaded(level, cursor);
                     if (chunk != null
                             && (chunk.getFullStatus().isOrAfter(FullChunkStatus.FULL)

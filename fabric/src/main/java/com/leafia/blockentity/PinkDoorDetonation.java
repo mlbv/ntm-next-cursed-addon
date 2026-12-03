@@ -31,6 +31,7 @@ import com.hbm.explosion.BlastDebris;
 import com.hbm.items.weapon.sedna.factory.XFactoryCatapult;
 import com.hbm.sound.ModSounds;
 import com.hbm.util.ChunkUtil;
+import com.hbm.util.Frame;
 import com.leafia.entity.CursedEntities;
 import com.leafia.entity.effect.RainbowEntity;
 import com.leafia.packet.PinkDoorEffectsPayload;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 
 public final class PinkDoorDetonation {
-    private static final ThreadLocal<Entity> IMPACT_DETONATOR = new ThreadLocal<>();
+    @Frame private static final ThreadLocal<Entity> IMPACT_DETONATOR = new ThreadLocal<>();
 
     private PinkDoorDetonation() {}
 

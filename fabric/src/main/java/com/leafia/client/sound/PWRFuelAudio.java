@@ -96,10 +96,6 @@ public final class PWRFuelAudio implements SoundHandle {
 
         @Override
         public void tick() {
-            if (owner.isRemoved() || Minecraft.getInstance().level != owner.getLevel()) {
-                stop();
-                return;
-            }
             volume = PWRFuelAudio.this.volume;
             pitch = PWRFuelAudio.this.pitch;
         }

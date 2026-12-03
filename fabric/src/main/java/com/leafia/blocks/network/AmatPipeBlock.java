@@ -75,14 +75,13 @@ public final class AmatPipeBlock extends FluidPipeBlock implements TickingEntity
 
     @Override
     protected boolean connectsVisually(
-            LevelReader level, BlockPos position, Direction side, Fluid fluid) {
+            LevelReader level, BlockPos neighbour, Direction side, Fluid fluid) {
         if (!(level instanceof Level world)) return false;
-        var neighbor = ChunkUtil.blockStateIfLoaded(world, position.relative(side));
+        var neighbor = ChunkUtil.blockStateIfLoaded(world, neighbour);
         if (neighbor != null
                 && neighbor.getBlock() instanceof FluidDuctBlock
                 && !AmatGraph.isCharged(neighbor.getBlock())) return false;
-        return PhysicalGraph.fluidContact(
-                level, position.relative(side), side.getOpposite(), fluid);
+        return PhysicalGraph.fluidContact(level, neighbour, side.getOpposite(), fluid);
     }
 
     public static int mask(BlockState state) {

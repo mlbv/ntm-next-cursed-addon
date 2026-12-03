@@ -31,12 +31,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -132,20 +130,7 @@ public final class TurbineFlywheelBlockEntity extends TurbineComponentBlockEntit
                 living.discard();
             }
         } else if (entity instanceof ItemEntity item && damage >= 5) {
-            ItemStack product = TurbineShredding.product(item.getItem());
-            if (product.isEmpty()) return;
-            int amount = Math.multiplyExact(product.getCount(), item.getItem().getCount());
-            while (amount > 0) {
-                int count = Math.min(amount, product.getMaxStackSize());
-                Containers.dropItemStack(
-                        server,
-                        item.getX(),
-                        item.getY(),
-                        item.getZ(),
-                        product.copyWithCount(count));
-                amount -= count;
-            }
-            item.discard();
+            TurbineShredding.grind(server, item);
         }
     }
 }

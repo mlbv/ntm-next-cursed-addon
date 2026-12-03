@@ -32,7 +32,7 @@ public final class ElevatorFloorMenu extends BlockEntityMenu<ElevatorFloorBlockE
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return blockEntity().stillValid(player);
     }
 

@@ -48,7 +48,7 @@ public final class CoolantHeatexMenu extends BlockEntityMenu<CoolantHeatexBlockE
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return blockEntity().stillValid(player);
     }
 

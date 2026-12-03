@@ -24,15 +24,12 @@ import com.hbm.util.ChunkUtil;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.Arrays;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 
 public final class SlopAssembly {
-    private static final Map<ServerLevel, SlopAssembly> LEVELS = new WeakHashMap<>();
     private static final long[] NONE = new long[0];
     private final Long2IntOpenHashMap cells = new Long2IntOpenHashMap(),
             chunks = new Long2IntOpenHashMap();
@@ -45,9 +42,16 @@ public final class SlopAssembly {
         chunks.defaultReturnValue(-1);
     }
 
+    private static SlopAssembly of(ServerLevel server) {
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$slopAssembly();
+        if (index == null)
+            ((com.leafia.extprop.CursedLevelState) (server))
+                    .leafia$slopAssembly(index = new SlopAssembly());
+        return index;
+    }
+
     static void attach(SlopBlockEntity core) {
-        var server = (ServerLevel) core.getLevel();
-        var index = LEVELS.computeIfAbsent(server, ignored -> new SlopAssembly());
+        var index = of((ServerLevel) core.getLevel());
         var used = new LongOpenHashSet();
         long owner = core.getBlockPos().asLong();
         Direction facing = core.facing();
@@ -66,12 +70,11 @@ public final class SlopAssembly {
     static void detach(SlopBlockEntity core) {
         if (core.indexedFacing == null) return;
         var server = (ServerLevel) core.getLevel();
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$slopAssembly();
         var used = new LongOpenHashSet();
         long owner = core.getBlockPos().asLong();
         Direction facing = core.indexedFacing;
         core.indexedFacing = null;
-        if (index == null) return;
         SlopShape.visit(
                 core.getBlockPos(),
                 facing,
@@ -83,7 +86,7 @@ public final class SlopAssembly {
     }
 
     public static void changed(ServerLevel server, BlockPos position) {
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$slopAssembly();
         if (index == null) return;
         for (long owner : index.snapshot(index.cells, position.asLong()))
             if (ChunkUtil.blockEntityIfLoaded(server, BlockPos.of(owner))
@@ -96,7 +99,7 @@ public final class SlopAssembly {
     }
 
     public static void chunkReadabilityChanged(ServerLevel server, long chunk, boolean readable) {
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$slopAssembly();
         if (index == null) return;
         for (long owner : index.snapshot(index.chunks, chunk))
             if (ChunkUtil.blockEntityIfLoaded(server, BlockPos.of(owner))
@@ -104,10 +107,6 @@ public final class SlopAssembly {
                 if (readable) core.refreshStructure();
                 else core.unreadable();
             }
-    }
-
-    public static void clear() {
-        LEVELS.clear();
     }
 
     private void insert(Long2IntOpenHashMap heads, long key, long owner) {

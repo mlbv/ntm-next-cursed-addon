@@ -24,7 +24,6 @@ import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.machine.elevator.ElevatorFloorBlock;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.OptionalDouble;
@@ -39,8 +38,7 @@ public final class ElevatorPulleyIndex {
             Map<BlockPos, Integer> floors,
             Map<Integer, TreeMap<Integer, HashSet<BlockPos>>> destinations) {}
 
-    private static final IdentityHashMap<ServerLevel, Map<Long, Column>> LEVELS =
-            new IdentityHashMap<>();
+    private final Map<Long, Column> columns = new HashMap<>();
 
     private ElevatorPulleyIndex() {}
 
@@ -49,15 +47,18 @@ public final class ElevatorPulleyIndex {
     }
 
     private static Column column(ServerLevel level, BlockPos position) {
-        return LEVELS.computeIfAbsent(level, ignored -> new HashMap<>())
-                .computeIfAbsent(
-                        key(position),
-                        ignored -> new Column(new TreeMap<>(), new HashMap<>(), new HashMap<>()));
+        var index = ((com.leafia.extprop.CursedLevelState) (level)).leafia$elevatorPulleys();
+        if (index == null)
+            ((com.leafia.extprop.CursedLevelState) (level))
+                    .leafia$elevatorPulleys(index = new ElevatorPulleyIndex());
+        return index.columns.computeIfAbsent(
+                key(position),
+                ignored -> new Column(new TreeMap<>(), new HashMap<>(), new HashMap<>()));
     }
 
     private static @Nullable Column find(ServerLevel level, BlockPos position) {
-        var state = LEVELS.get(level);
-        return state == null ? null : state.get(key(position));
+        var index = ((com.leafia.extprop.CursedLevelState) (level)).leafia$elevatorPulleys();
+        return index == null ? null : index.columns.get(key(position));
     }
 
     public static void add(ServerLevel level, BlockPos position) {
@@ -130,9 +131,7 @@ public final class ElevatorPulleyIndex {
     }
 
     public static @Nullable ElevatorPulleyBlockEntity above(ServerLevel level, BlockPos position) {
-        var state = LEVELS.get(level);
-        if (state == null) return null;
-        var column = state.get(key(position));
+        var column = find(level, position);
         if (column == null) return null;
         for (var target : column.pulleys.tailMap(position.getY(), true).values()) {
             var chunk = ChunkUtil.chunkIfLoaded(level, target);
@@ -141,9 +140,5 @@ public final class ElevatorPulleyIndex {
             if (pulley != null) return pulley;
         }
         return null;
-    }
-
-    public static void clear() {
-        LEVELS.clear();
     }
 }

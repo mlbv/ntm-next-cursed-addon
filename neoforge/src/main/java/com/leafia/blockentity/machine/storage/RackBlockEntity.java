@@ -502,6 +502,7 @@ public final class RackBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -728,5 +729,11 @@ public final class RackBlockEntity extends BlockEntity
 
     private void com$hbm$blockentity$Synced$setRemoved() {
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

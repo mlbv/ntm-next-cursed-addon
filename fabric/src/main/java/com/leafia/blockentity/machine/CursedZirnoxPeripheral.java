@@ -22,6 +22,7 @@ package com.leafia.blockentity.machine;
 
 import com.hbm.blockentity.machine.ReactorZirnoxBlockEntity;
 import com.hbm.compat.computercraft.SnapshotPeripheral;
+import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 
 public final class CursedZirnoxPeripheral extends SnapshotPeripheral<ReactorZirnoxBlockEntity> {
@@ -41,37 +42,37 @@ public final class CursedZirnoxPeripheral extends SnapshotPeripheral<ReactorZirn
     }
 
     @LuaFunction
-    public Object[] getTemp() {
+    public Object[] getTemp() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.doubleAt(0)});
     }
 
     @LuaFunction
-    public Object[] getPressure() {
+    public Object[] getPressure() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.doubleAt(1)});
     }
 
     @LuaFunction
-    public Object[] getWater() {
+    public Object[] getWater() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.intAt(2)});
     }
 
     @LuaFunction
-    public Object[] getSteam() {
+    public Object[] getSteam() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.intAt(3)});
     }
 
     @LuaFunction
-    public Object[] getCarbonDioxide() {
+    public Object[] getCarbonDioxide() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.intAt(4)});
     }
 
     @LuaFunction
-    public Object[] getControl() {
+    public Object[] getControl() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.intAt(5)});
     }
 
     @LuaFunction
-    public Object[] getInfo() {
+    public Object[] getInfo() throws LuaException {
         return read(
                 snapshot ->
                         new Object[] {
@@ -85,7 +86,7 @@ public final class CursedZirnoxPeripheral extends SnapshotPeripheral<ReactorZirn
     }
 
     @LuaFunction(mainThread = true)
-    public Object[] setControl(int percent) {
+    public Object[] setControl(int percent) throws LuaException {
         var reactor = (CursedZirnox) ((java.lang.Object) (machine()));
         reactor.cursed$rodsTarget(Math.clamp(percent, 0, 100));
         return new Object[] {reactor.cursed$rodsTarget()};

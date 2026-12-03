@@ -525,6 +525,15 @@ abstract class MixinBlockEntityReactorZirnox extends MachineBlockEntity
         }
     }
 
+    @Inject(
+            method = "appendReadout(Ljava/util/function/Consumer;)V",
+            at = @At("HEAD"),
+            cancellable = true,
+            remap = false)
+    private void cursed$probeReadout(CallbackInfo callback) {
+        if (ZirnoxMode.enabled()) callback.cancel();
+    }
+
     @Inject(method = "runRadioFunction", at = @At("HEAD"), cancellable = true, remap = false)
     private void cursed$command(String name, String[] parameters, CallbackInfo callback) {
         if (!ZirnoxMode.enabled()) return;

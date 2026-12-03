@@ -39,9 +39,8 @@ import org.jspecify.annotations.Nullable;
 public final class FabricationSpark extends LegacyMoveParticle implements VisualParticle {
     public static final ParticleRenderType GROUP =
             new ParticleRenderType("leafia:fabrication_spark", "LFS");
-    private static final double SAMPLE_INTERVAL = 20 / 3F;
-    private final Vec3[] history = new Vec3[8];
-    private int cursor, samples;
+    private static final int POINTS = 8, SAMPLES_PER_TICK = 3;
+    private final Vec3[] samples = new Vec3[POINTS - 1 + SAMPLES_PER_TICK];
     private @Nullable VisualizationManager manager;
 
     public FabricationSpark(ClientLevel level, Vec3 position, double speed) {
@@ -63,6 +62,7 @@ public final class FabricationSpark extends LegacyMoveParticle implements Visual
         zd = direction.z;
         lifetime = (int) (16 / (random.nextDouble() * .8 + .2));
         hasPhysics = true;
+        samples[0] = position;
     }
 
     @Override
@@ -83,45 +83,42 @@ public final class FabricationSpark extends LegacyMoveParticle implements Visual
             xd *= .699999988079071D;
             zd *= .699999988079071D;
         }
-        if (age >= (samples + 1) * SAMPLE_INTERVAL) {
-            double partial = (samples + 1) * SAMPLE_INTERVAL - (age - 1);
-            history[cursor] =
-                    new Vec3(
-                            xo + (x - xo) * partial,
-                            yo + (y - yo) * partial,
-                            zo + (z - zo) * partial);
-            cursor = (cursor + 1) % history.length;
-            samples++;
+        for (int sample = 1; sample <= SAMPLES_PER_TICK; sample++) {
+            double t = sample / (double) SAMPLES_PER_TICK;
+            samples[Math.floorMod((age - 1) * SAMPLES_PER_TICK + sample, samples.length)] =
+                    new Vec3(xo + (x - xo) * t, yo + (y - yo) * t, zo + (z - zo) * t);
         }
     }
 
     public List<DfcComponentSnapshot.Beam> beams(float partial, Vec3 origin) {
-        var out = new ArrayList<DfcComponentSnapshot.Beam>(7);
-        Vec3 previous = null;
-        for (int z = 0; z < history.length; z++) {
-            Vec3 current = history[Math.floorMod(cursor - z, history.length)];
-            if (previous != null && current != null) {
-                if (z == history.length - 1)
-                    previous = previous.add(current.subtract(previous).scale(partial));
-                Vec3 direction = current.subtract(previous);
-                if (z <= 1) direction = direction.scale(partial);
-                Vec3 base = previous.subtract(origin);
-                if (direction.lengthSqr() > 0)
-                    out.add(
-                            new DfcComponentSnapshot.Beam(
-                                    new Matrix4f()
-                                            .translation(
-                                                    (float) base.x, (float) base.y, (float) base.z),
-                                    direction,
-                                    DfcBeamPath.Wave.STRAIGHT,
-                                    0,
-                                    1,
-                                    0,
-                                    1,
-                                    .014F * (1 - z / (float) history.length),
-                                    0xFFEE80,
-                                    0xFFEE80));
-            }
+        double time = (age - 1 + partial) * SAMPLES_PER_TICK;
+        if (time < 0) return List.of();
+        int newest = (int) time;
+        double elapsed = time - newest;
+        var out = new ArrayList<DfcComponentSnapshot.Beam>(POINTS - 1);
+        Vec3 previous =
+                new Vec3(xo + (x - xo) * partial, yo + (y - yo) * partial, zo + (z - zo) * partial);
+        for (int point = 1; point < POINTS && newest - point + 1 >= 0; point++) {
+            Vec3 current = samples[Math.floorMod(newest - point + 1, samples.length)];
+            if (point == POINTS - 1)
+                current = current.add(previous.subtract(current).scale(elapsed));
+            Vec3 direction = current.subtract(previous);
+            Vec3 base = previous.subtract(origin);
+            if (direction.lengthSqr() > 0)
+                out.add(
+                        new DfcComponentSnapshot.Beam(
+                                new Matrix4f()
+                                        .translation(
+                                                (float) base.x, (float) base.y, (float) base.z),
+                                direction,
+                                DfcBeamPath.Wave.STRAIGHT,
+                                0,
+                                1,
+                                0,
+                                1,
+                                .014F * (1 - point / (float) POINTS),
+                                0xFFEE80,
+                                0xFFEE80));
             previous = current;
         }
         return out;

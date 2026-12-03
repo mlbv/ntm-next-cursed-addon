@@ -21,6 +21,7 @@
 package com.leafia.blockentity.machine.pwr;
 
 import com.hbm.compat.computercraft.SnapshotPeripheral;
+import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 import java.util.Map;
 
@@ -47,7 +48,7 @@ public final class PWRComputerPeripheral extends SnapshotPeripheral<PWRComputerB
 
     @LuaFunction
     @SuppressWarnings("unchecked")
-    public Object[] getControl(String name) {
+    public Object[] getControl(String name) throws LuaException {
         return read(
                 snapshot -> {
                     Double value = ((Map<String, Double>) snapshot.refAt(0)).get(name);
@@ -56,12 +57,12 @@ public final class PWRComputerPeripheral extends SnapshotPeripheral<PWRComputerB
     }
 
     @LuaFunction
-    public Object[] getMasterControl() {
+    public Object[] getMasterControl() throws LuaException {
         return read(snapshot -> new Object[] {snapshot.booleanAt(0) ? snapshot.doubleAt(1) : null});
     }
 
     @LuaFunction
-    public Object[] getFuelTemperatures() {
+    public Object[] getFuelTemperatures() throws LuaException {
         return read(
                 snapshot ->
                         new Object[] {
@@ -70,26 +71,26 @@ public final class PWRComputerPeripheral extends SnapshotPeripheral<PWRComputerB
     }
 
     @LuaFunction
-    public Object[] getTankFills() {
+    public Object[] getTankFills() throws LuaException {
         return read(
                 snapshot -> new Object[] {snapshot.intAt(5), snapshot.intAt(6), snapshot.intAt(7)});
     }
 
     @LuaFunction
-    public Object[] getTankCapacities() {
+    public Object[] getTankCapacities() throws LuaException {
         return read(
                 snapshot ->
                         new Object[] {snapshot.intAt(8), snapshot.intAt(9), snapshot.intAt(10)});
     }
 
     @LuaFunction(mainThread = true)
-    public Object[] setControl(String name, double percent) {
+    public Object[] setControl(String name, double percent) throws LuaException {
         machine().setControl(name, percent);
         return new Object[0];
     }
 
     @LuaFunction(mainThread = true)
-    public Object[] setMasterControl(double percent) {
+    public Object[] setMasterControl(double percent) throws LuaException {
         machine().setMasterControl(percent);
         return new Object[0];
     }

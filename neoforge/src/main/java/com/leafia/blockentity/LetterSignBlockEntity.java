@@ -300,6 +300,7 @@ public final class LetterSignBlockEntity extends BlockEntity implements Synced, 
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -528,5 +529,11 @@ public final class LetterSignBlockEntity extends BlockEntity implements Synced, 
     public void setRemoved() {
         super.setRemoved();
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

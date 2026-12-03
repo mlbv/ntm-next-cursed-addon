@@ -23,16 +23,12 @@ package com.leafia.blocks.machine.ams;
 import com.hbm.blocks.ModBlocks;
 import com.hbm.blocks.multiblock.CellBuckets;
 import com.hbm.items.CreativeContents;
-import com.hbm.platform.ServerEvents;
-import com.leafia.blockentity.machine.ams.AMSLinks;
 import com.leafia.blocks.CursedBlocks;
 import com.leafia.items.CursedCreativeContents;
 import com.leafia.items.machine.AMSMaterials;
 import com.leafia.items.machine.CursedBatteryPacks;
 import java.util.List;
-import java.util.function.Consumer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.MapColor;
 
@@ -44,8 +40,6 @@ public final class AMSContent {
         ModBlocks.plainCell(CellBuckets.Plain.of(5, 60, MapColor.METAL));
         CursedBatteryPacks.register();
         AMSMaterials.register();
-        final Consumer<MinecraftServer> callback = server -> AMSLinks.clear();
-        ServerEvents.STOPPING.add(callback);
         for (var block :
                 List.of(CursedBlocks.AMS_BASE, CursedBlocks.AMS_EMITTER, CursedBlocks.AMS_LIMITER))
             CursedCreativeContents.insertBefore(

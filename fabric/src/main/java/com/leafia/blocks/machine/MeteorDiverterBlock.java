@@ -91,11 +91,6 @@ public final class MeteorDiverterBlock extends Block
     }
 
     @Override
-    public void hbm$blockEntityRemoved(ServerLevel level, BlockEntity entity) {
-        MeteorDiverters.removed(level, (MeteorDiverterBlockEntity) entity);
-    }
-
-    @Override
     public void buildLookOverlay(Level level, BlockPos position, LookOverlay info) {
         if (!(level.getBlockEntity(position) instanceof MeteorDiverterBlockEntity diverter)) return;
         info.title(getName(), 0x00FFFF, 0x004040);

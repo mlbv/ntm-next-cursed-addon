@@ -25,14 +25,14 @@ import com.hbm.api.energymk2.EnergyHandler;
 import com.hbm.api.energymk2.MixedEnergyPlan;
 import com.hbm.api.energymk2.MixedEnergyQuota;
 import com.hbm.api.energymk2.PowerNetwork;
+import com.hbm.capability.Binding;
 import com.hbm.capability.ForeignBridges;
 import com.hbm.capability.MachineCaps;
 import com.hbm.capability.NtmCapabilities.CapRole;
 import com.hbm.platform.NtmEnergyFace;
 import com.leafia.capability.OwnedEnergyPort;
 import com.leafia.capability.OwnedEnergyStaging;
-import java.util.EnumMap;
-import java.util.Map;
+import java.util.ArrayList;
 import java.util.function.BiFunction;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
@@ -65,15 +65,75 @@ public final class CursedFabricEnergyFaces {
                             : null;
             return in == null && out == null
                     ? null
-                    : MachineStaging.of(storage).face(be.getBlockPos(), side, in, out);
+                    : Faces.of(be).face(storage, be.getBlockPos(), side, in, out);
         };
     }
 
-    private static final class MachineStaging
-            extends SnapshotParticipant<OwnedEnergyStaging.Saved> {
+    private static final class Faces implements Binding {
+        private final Port[] bySide = new Port[6];
+        private boolean severed;
+
+        static Faces of(BlockEntity be) {
+            var bridges = ForeignBridges.of(be);
+            var issued = bridges.bindings();
+            if (issued != null) {
+                for (int i = issued.size() - 1; i >= 0; i--) {
+                    if (issued.get(i) instanceof Faces held) return held;
+                }
+            }
+            var created = new Faces();
+            bridges.bind(created);
+            return created;
+        }
+
+        MachineFace face(
+                OwnedEnergyPort storage,
+                BlockPos pos,
+                Direction side,
+                @Nullable EnergyHandler receiver,
+                @Nullable EnergyHandler provider) {
+            Port port = bySide[side.ordinal()];
+            if (port != null
+                    && port.storage == storage
+                    && port.receiver == receiver
+                    && port.provider == provider) return port.face;
+            if (port != null) port.staging.leave(port);
+            bySide[side.ordinal()] =
+                    port =
+                            new Port(
+                                    MachineStaging.of(storage),
+                                    storage,
+                                    pos,
+                                    side,
+                                    receiver,
+                                    provider);
+            if (!severed) port.staging.join(port);
+            return port.face;
+        }
+
+        @Override
+        public void sever() {
+            severed = true;
+            for (Port port : bySide) {
+                if (port != null) port.staging.leave(port);
+            }
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            severed = false;
+            for (Port port : bySide) {
+                if (port != null) port.staging.join(port);
+            }
+        }
+    }
+
+    private static final class MachineStaging extends SnapshotParticipant<OwnedEnergyStaging.Saved>
+            implements Binding {
         private final OwnedEnergyStaging staging;
         private final BlockEntity be;
-        private final Map<Direction, MachineFace> faces = new EnumMap<>(Direction.class);
+        private final ArrayList<Port> ports = new ArrayList<>(2);
+        private boolean severed;
 
         private MachineStaging(OwnedEnergyPort storage) {
             staging = new OwnedEnergyStaging(storage);
@@ -89,21 +149,29 @@ public final class CursedFabricEnergyFaces {
             return staging;
         }
 
-        MachineFace face(
-                BlockPos pos,
-                Direction side,
-                @Nullable EnergyHandler receiver,
-                @Nullable EnergyHandler provider) {
-            MachineFace face = faces.get(side);
-            if (face == null
-                    || face.receiver != receiver
-                    || face.provider != provider
-                    || !face.pos.equals(pos)
-                    || !face.live())
-                faces.put(
-                        side,
-                        face = new MachineFace(this, pos.immutable(), side, receiver, provider));
-            return face;
+        void join(Port port) {
+            ports.add(port);
+            if (!severed) port.face.backing = port;
+        }
+
+        void leave(Port port) {
+            ports.remove(port);
+            port.face.backing = EnergyStorage.EMPTY;
+        }
+
+        @Override
+        public void sever() {
+            severed = true;
+            for (int i = 0; i < ports.size(); i++) ports.get(i).face.backing = EnergyStorage.EMPTY;
+        }
+
+        @Override
+        public void rearm(BlockEntity owner) {
+            severed = false;
+            for (int i = 0; i < ports.size(); i++) {
+                Port port = ports.get(i);
+                port.face.backing = port;
+            }
         }
 
         private int slot(
@@ -183,29 +251,30 @@ public final class CursedFabricEnergyFaces {
         }
     }
 
-    private record MachineFace(
-            MachineStaging staging,
-            BlockPos pos,
-            Direction side,
-            @Nullable EnergyHandler receiver,
-            @Nullable EnergyHandler provider,
-            @Nullable OwnedEnergyPort receiverPort,
-            @Nullable OwnedEnergyPort providerPort)
-            implements EnergyStorage, NtmEnergyFace {
-        MachineFace(
+    private static final class Port implements EnergyStorage {
+        final MachineFace face = new MachineFace();
+        final MachineStaging staging;
+        final OwnedEnergyPort storage;
+        final @Nullable EnergyHandler receiver, provider;
+        private final @Nullable OwnedEnergyPort receiverPort, providerPort;
+        private final BlockPos pos;
+        private final Direction side;
+
+        Port(
                 MachineStaging staging,
+                OwnedEnergyPort storage,
                 BlockPos pos,
                 Direction side,
                 @Nullable EnergyHandler receiver,
                 @Nullable EnergyHandler provider) {
-            this(
-                    staging,
-                    pos,
-                    side,
-                    receiver,
-                    provider,
-                    OwnedEnergyStaging.portOf(receiver),
-                    OwnedEnergyStaging.portOf(provider));
+            this.staging = staging;
+            this.storage = storage;
+            this.pos = pos;
+            this.side = side;
+            this.receiver = receiver;
+            this.provider = provider;
+            receiverPort = OwnedEnergyStaging.portOf(receiver);
+            providerPort = OwnedEnergyStaging.portOf(provider);
         }
 
         boolean live() {
@@ -243,6 +312,40 @@ public final class CursedFabricEnergyFaces {
         @Override
         public long getCapacity() {
             return live() ? staging.staging.capacityFe() : 0;
+        }
+    }
+
+    private static final class MachineFace implements EnergyStorage, NtmEnergyFace {
+        private EnergyStorage backing = EnergyStorage.EMPTY;
+
+        @Override
+        public boolean supportsInsertion() {
+            return backing.supportsInsertion();
+        }
+
+        @Override
+        public boolean supportsExtraction() {
+            return backing.supportsExtraction();
+        }
+
+        @Override
+        public long insert(long maxAmount, TransactionContext transaction) {
+            return backing.insert(maxAmount, transaction);
+        }
+
+        @Override
+        public long extract(long maxAmount, TransactionContext transaction) {
+            return backing.extract(maxAmount, transaction);
+        }
+
+        @Override
+        public long getAmount() {
+            return backing.getAmount();
+        }
+
+        @Override
+        public long getCapacity() {
+            return backing.getCapacity();
         }
     }
 }

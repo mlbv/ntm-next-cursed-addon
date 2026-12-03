@@ -148,11 +148,9 @@ public final class DigammaPostEffects {
 
     public static void renderDose(RenderTarget main) {
         var client = Minecraft.getInstance();
-        float dose = DigammaClientEffects.dose();
-        if (client.level == null
-                || client.player == null
-                || dose == 0
-                || HbmConfig.STORE.get(DfcContentConfig.SHADERS_DISABLED)) return;
+        if (client.level == null || client.player == null) return;
+        float dose = DigammaClientEffects.dose(client.level);
+        if (dose == 0 || HbmConfig.STORE.get(DfcContentConfig.SHADERS_DISABLED)) return;
         if (swap == null || swap.width != main.width || swap.height != main.height) {
             if (swap != null) swap.destroyBuffers();
             swap =

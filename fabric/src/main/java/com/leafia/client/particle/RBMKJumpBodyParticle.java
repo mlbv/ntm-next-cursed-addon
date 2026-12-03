@@ -21,6 +21,8 @@
 package com.leafia.client.particle;
 
 import com.hbm.blockentity.machine.rbmk.RBMKBaseBlockEntity;
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import com.hbm.client.particle.VisualParticle;
 import com.hbm.util.GameTime;
 import com.leafia.client.RBMKJumpEffects;
@@ -30,16 +32,16 @@ import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.Arrays;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public final class RBMKJumpBodyParticle extends Particle implements VisualParticle {
+public final class RBMKJumpBodyParticle extends Particle implements VisualParticle, Binding {
     public static final ParticleRenderType GROUP =
             new ParticleRenderType("leafia:rbmk_jump_body", "LRB");
 
@@ -77,6 +79,7 @@ public final class RBMKJumpBodyParticle extends Particle implements VisualPartic
         current = previous = rawHeight();
         hasPhysics = false;
         rebuild();
+        ForeignBridges.of(owner).bind(this);
     }
 
     public Geometry geometry() {
@@ -108,12 +111,6 @@ public final class RBMKJumpBodyParticle extends Particle implements VisualPartic
 
     @Override
     public void tick() {
-        if (owner.isRemoved()
-                || level.getBlockEntity(core) != owner
-                || Minecraft.getInstance().level != level) {
-            remove();
-            return;
-        }
         long now = GameTime.ticks();
         if (now == sampled) return;
         sampled = now;
@@ -128,7 +125,16 @@ public final class RBMKJumpBodyParticle extends Particle implements VisualPartic
         super.remove();
         removeVisual();
         RBMKJumpEffects.retire(this);
+        ForeignBridges.of(owner).unbind(this);
     }
+
+    @Override
+    public void sever() {
+        remove();
+    }
+
+    @Override
+    public void rearm(BlockEntity be) {}
 
     @Override
     public ParticleRenderType getGroup() {

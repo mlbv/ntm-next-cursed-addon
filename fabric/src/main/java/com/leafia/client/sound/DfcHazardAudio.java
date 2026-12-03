@@ -99,10 +99,6 @@ public final class DfcHazardAudio implements SoundHandle {
 
         @Override
         public void tick() {
-            if (owner.isRemoved() || owner.getLevel() != Minecraft.getInstance().level) {
-                stop();
-                return;
-            }
             var player = Minecraft.getInstance().player;
             if (player == null) return;
             double distance = Math.sqrt(player.distanceToSqr(x, y, z));

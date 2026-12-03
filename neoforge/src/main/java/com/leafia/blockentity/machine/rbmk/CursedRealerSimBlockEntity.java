@@ -21,12 +21,9 @@
 package com.leafia.blockentity.machine.rbmk;
 
 import com.hbm.blockentity.machine.rbmk.RBMKRodReaSimBlockEntity;
-import com.hbm.handler.neutron.NeutronHandler;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.CursedBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,13 +35,9 @@ public final class CursedRealerSimBlockEntity extends RBMKRodReaSimBlockEntity {
     @Override
     public void spreadFlux(double flux, double ratio) {
         if (flux == 0) return;
-        if (isRemoved() || ChunkUtil.blockEntityIfLoaded(level, worldPosition) != this) return;
-        var server = (ServerLevel) level;
         for (int i = 0, count = CursedRBMKData.streamCount(); i < count; i++) {
             float angle = (float) (Math.PI * 2D * level.getRandom().nextDouble());
-            NeutronHandler.enqueue(
-                    server,
-                    new RealerSimRay(this, new Vec3(1, 0, 0).yRot(angle), flux * .75D, ratio));
+            queue(new RealerSimRay(this, new Vec3(1, 0, 0).yRot(angle), flux * .75D, ratio));
         }
     }
 

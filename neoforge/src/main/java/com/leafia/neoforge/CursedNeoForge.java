@@ -45,7 +45,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod(Cursed.MOD_ID)
@@ -74,11 +73,6 @@ public final class CursedNeoForge {
                         ControlEventSystem.tick(level);
                         PWRDebrisCollapses.tick(level);
                     }
-                });
-        NeoForge.EVENT_BUS.addListener(
-                (LevelEvent.Unload event) -> {
-                    if (event.getLevel() instanceof ServerLevel level)
-                        ControlEventSystem.worldUnload(level);
                 });
         NeoForge.EVENT_BUS.addListener(
                 EventPriority.LOWEST,

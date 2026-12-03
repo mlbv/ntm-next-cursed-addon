@@ -30,7 +30,6 @@ import com.leafia.packet.SeismicSyncPayload;
 import com.leafia.saveddata.SeismicWorldData;
 import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet;
 import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -43,8 +42,6 @@ import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.Nullable;
 
 public final class SeismicWorldState {
-    private static final IdentityHashMap<ServerLevel, LongLinkedOpenHashSet> QUEUED =
-            new IdentityHashMap<>();
     private static final Map<UUID, Snapshot> SENT = new HashMap<>();
 
     private record Snapshot(Identifier dimension, float seismic, boolean automatic) {}
@@ -63,12 +60,7 @@ public final class SeismicWorldState {
         ServerEvents.LEVEL_CHANGE.add(callback3);
         final Consumer<ServerPlayer> callback4 = player -> SENT.remove(player.getUUID());
         ServerEvents.DISCONNECT.add(callback4);
-        final Consumer<MinecraftServer> callback5 =
-                server -> {
-                    QUEUED.clear();
-                    SENT.clear();
-                    StructuralIntegrity.clear();
-                };
+        final Consumer<MinecraftServer> callback5 = server -> SENT.clear();
         ServerEvents.STOPPING.add(callback5);
         final Consumer<MinecraftServer> callback6 = SeismicWorldState::sync;
         ServerEvents.TICK_POST.add(callback6);
@@ -76,12 +68,15 @@ public final class SeismicWorldState {
 
     public static void beforeImpactTick(MinecraftServer server) {
         if (!ImpactWorldHandler.simulationTick(server)) return;
-        StructuralIntegrity.beginTick();
-        var pending = new IdentityHashMap<>(QUEUED);
-        QUEUED.clear();
-        for (var entry : pending.entrySet())
-            for (long packed : entry.getValue())
-                StructuralIntegrity.handleBlock(entry.getKey(), BlockPos.of(packed));
+        StructuralIntegrity.beginTick(server);
+        for (var level : server.getAllLevels()) {
+            LongLinkedOpenHashSet queued =
+                    ((com.leafia.extprop.CursedLevelState) (level)).leafia$seismicQueue();
+            if (queued.isEmpty()) continue;
+            long[] pending = queued.toLongArray();
+            queued.clear();
+            for (long packed : pending) StructuralIntegrity.handleBlock(level, BlockPos.of(packed));
+        }
         for (var level : server.getAllLevels()) {
             var impact = TomSaveData.getExisting(level);
             var seismic = SeismicWorldData.existing(level);
@@ -93,7 +88,7 @@ public final class SeismicWorldState {
     }
 
     private static void queue(ServerLevel level, BlockPos pos) {
-        QUEUED.computeIfAbsent(level, key -> new LongLinkedOpenHashSet()).add(pos.asLong());
+        ((com.leafia.extprop.CursedLevelState) (level)).leafia$seismicQueue().add(pos.asLong());
     }
 
     public static void placed(ServerLevel level, BlockPos pos) {

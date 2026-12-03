@@ -20,10 +20,9 @@
 
 package com.leafia.mixin;
 
-import com.leafia.client.CursedCraterAuraClient;
-import com.leafia.client.RBMKJumpEffects;
 import com.leafia.client.render.DfcTextureGlitch;
 import com.leafia.client.render.NullApparitions;
+import com.leafia.client.render.RBMKJumpBlockMeshes;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.textures.GpuTextureView;
@@ -40,13 +39,6 @@ public abstract class MixinMinecraft {
     @Inject(method = "tick", at = @At("TAIL"))
     private void leafia$tick(CallbackInfo ci) {
         NullApparitions.tick();
-    }
-
-    @Inject(
-            method = "updateLevelInEngines(Lnet/minecraft/client/multiplayer/ClientLevel;Z)V",
-            at = @At("HEAD"))
-    private void leafia$clearWorld(CallbackInfo ci) {
-        NullApparitions.clear();
     }
 
     @WrapOperation(
@@ -75,19 +67,12 @@ public abstract class MixinMinecraft {
 
     @Inject(method = "setLevel", at = @At("HEAD"))
     private void cursed$retireWorld(CallbackInfo callback) {
-        RBMKJumpEffects.clear();
+        RBMKJumpBlockMeshes.clear();
     }
 
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At("HEAD"))
     private void cursed$disconnect(CallbackInfo callback) {
-        RBMKJumpEffects.clear();
-    }
-
-    @Inject(
-            method = "updateLevelInEngines(Lnet/minecraft/client/multiplayer/ClientLevel;Z)V",
-            at = @At("HEAD"))
-    private void leafia$clear(CallbackInfo callback) {
-        CursedCraterAuraClient.clear();
+        RBMKJumpBlockMeshes.clear();
     }
 
     @ModifyArg(

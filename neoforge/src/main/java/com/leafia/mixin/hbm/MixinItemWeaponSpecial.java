@@ -36,19 +36,21 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(value = WeaponSpecialItem.class, remap = false)
 public abstract class MixinItemWeaponSpecial {
     @WrapOperation(
-            method = "useOn",
+            method = {"launch", "cleave"},
             at =
                     @At(
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/server/level/ServerLevel;destroyBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean leafia$brokenPanel(
+    private static boolean leafia$brokenPanel(
             ServerLevel level,
             BlockPos position,
             boolean drops,
             Operation<Boolean> original,
             @Local(argsOnly = true) UseOnContext context) {
-        boolean panel = level.getBlockState(position).getBlock() instanceof ControlPanelBlock;
+        boolean panel =
+                position.equals(context.getClickedPos())
+                        && level.getBlockState(position).getBlock() instanceof ControlPanelBlock;
         boolean removed = original.call(level, position, drops);
         if (removed && panel && context.getPlayer() instanceof ServerPlayer player)
             DigammaEffectPayload.brokenPanel(player);

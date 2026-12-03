@@ -24,32 +24,23 @@ import com.hbm.platform.ServerEvents;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.generic.FluorescentLightBlock;
 import com.leafia.blocks.generic.LightEmitterBlock;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 public final class FluorescentLightColumns {
-    private static final Map<ServerLevel, Long2ObjectOpenHashMap<LongOpenHashSet>> COLUMNS =
-            new WeakHashMap<>();
-
     private FluorescentLightColumns() {}
 
     public static void init() {
-        final Consumer<MinecraftServer> callback = server -> COLUMNS.clear();
-        ServerEvents.STOPPING.add(callback);
-        final BiConsumer<ServerLevel, LevelChunk> callback2 =
+        final BiConsumer<ServerLevel, LevelChunk> callback =
                 (level, chunk) -> {
-                    var columns = COLUMNS.get(level);
-                    if (columns == null) return;
+                    var columns =
+                            ((com.leafia.extprop.CursedLevelState) (level)).leafia$lightColumns();
+                    if (columns.isEmpty()) return;
                     var fixtures = new LongOpenHashSet();
                     int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
                     for (int x = x0; x < x0 + 16; x++)
@@ -59,11 +50,11 @@ public final class FluorescentLightColumns {
                         }
                     fixtures.forEach((long owner) -> refresh(level, BlockPos.of(owner)));
                 };
-        ServerEvents.CHUNK_LOAD.add(callback2);
+        ServerEvents.CHUNK_LOAD.add(callback);
     }
 
     public static void attach(ServerLevel level, BlockPos core, BlockState state) {
-        var columns = COLUMNS.computeIfAbsent(level, ignored -> new Long2ObjectOpenHashMap<>());
+        var columns = ((com.leafia.extprop.CursedLevelState) (level)).leafia$lightColumns();
         Direction sideways = state.getValue(FluorescentLightBlock.FACING).getClockWise();
         for (int offset = -1; offset <= 1; offset++) {
             var cell = core.relative(sideways, offset);
@@ -75,8 +66,7 @@ public final class FluorescentLightColumns {
     }
 
     public static void detach(ServerLevel level, BlockPos core, BlockState state) {
-        var columns = COLUMNS.get(level);
-        if (columns == null) return;
+        var columns = ((com.leafia.extprop.CursedLevelState) (level)).leafia$lightColumns();
         Direction sideways = state.getValue(FluorescentLightBlock.FACING).getClockWise();
         for (int offset = -1; offset <= 1; offset++) {
             var cell = core.relative(sideways, offset);
@@ -85,12 +75,10 @@ public final class FluorescentLightColumns {
             owners.remove(core.asLong());
             if (owners.isEmpty()) columns.remove(key);
         }
-        if (columns.isEmpty()) COLUMNS.remove(level);
     }
 
     public static void changed(ServerLevel level, BlockPos pos) {
-        var columns = COLUMNS.get(level);
-        if (columns == null) return;
+        var columns = ((com.leafia.extprop.CursedLevelState) (level)).leafia$lightColumns();
         var owners = columns.get(BlockPos.asLong(pos.getX(), 0, pos.getZ()));
         if (owners == null) return;
         owners.forEach(

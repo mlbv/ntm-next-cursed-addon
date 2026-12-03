@@ -26,33 +26,33 @@ import com.leafia.control.Control;
 import com.leafia.control.ControlPanel;
 import com.leafia.control.PanelGeometry;
 import com.leafia.control.controls.RBMKDisplay;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4d;
 
 public final class InstrumentFrames {
-    private static final Map<ControlPanelBlockEntity, Scene> CACHE = new WeakHashMap<>();
+    private static int generation;
 
     private InstrumentFrames() {}
 
     public static InstrumentCanvas.Frame current(ControlPanelBlockEntity entity) {
         var panel = entity.panel();
         var state = entity.getBlockState();
-        var scene = CACHE.get(entity);
-        if (scene == null || scene.panel.get() != panel || scene.state != state) {
+        var scene = (Scene) entity.instrumentScene;
+        if (scene == null
+                || scene.panel != panel
+                || scene.state != state
+                || scene.generation != generation) {
             scene = new Scene(panel, state);
-            CACHE.put(entity, scene);
+            entity.instrumentScene = scene;
         }
         return scene.update(panel, entity.clientRevision(), GameTime.ticks());
     }
 
     public static void clear() {
-        CACHE.clear();
+        generation++;
     }
 
     public static InstrumentCanvas.Frame capture(
@@ -84,7 +84,8 @@ public final class InstrumentFrames {
     }
 
     private static final class Scene {
-        final WeakReference<ControlPanel> panel;
+        final ControlPanel panel;
+        final int generation = InstrumentFrames.generation;
         final BlockState state;
         final Matrix4d transform;
         final AABB fixedBounds;
@@ -95,7 +96,7 @@ public final class InstrumentFrames {
         InstrumentCanvas.Frame frame;
 
         Scene(ControlPanel panel, BlockState state) {
-            this.panel = new WeakReference<>(panel);
+            this.panel = panel;
             this.state = state;
             transform = PanelGeometry.instruments(panel, state);
             fixedBounds = capture(panel, state, true).bounds();

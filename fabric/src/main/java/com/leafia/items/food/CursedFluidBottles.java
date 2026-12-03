@@ -38,8 +38,6 @@ import com.hbm.sound.ModSounds;
 import com.hbm.util.ContaminationUtil;
 import com.leafia.Cursed;
 import com.leafia.items.CursedCreativeContents;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.registries.Registries;
@@ -52,6 +50,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluid;
@@ -61,16 +60,6 @@ public final class CursedFluidBottles {
     public static final ResourceKey<DamageType> DRINK_CRYO = key("drink_cryo");
     public static final ResourceKey<DamageType> DRINK_ACID = key("drink_acid");
     public static final ResourceKey<DamageType> POISON = key("poison");
-    private static final List<Retching> RETCHING = new ArrayList<>();
-
-    private static final class Retching {
-        final LivingEntity entity;
-        int bursts = 10;
-
-        Retching(LivingEntity entity) {
-            this.entity = entity;
-        }
-    }
 
     private CursedFluidBottles() {}
 
@@ -89,18 +78,38 @@ public final class CursedFluidBottles {
                 });
         final Consumer<MinecraftServer> callback = CursedFluidBottles::tick;
         ServerEvents.TICK_PRE.add(callback);
-        final Consumer<MinecraftServer> callback2 = server -> RETCHING.clear();
-        ServerEvents.STOPPING.add(callback2);
     }
 
     public static void tick(MinecraftServer server) {
         if (!server.tickRateManager().runsNormally()) return;
-        RETCHING.removeIf(
-                retching -> {
-                    ParticleCreators.vomit(
-                            retching.entity.level(), retching.entity, VomitMode.NORMAL, 15);
-                    return --retching.bursts == 0;
-                });
+        for (ServerLevel level : server.getAllLevels()) {
+            var retching = ((com.leafia.extprop.CursedLevelState) (level)).leafia$retching();
+            for (var iterator = retching.iterator(); iterator.hasNext(); ) {
+                LivingEntity entity = iterator.next();
+                var bursts = ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$retches();
+                for (int i = bursts.size() - 1; i >= 0; i--) {
+                    ParticleCreators.vomit(level, entity, VomitMode.NORMAL, 15);
+                    int left = bursts.getInt(i) - 1;
+                    if (left == 0) bursts.removeInt(i);
+                    else bursts.set(i, left);
+                }
+                if (bursts.isEmpty()) iterator.remove();
+            }
+        }
+    }
+
+    public static void left(LivingEntity entity, Entity.RemovalReason reason) {
+        var bursts = ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$retches();
+        if (bursts.isEmpty()) return;
+        ((com.leafia.extprop.CursedLevelState) (((ServerLevel) entity.level())))
+                .leafia$retching()
+                .remove(entity);
+        if (reason != Entity.RemovalReason.CHANGED_DIMENSION) bursts.clear();
+    }
+
+    public static void arrived(ServerLevel level, LivingEntity entity) {
+        if (!((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$retches().isEmpty())
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$retching().add(entity);
     }
 
     public static void drink(ServerLevel level, LivingEntity entity, Fluid fluid) {
@@ -171,7 +180,8 @@ public final class CursedFluidBottles {
         boolean fatal = entity.getHealth() <= damage / 1.5;
         if (damage >= 12.5 && !fatal) {
             damage /= 1.5F;
-            RETCHING.add(new Retching(entity));
+            ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$retches().add(10);
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$retching().add(entity);
             level.playSound(
                     null,
                     Mth.floor(entity.getX()),

@@ -32,4 +32,28 @@ public interface DfcTarget {
     @Nullable DfcChamberBlockEntity dfc$lastCore();
 
     void dfc$lastCore(@Nullable DfcChamberBlockEntity core);
+
+    CoreSample dfc$coreSample();
+
+    void dfc$coreSample(CoreSample sample);
+
+    record CoreSample(
+            double range,
+            int absorbers,
+            double expelledPerTick,
+            boolean detonation,
+            int detonationTicks) {
+        public static final CoreSample NONE = new CoreSample(0, 0, 0, false, 0);
+
+        public static CoreSample of(BlockPos origin, @Nullable DfcChamberBlockEntity core) {
+            if (core == null) return NONE;
+            var producer = (DfcCore) ((java.lang.Object) (core));
+            return new CoreSample(
+                    Math.sqrt(origin.distSqr(core.getBlockPos())),
+                    producer.dfc$absorberCount(),
+                    producer.dfc$expelledPerTick(),
+                    producer.dfc$detonation(),
+                    producer.dfc$detonationTicks());
+        }
+    }
 }

@@ -22,7 +22,6 @@ package com.leafia.inventory.container;
 
 import com.hbm.blockentity.machine.storage.CrateBlockEntity;
 import com.hbm.inventory.container.BlockEntityMenu;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.storage.CrateLabels;
 import net.minecraft.core.Direction;
 import net.minecraft.world.SimpleContainer;
@@ -65,11 +64,9 @@ public final class CrateLabelMenu extends BlockEntityMenu<CrateBlockEntity> {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         CrateBlockEntity crate = blockEntity();
-        return !crate.isRemoved()
-                && crate.getLevel() == player.level()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), crate.getBlockPos()) == crate
+        return crate.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(crate.getBlockPos())) <= 64;
     }
 

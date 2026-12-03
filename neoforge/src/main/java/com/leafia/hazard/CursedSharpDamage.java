@@ -23,19 +23,17 @@ package com.leafia.hazard;
 import com.hbm.hazard.HazardEntry;
 import com.hbm.hazard.HazardSystem;
 import com.hbm.lib.ModifiedDamageSource;
-import com.hbm.platform.ServerEvents;
 import com.leafia.hazard.type.CursedSharpHazard;
 import com.leafia.lib.CursedHazardDamageTypes;
 import com.leafia.particle.CursedParticleEmitters;
 import com.leafia.sound.CursedSounds;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -43,17 +41,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
 public final class CursedSharpDamage {
-    private record Hit(LivingEntity target, float damage) {}
-
-    private static final ArrayDeque<Hit> HITS = new ArrayDeque<>();
-
     private CursedSharpDamage() {}
-
-    public static void register() {
-        final Consumer<MinecraftServer> callback =
-                server -> HITS.removeIf(hit -> hit.target.level().getServer() == server);
-        ServerEvents.STOPPING.add(callback);
-    }
 
     public static void attack(LivingEntity target, DamageSource source, float damage) {
         if (source.getDirectEntity() instanceof LivingEntity attacker)
@@ -93,46 +81,65 @@ public final class CursedSharpDamage {
 
     public static void queue(LivingEntity target, float baseDamage, List<ItemStack> stacks) {
         float damage = additionalDamage(baseDamage, stacks);
-        if (damage > 0 && target.level() instanceof ServerLevel) HITS.add(new Hit(target, damage));
+        if (damage > 0 && target.level() instanceof ServerLevel level) {
+            ((com.leafia.hazard.CursedDeferredHazards) (target)).cursed$sharpHits().add(damage);
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$sharpTargets().add(target);
+        }
+    }
+
+    public static void left(LivingEntity entity, Entity.RemovalReason reason) {
+        var hits = ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$sharpHits();
+        if (hits.isEmpty()) return;
+        ((com.leafia.extprop.CursedLevelState) (((ServerLevel) entity.level())))
+                .leafia$sharpTargets()
+                .remove(entity);
+        if (reason != Entity.RemovalReason.CHANGED_DIMENSION) hits.clear();
+    }
+
+    public static void arrived(ServerLevel level, LivingEntity entity) {
+        if (!((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$sharpHits().isEmpty())
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$sharpTargets().add(entity);
     }
 
     public static void tick(MinecraftServer server) {
-        int count = HITS.size();
-        for (int i = 0; i < count; i++) {
-            Hit hit = HITS.poll();
-            if (hit == null) break;
-            if (!(hit.target.level() instanceof ServerLevel level) || level.getServer() != server) {
-                HITS.add(hit);
-                continue;
+        for (ServerLevel level : server.getAllLevels()) {
+            var targets = ((com.leafia.extprop.CursedLevelState) (level)).leafia$sharpTargets();
+            if (targets.isEmpty()) continue;
+            for (LivingEntity entity : targets.toArray(LivingEntity[]::new)) {
+                if (!targets.remove(entity)) continue;
+                if (level.tickRateManager().isEntityFrozen(entity)) {
+                    targets.add(entity);
+                    continue;
+                }
+                var hits = ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$sharpHits();
+                for (int due = hits.size(); due > 0 && !hits.isEmpty(); due--) {
+                    float damage = hits.removeFloat(0);
+                    if (!entity.hurtServer(
+                            level,
+                            ModifiedDamageSource.bypassingCooldown(
+                                    CursedHazardDamageTypes.pointed(level)),
+                            damage)) continue;
+                    level.playSound(
+                            null,
+                            entity.blockPosition(),
+                            CursedSounds.BLOOD_SPLAT.get(),
+                            SoundSource.MASTER,
+                            0.25F,
+                            level.getRandom().nextFloat() * 0.2F + 0.9F);
+                    level.playSound(
+                            null,
+                            entity.blockPosition(),
+                            CursedSounds.POINTED.get(),
+                            SoundSource.MASTER,
+                            0.25F,
+                            level.getRandom().nextFloat() * 0.2F + 0.9F);
+                    CursedParticleEmitters.sweat(
+                            level,
+                            entity,
+                            Blocks.REDSTONE_BLOCK.defaultBlockState(),
+                            level.getRandom().nextInt(4) + 2);
+                }
             }
-            if (level.tickRateManager().isEntityFrozen(hit.target)) {
-                HITS.add(hit);
-                continue;
-            }
-            LivingEntity entity = hit.target;
-            if (!entity.hurtServer(
-                    level,
-                    ModifiedDamageSource.bypassingCooldown(CursedHazardDamageTypes.pointed(level)),
-                    hit.damage)) continue;
-            level.playSound(
-                    null,
-                    entity.blockPosition(),
-                    CursedSounds.BLOOD_SPLAT.get(),
-                    SoundSource.MASTER,
-                    0.25F,
-                    level.getRandom().nextFloat() * 0.2F + 0.9F);
-            level.playSound(
-                    null,
-                    entity.blockPosition(),
-                    CursedSounds.POINTED.get(),
-                    SoundSource.MASTER,
-                    0.25F,
-                    level.getRandom().nextFloat() * 0.2F + 0.9F);
-            CursedParticleEmitters.sweat(
-                    level,
-                    entity,
-                    Blocks.REDSTONE_BLOCK.defaultBlockState(),
-                    level.getRandom().nextInt(4) + 2);
         }
     }
 }

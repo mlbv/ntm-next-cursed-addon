@@ -25,6 +25,7 @@ import com.hbm.util.GameTime;
 import com.leafia.blockentity.machine.dfc.CorePulserBlockEntity;
 import com.leafia.blockentity.machine.dfc.DfcCore;
 import com.leafia.blockentity.machine.dfc.DfcFrame;
+import com.leafia.client.CursedClientLevel;
 import com.leafia.client.DfcCloudEffects;
 import com.leafia.client.particle.DfcMeshParticle;
 import com.leafia.client.particle.DfcQuadParticle;
@@ -59,10 +60,14 @@ public final class DfcClientEffects {
         }
     }
 
+    public static final class LevelState {
+        long lastTick = Long.MIN_VALUE;
+        final HeldCore texture = new HeldCore(), camera = new HeldCore();
+        float randomU, randomV;
+    }
+
     private static final List<Vacuum> VACUUMS = new ArrayList<>();
     private static int flashTicks;
-    private static ClientLevel tickingLevel;
-    private static long lastTick = Long.MIN_VALUE;
 
     private DfcClientEffects() {}
 
@@ -75,11 +80,13 @@ public final class DfcClientEffects {
     public static void clear() {
         VACUUMS.clear();
         flashTicks = 0;
-        tickingLevel = null;
-        lastTick = Long.MIN_VALUE;
         DfcCameraEffects.clear();
         DfcPostEffects.close();
-        DfcTextureGlitch.clear();
+        DfcTextureGlitch.close();
+    }
+
+    static LevelState state(ClientLevel level) {
+        return CursedClientLevel.of(level).leafia$dfc();
     }
 
     public static void accept(DfcEffectsPayload p) {
@@ -225,17 +232,15 @@ public final class DfcClientEffects {
 
     public static void tick() {
         var client = Minecraft.getInstance();
-        if (client.level != tickingLevel) {
-            tickingLevel = client.level;
-            lastTick = Long.MIN_VALUE;
-        }
-        if (client.level == null || client.player == null || client.isPaused()) return;
+        var level = client.level;
+        if (level == null || client.player == null || client.isPaused()) return;
+        var state = state(level);
         long tick = GameTime.ticks();
-        if (tick == lastTick) return;
-        lastTick = tick;
+        if (tick == state.lastTick) return;
+        state.lastTick = tick;
         if (flashTicks > 0) flashTicks--;
-        DfcCameraEffects.tick();
-        DfcTextureGlitch.tick();
+        DfcCameraEffects.tick(state);
+        DfcTextureGlitch.tick(state);
         for (var it = VACUUMS.iterator(); it.hasNext(); ) {
             var vacuum = it.next();
             var player = client.player;
@@ -253,7 +258,7 @@ public final class DfcClientEffects {
                                                                         (distance - vacuum.start)
                                                                                 / (vacuum.end
                                                                                         - vacuum.start)))));
-            var random = client.level.getRandom();
+            var random = level.getRandom();
             for (int p = -random.nextInt(4) * 2; p <= 10; p++) {
                 Vec3 direction =
                         Vec3.directionFromRotation(
@@ -265,7 +270,7 @@ public final class DfcClientEffects {
                                                         * .6);
                 add(
                         DfcQuadParticle.vacuum(
-                                client.level,
+                                level,
                                 vacuum.position.add(direction),
                                 random.nextFloat() * 2 + 2,
                                 random.nextFloat() * .1F + .1F,

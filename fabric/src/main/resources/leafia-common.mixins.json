@@ -80,7 +80,6 @@
     "hbm.MixinBlockGasRadonDense",
     "hbm.MixinBlockLandmine",
     "hbm.MixinBlockLandmineAP",
-    "hbm.MixinBlockMultiblockCore",
     "hbm.MixinBlockSellafieldSlaked",
     "hbm.MixinBlockSpeedy",
     "hbm.MixinBossSpawnHandler",

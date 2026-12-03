@@ -22,23 +22,10 @@ package com.leafia.client;
 
 import com.leafia.packet.CraterAuraPayload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
-import org.jspecify.annotations.Nullable;
 
 public final class CursedCraterAuraClient {
-    private static @Nullable ClientLevel owner;
-    private static @Nullable LocalPlayer viewer;
-    private static boolean allowed;
-
     private CursedCraterAuraClient() {}
-
-    public static void clear() {
-        owner = null;
-        viewer = null;
-        allowed = false;
-    }
 
     public static void receive(CraterAuraPayload payload) {
         var client = Minecraft.getInstance();
@@ -46,13 +33,11 @@ public final class CursedCraterAuraClient {
         if (level == null
                 || client.player == null
                 || !level.dimension().identifier().equals(payload.dimension)) return;
-        owner = level;
-        viewer = client.player;
-        allowed = payload.allowed;
+        ((com.leafia.client.CraterAuraViewer) (client.player)).leafia$craterAura(payload.allowed);
     }
 
     public static boolean allowed(Player player) {
-        var client = Minecraft.getInstance();
-        return allowed && owner == client.level && viewer == client.player && player == viewer;
+        return player == Minecraft.getInstance().player
+                && ((CraterAuraViewer) player).leafia$craterAura();
     }
 }

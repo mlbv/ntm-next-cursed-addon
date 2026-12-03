@@ -81,7 +81,6 @@ public abstract class MixinFluidTankNTM {
             at = @At("TAIL"))
     private void leafia$refreshDeclaredType(CallbackInfo callback) {
         if (owner instanceof AmatTankBridge bridge
-                && !owner.isRemoved()
                 && owner.getLevel() instanceof ServerLevel server)
             bridge.refreshChargedBridge(server);
     }

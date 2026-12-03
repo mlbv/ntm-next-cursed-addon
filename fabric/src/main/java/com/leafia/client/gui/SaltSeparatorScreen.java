@@ -157,9 +157,7 @@ public final class SaltSeparatorScreen extends InfoContainerScreen<SaltSeparator
                                 .withStyle(ChatFormatting.YELLOW),
                         mouseX,
                         mouseY);
-            else
-                GUIElements.drawHoveringTextRecipe(
-                        graphics, font, recipe.print(), mouseX, mouseY, width, height);
+            else GUIElements.headedTooltip(graphics, font, recipe.print(), mouseX, mouseY);
         }
     }
 

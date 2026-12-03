@@ -213,15 +213,10 @@ public final class PWRTerminalBlockEntity extends PWRFluidBlockEntity implements
     public boolean matches(Session session) {
         if (layoutVersion != session.layoutVersion
                 || !session.choice.owner.ownsStorage(session.choice.payload)
-                || session.choice.owner.isRemoved()
-                || loaded((ServerLevel) level, session.choice.owner.getBlockPos())
-                        != session.choice.owner
                 || session.view.formed() != (gathered() == session.choice.payload)
                 || getBlockState().getValue(PWRTerminalBlock.FACING) != session.view.facing())
             return false;
-        for (var fuel : session.fuelOwners)
-            if (loaded((ServerLevel) level, fuel.getBlockPos()) != fuel || !fuel.active())
-                return false;
+        for (var fuel : session.fuelOwners) if (!fuel.active()) return false;
         return true;
     }
 

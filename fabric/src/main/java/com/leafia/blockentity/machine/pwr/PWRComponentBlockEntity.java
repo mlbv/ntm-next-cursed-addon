@@ -293,7 +293,7 @@ public abstract class PWRComponentBlockEntity extends BlockEntity
                 || !chunk.getFullStatus().isOrAfter(FullChunkStatus.FULL)
                 || (index != null && !index.readable(chunk.getPos()))) return null;
         var entity = chunk.getBlockEntity(position);
-        return entity instanceof PWRComponentBlockEntity part && !part.isRemoved() ? part : null;
+        return entity instanceof PWRComponentBlockEntity part ? part : null;
     }
 
     public @Nullable PWRStorage gathered() {
@@ -657,6 +657,7 @@ public abstract class PWRComponentBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -885,5 +886,11 @@ public abstract class PWRComponentBlockEntity extends BlockEntity
     public void setRemoved() {
         super.setRemoved();
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

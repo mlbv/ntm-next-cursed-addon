@@ -40,14 +40,14 @@ public final class ElevatorShaftBlock extends HorizontalDirectionalBlock
         implements SectionGeometryProvider {
     public static final MapCodec<ElevatorShaftBlock> CODEC = simpleCodec(ElevatorShaftBlock::new);
 
+    @Override
+    protected MapCodec<? extends ElevatorShaftBlock> codec() {
+        return CODEC;
+    }
+
     public ElevatorShaftBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<ElevatorShaftBlock> codec() {
-        return CODEC;
     }
 
     @Override

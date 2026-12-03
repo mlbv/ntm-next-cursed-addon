@@ -66,7 +66,12 @@ public final class WindTurbineSites extends SavedData {
         return ChunkPos.pack(BlockPos.getX(position) >> 4, BlockPos.getZ(position) >> 4);
     }
 
-    public boolean near(BlockPos position) {
+    public static boolean near(ServerLevel level, BlockPos position) {
+        var sites = level.getDataStorage().get(TYPE);
+        return sites != null && sites.near(position);
+    }
+
+    private boolean near(BlockPos position) {
         int cx = position.getX() >> 4, cz = position.getZ() >> 4;
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++)

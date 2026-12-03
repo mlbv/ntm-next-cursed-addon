@@ -53,12 +53,11 @@ public final class CursedNeoForgeCaps {
             if (nativeOwner != null) return nativeOwner.nativeFluidStore(pos, state, side);
             BlockEntity host = OwnedFluidHost.at(level, pos, state, be);
             if (host instanceof NativeFluidPortEndpoint endpoint) {
-                if (!NativeFluidPortEndpoint.readable(host, level, pos)) return null;
                 var port = endpoint.nativeFluidPort(pos, state, side);
                 if (port == null) return null;
                 if (port.storageOwner() != host)
                     throw new IllegalStateException("Native fluid port belongs to another owner");
-                return new OwnedFluidHandler(level, pos.immutable(), side, port, endpoint);
+                return OwnedFluidHandler.of(host, level, pos, side, port, endpoint);
             }
             if (side != null && host instanceof OwnedFluidHost) {
                 FluidHandler machine = OwnedFluidHandler.resolve(level, pos, side, null, true);
@@ -67,7 +66,7 @@ public final class CursedNeoForgeCaps {
                 if (machine instanceof OwnedFluidPort port && port.storageOwner() != null) {
                     if (port.tankCount() == 0 || OwnedFluidStaging.ownerOf(port) == null)
                         return null;
-                    return new OwnedFluidHandler(level, pos.immutable(), side, port, null);
+                    return OwnedFluidHandler.of(host, level, pos, side, port, null);
                 }
             }
             return projection.getCapability(level, pos, state, be, side);
@@ -87,7 +86,6 @@ public final class CursedNeoForgeCaps {
                 nativeOwner = MultiblockSurface.resolveOwner(level, pos, state, null);
             if (!(nativeOwner instanceof NativeEnergyEndpoint endpoint))
                 return projection.getCapability(level, pos, state, be, side);
-            if (nativeOwner.isRemoved()) return null;
             if (!MultiblockSurface.ownerDeclares(nativeOwner, MachineCaps.FE)) return null;
             int bits = MachineCaps.declaredDomains(nativeOwner);
             EnergyHandler receiver =
@@ -143,7 +141,7 @@ public final class CursedNeoForgeCaps {
                             : null;
             return in == null && out == null
                     ? null
-                    : new OwnedEnergyHandler(storage, be, in, out, be.getBlockPos(), side);
+                    : OwnedEnergyHandler.of(storage, be, in, out, side);
         };
     }
 }

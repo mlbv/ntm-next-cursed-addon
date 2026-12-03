@@ -35,43 +35,47 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class SeismicPresentation {
+    public static final class LevelState {
+        private long lastTick = Long.MIN_VALUE;
+        private float fov = 1, shakeX, shakeY;
+    }
+
     private static final Random RANDOM = new Random();
-    private static ClientLevel world;
-    private static long lastTick = Long.MIN_VALUE;
-    private static float fov = 1, shakeX, shakeY;
 
     private SeismicPresentation() {}
 
     public static void tick() {
         var client = Minecraft.getInstance();
-        if (client.level != world) {
-            clear();
-            world = client.level;
-        }
-        if (world == null || client.player == null || client.isPaused()) return;
+        var level = client.level;
+        if (level == null || client.player == null || client.isPaused()) return;
+        var state = CursedClientLevel.of(level).leafia$seismic();
         long tick = GameTime.ticks();
-        if (tick == lastTick) return;
-        lastTick = tick;
+        if (tick == state.lastTick) return;
+        state.lastTick = tick;
         if (SeismicClientState.value() > 0 && client.player.onGround()) {
-            fov = 1 - RANDOM.nextInt(2) * .02F;
-            shakeX = RANDOM.nextFloat() - .5F;
-            shakeY = RANDOM.nextFloat() - .5F;
+            state.fov = 1 - RANDOM.nextInt(2) * .02F;
+            state.shakeX = RANDOM.nextFloat() - .5F;
+            state.shakeY = RANDOM.nextFloat() - .5F;
         } else {
-            fov = 1;
-            shakeX = shakeY = 0;
+            state.fov = 1;
+            state.shakeX = state.shakeY = 0;
         }
     }
 
-    public static float fov() {
-        return fov;
+    public static float fov(ClientLevel level) {
+        return CursedClientLevel.of(level).leafia$seismic().fov;
     }
 
     public static float cameraX() {
-        return shakeX * .05F;
+        return current().shakeX * .05F;
     }
 
     public static float cameraY() {
-        return shakeY * .005F;
+        return current().shakeY * .005F;
+    }
+
+    private static LevelState current() {
+        return CursedClientLevel.of(Minecraft.getInstance().level).leafia$seismic();
     }
 
     public static BlockState heldState(ItemStack stack) {
@@ -95,12 +99,5 @@ public final class SeismicPresentation {
                 Component.translatable(
                                 "gui.leafia.structural_integrity.glue", glue == -1 ? "?" : glue)
                         .withStyle(ChatFormatting.DARK_RED));
-    }
-
-    public static void clear() {
-        world = null;
-        lastTick = Long.MIN_VALUE;
-        fov = 1;
-        shakeX = shakeY = 0;
     }
 }

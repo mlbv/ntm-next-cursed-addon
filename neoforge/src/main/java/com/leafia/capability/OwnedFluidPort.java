@@ -22,12 +22,12 @@ package com.leafia.capability;
 
 import com.hbm.api.fluidmk2.PlainFluidProvider;
 import com.hbm.api.fluidmk2.PlainFluidReceiver;
+import com.hbm.capability.Binding;
 import com.hbm.capability.ForeignBridges;
 import com.hbm.capability.NtmCapabilities;
 import com.hbm.capability.port.PortView;
 import com.hbm.inventory.fluid.tank.FluidTankAccess;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
-import com.hbm.util.ChunkUtil;
 import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.function.Function;
@@ -37,7 +37,7 @@ import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 
 public final class OwnedFluidPort
-        implements PortView, PlainFluidProvider, PlainFluidReceiver, FluidTankAccess {
+        implements PortView, PlainFluidProvider, PlainFluidReceiver, FluidTankAccess, Binding {
     private static final int[] NO_SLOTS = new int[0];
     private static final OwnedFluidPort NONE =
             new OwnedFluidPort(null, new FluidTankNTM[0], NO_SLOTS, NO_SLOTS, null, null);
@@ -47,7 +47,7 @@ public final class OwnedFluidPort
     private final int[] receive, provide;
     private final int[] exposed;
     private final @Nullable Runnable onChanged, onReceived;
-    private boolean retired;
+    private boolean retired, severed;
 
     private OwnedFluidPort(
             @Nullable BlockEntity owner,
@@ -79,7 +79,7 @@ public final class OwnedFluidPort
             int[] receive,
             int[] provide,
             Runnable onChanged) {
-        return new OwnedFluidPort(owner, tanks, receive, provide, onChanged, null);
+        return filed(new OwnedFluidPort(owner, tanks, receive, provide, onChanged, null));
     }
 
     public static OwnedFluidPort owned(
@@ -89,21 +89,26 @@ public final class OwnedFluidPort
             int[] provide,
             Runnable onChanged,
             Runnable onReceived) {
-        return new OwnedFluidPort(owner, tanks, receive, provide, onChanged, onReceived);
+        return filed(new OwnedFluidPort(owner, tanks, receive, provide, onChanged, onReceived));
     }
 
-    @SuppressWarnings("unchecked")
-    private static IdentityHashMap<FluidTankNTM[], Object> journals(BlockEntity owner) {
+    private static OwnedFluidPort filed(OwnedFluidPort port) {
+        ForeignBridges.of(port.owner).bind(port);
+        return port;
+    }
+
+    private static Journals journals(BlockEntity owner) {
         var bridges = ForeignBridges.of(owner);
-        var held = (IdentityHashMap<FluidTankNTM[], Object>) bridges.fluid(JOURNALS);
-        if (held == null) bridges.fluid(JOURNALS, held = new IdentityHashMap<>(2));
-        return held;
+        if (bridges.fluid(JOURNALS) instanceof Journals held) return held;
+        var created = new Journals();
+        bridges.fluid(JOURNALS, created);
+        return created;
     }
 
     public static <J> J journal(
             OwnedFluidPort port, Class<J> type, Function<OwnedFluidPort, J> create) {
         var journals = journals(port.owner);
-        var held = journals.get(port.tanks);
+        var held = journals.byLayout.get(port.tanks);
         if (type.isInstance(held)) return type.cast(held);
         J journal = create.apply(port);
         journals.put(port.tanks, journal);
@@ -111,8 +116,8 @@ public final class OwnedFluidPort
     }
 
     public static void retireStorage(BlockEntity owner, FluidTankNTM[] tanks) {
-        if (ForeignBridges.of(owner).fluid(JOURNALS) instanceof IdentityHashMap<?, ?> journals)
-            journals.remove(tanks);
+        if (ForeignBridges.of(owner).fluid(JOURNALS) instanceof Journals journals
+                && journals.byLayout.remove(tanks) instanceof Binding retired) retired.sever();
     }
 
     @Override
@@ -148,15 +153,21 @@ public final class OwnedFluidPort
     public void retire() {
         if (owner == null) throw new IllegalStateException("Cannot retire an unowned fluid port");
         retired = true;
+        ForeignBridges.of(owner).unbind(this);
     }
 
     public boolean storageReadable() {
-        BlockEntity owner = this.owner;
-        return owner == null
-                || !retired
-                        && !owner.isRemoved()
-                        && ChunkUtil.blockEntityIfLoaded(owner.getLevel(), owner.getBlockPos())
-                                == owner;
+        return owner == null || !retired && !severed;
+    }
+
+    @Override
+    public void sever() {
+        severed = true;
+    }
+
+    @Override
+    public void rearm(BlockEntity be) {
+        severed = false;
     }
 
     public boolean receives(int exposedIndex, Fluid fluid, int pressure) {
@@ -284,5 +295,29 @@ public final class OwnedFluidPort
 
     private void changed() {
         if (onChanged != null) onChanged.run();
+    }
+
+    private static final class Journals implements Binding {
+        final IdentityHashMap<FluidTankNTM[], Object> byLayout = new IdentityHashMap<>(2);
+        private boolean severed;
+
+        void put(FluidTankNTM[] tanks, Object journal) {
+            byLayout.put(tanks, journal);
+            if (severed && journal instanceof Binding binding) binding.sever();
+        }
+
+        @Override
+        public void sever() {
+            severed = true;
+            for (Object journal : byLayout.values())
+                if (journal instanceof Binding binding) binding.sever();
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            severed = false;
+            for (Object journal : byLayout.values())
+                if (journal instanceof Binding binding) binding.rearm(be);
+        }
     }
 }

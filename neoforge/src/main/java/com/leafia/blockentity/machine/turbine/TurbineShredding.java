@@ -21,18 +21,32 @@
 package com.leafia.blockentity.machine.turbine;
 
 import com.hbm.inventory.recipes.ShredderRecipes;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
+import net.minecraft.world.entity.item.ItemEntity;
 
 public final class TurbineShredding {
     private TurbineShredding() {}
 
-    public static ItemStack product(ItemStack stack) {
+    public static void grind(ServerLevel level, ItemEntity item) {
+        var stack = item.getItem();
         var recipe =
                 ShredderRecipes.INSTANCE.findByItem(
                         stack, row -> row.input().ingredient().test(stack));
-        if (recipe == null) return ItemStack.EMPTY;
-        ItemStack output = recipe.output();
-        if (output.isEmpty() || output.is(TurbineDustTag.GENERIC_DUST)) return ItemStack.EMPTY;
-        return output.copy();
+        if (recipe == null) return;
+        var output = recipe.output();
+        if (output.isEmpty() || output.is(TurbineDustTag.GENERIC_DUST)) return;
+
+        int amount = 0;
+        for (int i = 0; i < stack.getCount(); i++) {
+            amount = Math.addExact(amount, recipe.roll().getCount());
+        }
+        while (amount > 0) {
+            int count = Math.min(amount, output.getMaxStackSize());
+            Containers.dropItemStack(
+                    level, item.getX(), item.getY(), item.getZ(), output.copyWithCount(count));
+            amount -= count;
+        }
+        item.discard();
     }
 }

@@ -36,6 +36,7 @@ import com.hbm.platform.Caps;
 import com.hbm.platform.Platform;
 import com.hbm.sound.ModSounds;
 import com.hbm.sound.SoundHandle;
+import com.hbm.uninos.graph.PhysicalGraph;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.CursedBlockEntities;
 import com.leafia.blocks.machine.apr.APRComponentBlock;
@@ -55,6 +56,7 @@ import it.unimi.dsi.fastutil.longs.Long2ByteMap;
 import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.Arrays;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -328,7 +330,8 @@ public final class APRCoreBlockEntity extends MachineBlockEntity
                 .footprint(state.getValue(MultiblockCoreBlock.FACING))
                 .visit(worldPosition, position -> Caps.invalidateCaps(server, position));
         for (var iterator = contacts.iterator(); iterator.hasNext(); )
-            Caps.invalidateCaps(server, worldPosition.offset(BlockPos.of(iterator.nextLong())));
+            MultiblockCoreBlock.notifyCell(
+                    server, worldPosition.offset(BlockPos.of(iterator.nextLong())));
     }
 
     public void targetControl(double value) {
@@ -412,6 +415,7 @@ public final class APRCoreBlockEntity extends MachineBlockEntity
                                 ModDataComponents.FLUID_IDENTIFIER.get(), FluidIdentifierData.EMPTY)
                         .primary();
         if (!(main ? selectCoolant(selected) : selectChamber(page, selected))) return;
+        forEachPortCell(cell -> PhysicalGraph.refreshAround((ServerLevel) level, cell));
         setItem(output, stack.copyWithCount(1));
         stack.shrink(1);
         setChanged();
@@ -671,7 +675,21 @@ public final class APRCoreBlockEntity extends MachineBlockEntity
     @Override
     public void preRemoveSideEffects(BlockPos position, BlockState state) {
         disassemble(position);
+        retireViews();
         super.preRemoveSideEffects(position, state);
+    }
+
+    private void retireViews() {
+        if (!(level instanceof ServerLevel server)) return;
+        for (var view : chamberViews) view.retire();
+        coldView.retire();
+        forEachPortCell(cell -> MultiblockCoreBlock.notifyCell(server, cell));
+    }
+
+    private void forEachPortCell(Consumer<BlockPos> visitor) {
+        for (var entry : requirements.long2ByteEntrySet())
+            if (entry.getByteValue() == APRRequirements.SUPPORT)
+                visitor.accept(worldPosition.offset(BlockPos.of(entry.getLongKey())));
     }
 
     @Override

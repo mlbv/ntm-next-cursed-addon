@@ -139,7 +139,6 @@ public final class RealerSimRay implements NeutronRay {
     public void travel(ServerLevel level) {
         if (fluxQuantity == 0) return;
         BlockPos start = source.getBlockPos();
-        if (source.isRemoved() || ChunkUtil.blockEntityIfLoaded(level, start) != source) return;
         int moderated = 0,
                 height = RbmkParams.heightAboveCore() + 1,
                 range = MachineData.RBMK_FLUX_RANGE.get();

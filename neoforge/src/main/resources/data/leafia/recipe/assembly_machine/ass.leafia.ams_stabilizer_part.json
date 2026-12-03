@@ -19,8 +19,8 @@
       "ingredient": "hbm:plate_desh"
     },
     {
-      "count": 4,
-      "ingredient": "hbm:pipes_steel"
+      "count": 16,
+      "ingredient": "#hbm:pipes/steel"
     },
     {
       "count": 8,

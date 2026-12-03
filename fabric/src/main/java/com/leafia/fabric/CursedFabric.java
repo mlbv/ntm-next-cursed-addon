@@ -39,7 +39,6 @@ import com.leafia.saveddata.PlayerDeaths;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.world.InteractionResult;
@@ -73,7 +72,6 @@ public final class CursedFabric implements Addon {
         CursedFabricPlacedFluidCreative.initialize();
         ServerTickEvents.START_LEVEL_TICK.register(ControlEventSystem::tick);
         ServerTickEvents.START_LEVEL_TICK.register(PWRDebrisCollapses::tick);
-        ServerLevelEvents.UNLOAD.register((server, level) -> ControlEventSystem.worldUnload(level));
         ServerLivingEntityEvents.AFTER_DEATH.register(
                 (entity, source) -> {
                     Cataclysm.died(entity);

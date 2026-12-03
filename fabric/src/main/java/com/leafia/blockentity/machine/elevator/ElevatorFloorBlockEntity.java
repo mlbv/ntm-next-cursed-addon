@@ -217,8 +217,7 @@ public final class ElevatorFloorBlockEntity extends BlockEntity
     }
 
     public boolean stillValid(Player player) {
-        return ChunkUtil.blockEntityIfLoaded(level, worldPosition) == this
-                && player.level() == level
+        return player.level() == level
                 && player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64;
     }
 
@@ -230,6 +229,14 @@ public final class ElevatorFloorBlockEntity extends BlockEntity
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new ElevatorFloorMenu(id, inventory, this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        pulley.release();
+
+        com$hbm$blockentity$Synced$setRemoved();
     }
 
     @Override
@@ -497,6 +504,7 @@ public final class ElevatorFloorBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -721,9 +729,13 @@ public final class ElevatorFloorBlockEntity extends BlockEntity
         return null;
     }
 
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
+    private void com$hbm$blockentity$Synced$setRemoved() {
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

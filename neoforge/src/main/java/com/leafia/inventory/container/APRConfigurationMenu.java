@@ -21,7 +21,6 @@
 package com.leafia.inventory.container;
 
 import com.hbm.inventory.container.BlockEntityMenu;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.apr.APRCoreBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -76,11 +75,9 @@ public final class APRConfigurationMenu extends BlockEntityMenu<APRCoreBlockEnti
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         var core = blockEntity();
-        return !core.isRemoved()
-                && core.getLevel() == player.level()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), core.getBlockPos()) == core
+        return core.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(core.getBlockPos())) <= 64;
     }
 

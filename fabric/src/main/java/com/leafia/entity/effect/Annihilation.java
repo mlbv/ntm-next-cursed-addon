@@ -22,6 +22,7 @@ package com.leafia.entity.effect;
 
 import com.hbm.platform.ServerEvents;
 import com.hbm.util.ChunkUtil;
+import com.hbm.util.Frame;
 import com.leafia.entity.CursedEntities;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import java.util.ArrayList;
@@ -40,10 +41,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
 public final class Annihilation {
-
-    private record Pending(Entity entity, DamageSource cause) {}
-
-    private static final ArrayList<Pending> PENDING = new ArrayList<>();
+    @Frame private static final ArrayList<Entity> PENDING = new ArrayList<>();
+    private static final ArrayList<DamageSource> CAUSES = new ArrayList<>();
     private static final IntOpenHashSet PENDING_IDS = new IntOpenHashSet();
 
     private Annihilation() {}
@@ -54,6 +53,7 @@ public final class Annihilation {
         final Consumer<MinecraftServer> callback2 =
                 server -> {
                     PENDING.clear();
+                    CAUSES.clear();
                     PENDING_IDS.clear();
                 };
         ServerEvents.STOPPING.add(callback2);
@@ -87,7 +87,8 @@ public final class Annihilation {
                     && player.getHealth() <= 0
                     && !player.connection.hasClientLoaded()) return;
             PENDING_IDS.add(entity.getId());
-            PENDING.add(new Pending(entity, cause));
+            PENDING.add(entity);
+            CAUSES.add(cause);
             living.setHealth(0);
             if (living instanceof ServerPlayer) living.die(cause);
         } else entity.discard();
@@ -95,20 +96,20 @@ public final class Annihilation {
 
     private static void finish() {
         for (int index = 0; index < PENDING.size(); index++) {
-            var pending = PENDING.get(index);
-            var entity = pending.entity();
+            var entity = PENDING.get(index);
             if (entity.isRemoved() || !entity.isAlive()) continue;
             entity.ejectPassengers();
             entity.stopRiding();
             if (entity instanceof LivingEntity living) {
                 living.setHealth(0);
                 if (living instanceof ServerPlayer player && player.connection.hasClientLoaded())
-                    living.die(pending.cause());
+                    living.die(CAUSES.get(index));
             }
             if (!(entity instanceof ServerPlayer) && entity.isAlive())
                 entity.remove(Entity.RemovalReason.KILLED);
         }
         PENDING.clear();
+        CAUSES.clear();
         PENDING_IDS.clear();
     }
 

@@ -161,9 +161,7 @@ public final class PWRFuelBlockEntity extends PWRComponentBlockEntity
         if (active()) return this;
         if (fuelTop == null) return null;
         var entity = ChunkUtil.blockEntityIfLoaded(level, fuelTop);
-        return entity instanceof PWRFuelBlockEntity upper && !upper.isRemoved() && upper.active()
-                ? upper
-                : null;
+        return entity instanceof PWRFuelBlockEntity upper && upper.active() ? upper : null;
     }
 
     private void handoff() {
@@ -213,11 +211,7 @@ public final class PWRFuelBlockEntity extends PWRComponentBlockEntity
     }
 
     private @Nullable PWRFuelBlockEntity localInventory() {
-        return active()
-                        && !isRemoved()
-                        && ChunkUtil.blockEntityIfLoaded(level, worldPosition) == this
-                ? this
-                : null;
+        return active() ? this : null;
     }
 
     public PWRFuelTransfer itemTransfer() {

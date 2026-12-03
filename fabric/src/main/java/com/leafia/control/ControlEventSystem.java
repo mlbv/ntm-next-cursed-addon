@@ -20,7 +20,8 @@
 
 package com.leafia.control;
 
-import com.hbm.blocks.multiblock.MultiblockCoreBlock;
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -32,14 +33,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.chunk.LevelChunk;
 
 public final class ControlEventSystem {
-    private static final Map<Level, ControlEventSystem> SYSTEMS =
-            new Reference2ObjectOpenHashMap<>();
-
     private final ServerLevel level;
-    private final ObjectOpenHashSet<ControlProvider> allControllables = new ObjectOpenHashSet<>();
+    private final Reference2ObjectOpenHashMap<ControlProvider, Membership> members =
+            new Reference2ObjectOpenHashMap<>();
     private final ObjectOpenHashSet<ControlProvider> tickables = new ObjectOpenHashSet<>();
     private final Long2ObjectOpenHashMap<ControlProvider> controllablesByPosition =
             new Long2ObjectOpenHashMap<>();
@@ -61,7 +59,27 @@ public final class ControlEventSystem {
             removeControllable(controllable);
             return;
         }
-        if (!allControllables.add(controllable)) return;
+        if (members.containsKey(controllable)) return;
+        var membership = new Membership(controllable);
+        members.put(controllable, membership);
+        if (controllable instanceof BlockEntity entity) ForeignBridges.of(entity).bind(membership);
+        if (!membership.severed) link(controllable);
+    }
+
+    public void removeControllable(ControlProvider controllable) {
+        Membership membership = members.remove(controllable);
+        unlink(controllable);
+        if (membership != null && controllable instanceof BlockEntity entity)
+            ForeignBridges.of(entity).unbind(membership);
+        for (var iterator = positionSubscriptions.long2ObjectEntrySet().fastIterator();
+                iterator.hasNext(); ) {
+            ObjectOpenHashSet<ControlProvider> subscribers = iterator.next().getValue();
+            subscribers.remove(controllable);
+            if (subscribers.isEmpty()) iterator.remove();
+        }
+    }
+
+    private void link(ControlProvider controllable) {
         long position = controllable.getControlPos().asLong();
         ControlProvider previous = controllablesByPosition.put(position, controllable);
         if (previous != null) removeControllable(previous);
@@ -69,12 +87,13 @@ public final class ControlEventSystem {
             if (event.equals("tick")) tickables.add(controllable);
             else
                 controllablesByEventName
-                        .computeIfAbsent(event, ignored -> new Long2ObjectOpenHashMap<>())
+                        .computeIfAbsent(
+                                event, _ -> new Long2ObjectOpenHashMap<>())
                         .put(position, controllable);
         }
     }
 
-    public void removeControllable(ControlProvider controllable) {
+    private void unlink(ControlProvider controllable) {
         long position = controllable.getControlPos().asLong();
         controllablesByPosition.remove(position, controllable);
         tickables.remove(controllable);
@@ -83,17 +102,10 @@ public final class ControlEventSystem {
             targets.remove(position, controllable);
             if (targets.isEmpty()) iterator.remove();
         }
-        for (var iterator = positionSubscriptions.long2ObjectEntrySet().fastIterator();
-                iterator.hasNext(); ) {
-            ObjectOpenHashSet<ControlProvider> subscribers = iterator.next().getValue();
-            subscribers.remove(controllable);
-            if (subscribers.isEmpty()) iterator.remove();
-        }
-        allControllables.remove(controllable);
     }
 
     public boolean isValid(ControlProvider controllable) {
-        return allControllables.contains(controllable);
+        return members.containsKey(controllable);
     }
 
     public ControlProvider getControllable(BlockPos position) {
@@ -176,25 +188,25 @@ public final class ControlEventSystem {
     }
 
     private boolean canReceive(ControlProvider controllable) {
-        if (!allControllables.contains(controllable) || !controllable.controlEndpointActive())
-            return false;
-        if (!(controllable instanceof BlockEntity entity)) return true;
-        if (entity.isRemoved() || entity.getLevel() != level) return false;
-        BlockPos position = entity.getBlockPos();
-        LevelChunk chunk =
-                MultiblockCoreBlock.readableChunk(level, position.getX(), position.getZ());
-        return chunk != null && chunk.getBlockEntities().get(position) == entity;
+        Membership membership = members.get(controllable);
+        return membership != null && !membership.severed && controllable.controlEndpointActive();
     }
 
     public static ControlEventSystem get(Level level) {
         if (!(level instanceof ServerLevel serverLevel))
             throw new IllegalArgumentException("Control routing requires a server level");
-        return SYSTEMS.computeIfAbsent(level, ignored -> new ControlEventSystem(serverLevel));
+        ControlEventSystem system =
+                ((com.leafia.extprop.CursedLevelState) (serverLevel)).leafia$controlEvents();
+        if (system == null)
+            ((com.leafia.extprop.CursedLevelState) (serverLevel))
+                    .leafia$controlEvents(system = new ControlEventSystem(serverLevel));
+        return system;
     }
 
     public static void tick(ServerLevel level) {
         if (!level.tickRateManager().runsNormally()) return;
-        ControlEventSystem system = SYSTEMS.get(level);
+        ControlEventSystem system =
+                ((com.leafia.extprop.CursedLevelState) (level)).leafia$controlEvents();
         if (system == null) return;
         for (ControlProvider controllable : system.tickables.toArray(ControlProvider[]::new)) {
             if (system.canReceive(controllable)) {
@@ -202,20 +214,30 @@ public final class ControlEventSystem {
                         controllable.getControlPos(),
                         ControlEvent.newEvent("tick").set(ControlEvents.TIME, level.getGameTime()),
                         new ControlProvider[] {controllable});
-            } else if (controllable instanceof BlockEntity entity && entity.isRemoved()) {
-                system.removeControllable(controllable);
             }
         }
     }
 
-    public static void worldUnload(Level level) {
-        ControlEventSystem system = SYSTEMS.remove(level);
-        if (system != null) {
-            system.allControllables.clear();
-            system.tickables.clear();
-            system.controllablesByPosition.clear();
-            system.controllablesByEventName.clear();
-            system.positionSubscriptions.clear();
+    private final class Membership implements Binding {
+        final ControlProvider controllable;
+        boolean severed;
+
+        Membership(ControlProvider controllable) {
+            this.controllable = controllable;
+        }
+
+        @Override
+        public void sever() {
+            if (severed) return;
+            severed = true;
+            unlink(controllable);
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            if (!severed) return;
+            severed = false;
+            link(controllable);
         }
     }
 }

@@ -111,7 +111,7 @@ public final class AmatGraph implements GraphProvider<PipeData> {
         long result = 0;
         for (long key : owners(level, net)) {
             var entity = ChunkUtil.blockEntityIfLoaded(level, BlockPos.of(key));
-            if (entity instanceof AmatChargeOwner owner && !entity.isRemoved())
+            if (entity instanceof AmatChargeOwner owner)
                 result = Math.addExact(result, owner.credit());
         }
         return result;
@@ -127,8 +127,7 @@ public final class AmatGraph implements GraphProvider<PipeData> {
         for (long key : owners(level, net)) {
             if (credit >= TARGET) break;
             if (ChunkUtil.blockEntityIfLoaded(level, BlockPos.of(key))
-                            instanceof AmatChargerBlockEntity charger
-                    && !charger.isRemoved()) {
+                    instanceof AmatChargerBlockEntity charger) {
                 long payment = Math.min(charger.getPower(), TARGET - credit);
                 if (payment > 0) {
                     charger.usePower(payment);
@@ -141,7 +140,7 @@ public final class AmatGraph implements GraphProvider<PipeData> {
         for (long key : owners(level, net)) {
             if (debt == 0) break;
             var entity = ChunkUtil.blockEntityIfLoaded(level, BlockPos.of(key));
-            if (entity instanceof AmatChargeOwner owner && !entity.isRemoved()) {
+            if (entity instanceof AmatChargeOwner owner) {
                 long payment = Math.min(debt, owner.credit());
                 owner.consumeCredit(payment);
                 debt -= payment;

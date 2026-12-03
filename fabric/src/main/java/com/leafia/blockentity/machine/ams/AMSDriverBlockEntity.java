@@ -32,7 +32,6 @@ import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.packet.SyncUnitSchema;
 import com.hbm.platform.Platform;
 import com.hbm.sound.ModSounds;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.CursedBlockEntities;
 import com.leafia.blocks.machine.ams.AMSBlock;
 import com.leafia.capability.OwnedFluidHost;
@@ -316,8 +315,7 @@ public final class AMSDriverBlockEntity extends MachineBlockEntity
 
     @Override
     public boolean stillValid(Player player) {
-        return ChunkUtil.blockEntityIfLoaded(level, worldPosition) == this
-                && player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
+        return player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
     }
 
     @Override
@@ -333,6 +331,12 @@ public final class AMSDriverBlockEntity extends MachineBlockEntity
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new AMSDriverMenu(id, inventory, this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        base.release();
     }
 
     @Override

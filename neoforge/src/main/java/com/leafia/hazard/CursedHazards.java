@@ -57,6 +57,5 @@ public final class CursedHazards {
         HazardSystem.addon(CursedHazardBindings::removeLegacyHydroactive);
         CursedHazardBindings.add(CursedHazardBindings::apply);
         CursedSkinDamage.register();
-        CursedSharpDamage.register();
     }
 }

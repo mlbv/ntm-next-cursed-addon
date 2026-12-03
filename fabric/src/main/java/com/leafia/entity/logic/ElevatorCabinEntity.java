@@ -24,6 +24,7 @@ import com.hbm.blocks.multiblock.MultiblockSurface;
 import com.hbm.capability.ContractLink;
 import com.hbm.interfaces.ToolType;
 import com.hbm.platform.Platform;
+import com.hbm.sound.SoundHandle;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.elevator.ElevatorBufferBlockEntity;
 import com.leafia.blockentity.machine.elevator.ElevatorButton;
@@ -151,6 +152,7 @@ public final class ElevatorCabinEntity extends Entity
     private volatile long configurationRevision;
     public long collisionKey = Long.MIN_VALUE;
     public List<AABB> collisionParts = List.of();
+    public @Nullable SoundHandle radioLoop;
     private final InterpolationHandler interpolation = new InterpolationHandler(this);
     private ContractLink<ElevatorPulleyBlockEntity> link =
             new ContractLink<>(ElevatorLinks::pulley);
@@ -715,6 +717,12 @@ public final class ElevatorCabinEntity extends Entity
     }
 
     @Override
+    public void onRemoval(RemovalReason reason) {
+        super.onRemoval(reason);
+        link.release();
+    }
+
+    @Override
     public void remove(RemovalReason reason) {
         super.remove(reason);
         if (level().isClientSide()) return;
@@ -925,6 +933,7 @@ public final class ElevatorCabinEntity extends Entity
         configurationRevision = input.getLongOr("configuration_revision", 0);
         installedChip = getItem(0).getItem() instanceof ElevatorChipItem chip ? chip.chip() : null;
         entityData.set(PULLEY, input.read("pulley", BlockPos.CODEC));
+        link.release();
         link = new ContractLink<>(ElevatorLinks::pulley);
         link.load(input, "pulley_connected");
         passengerOffsets.clear();

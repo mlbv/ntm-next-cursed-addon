@@ -70,7 +70,7 @@ public final class AmatDuctOperations {
     public static boolean type(ServerLevel level, BlockPos position, Fluid fluid, boolean run) {
         try (var batch = PhysicalGraph.begin(level)) {
             var initial = ChunkUtil.blockEntityIfLoaded(level, position);
-            if (!(initial instanceof AmatDuctBlockEntity first) || first.isRemoved()) return false;
+            if (!(initial instanceof AmatDuctBlockEntity first)) return false;
             if (!run) return first.fluid(fluid);
             Fluid original = first.fluid();
             var seen = new LongOpenHashSet();
@@ -82,9 +82,8 @@ public final class AmatDuctOperations {
                 var next = new LongArrayList();
                 for (long key : frontier) {
                     var member = ChunkUtil.blockEntityIfLoaded(level, BlockPos.of(key));
-                    if (!(member instanceof AmatDuctBlockEntity duct)
-                            || duct.isRemoved()
-                            || duct.fluid() != original) continue;
+                    if (!(member instanceof AmatDuctBlockEntity duct) || duct.fluid() != original)
+                        continue;
                     changed |= duct.fluid(fluid);
                     for (var side : Direction.VALUES) {
                         long neighbor = BlockPos.of(key).relative(side).asLong();

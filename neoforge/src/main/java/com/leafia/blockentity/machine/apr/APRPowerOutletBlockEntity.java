@@ -117,4 +117,10 @@ public final class APRPowerOutletBlockEntity extends BlockEntity
     public void onGraphLoad(ServerLevel server) {
         refreshCore();
     }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        core.release();
+    }
 }

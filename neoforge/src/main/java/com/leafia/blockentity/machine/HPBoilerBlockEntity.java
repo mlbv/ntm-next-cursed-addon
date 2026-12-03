@@ -406,6 +406,14 @@ public final class HPBoilerBlockEntity extends MachineBlockEntity
         heatBelow.refresh(level, worldPosition.below());
     }
 
+    @java.lang.Override
+    public void setRemoved() {
+        super.setRemoved();
+        heatBelow.release();
+
+        com$hbm$blockentity$AudioLoop$setRemoved();
+    }
+
     public final void hbm$syncSet$HPBoilerBlockEntity$heat(int next) {
         if (this.heat != next) {
             this.heat = next;
@@ -441,9 +449,7 @@ public final class HPBoilerBlockEntity extends MachineBlockEntity
         audioLoop(false, 0F);
     }
 
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
+    private void com$hbm$blockentity$AudioLoop$setRemoved() {
         hbm$audioRemove();
     }
 }

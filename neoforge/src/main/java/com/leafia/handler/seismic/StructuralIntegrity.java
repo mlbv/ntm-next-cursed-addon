@@ -35,11 +35,11 @@ import com.hbm.blocks.multiblock.MultiblockCoreBlock;
 import com.hbm.blocks.multiblock.MultiblockSurface;
 import com.hbm.util.ChunkUtil;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import java.util.IdentityHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -62,7 +62,6 @@ public final class StructuralIntegrity {
             ROCK = tag("corium_rock"),
             WOOD = tag("structural_wood");
     private static final Engine SERVER = new Engine(), LOCAL = new Engine();
-    private static final IdentityHashMap<Level, LongOpenHashSet> BLOCKED = new IdentityHashMap<>();
     private static int calculations;
 
     private StructuralIntegrity() {}
@@ -73,14 +72,10 @@ public final class StructuralIntegrity {
 
     public record Simulation(double maxRatio, double maxMass, double maxGlue) {}
 
-    public static void beginTick() {
+    public static void beginTick(MinecraftServer server) {
         calculations = 0;
-        for (var blocked : BLOCKED.values()) blocked.clear();
-    }
-
-    public static void clear() {
-        calculations = 0;
-        BLOCKED.clear();
+        for (ServerLevel level : server.getAllLevels())
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$seismicChecked().clear();
     }
 
     public static void handleBlock(ServerLevel level, BlockPos pos) {
@@ -208,7 +203,8 @@ public final class StructuralIntegrity {
             var blocked =
                     level.isClientSide()
                             ? null
-                            : BLOCKED.computeIfAbsent(level, key -> new LongOpenHashSet());
+                            : ((com.leafia.extprop.CursedLevelState) (((ServerLevel) level)))
+                                    .leafia$seismicChecked();
             if (!simulate && calculations > 200) return null;
             var actual = ChunkUtil.blockStateIfLoaded(level, pos);
             if (actual == null) return null;
@@ -228,7 +224,11 @@ public final class StructuralIntegrity {
             maxMass = 0;
             maxGlue = 0;
             var root = frame(0, 0);
-            calculate(root, pos);
+            try {
+                calculate(root, pos);
+            } finally {
+                this.level = null;
+            }
             if (root.terminate) return null;
             if (!simulate) return null;
             if (maxRatio <= 0)

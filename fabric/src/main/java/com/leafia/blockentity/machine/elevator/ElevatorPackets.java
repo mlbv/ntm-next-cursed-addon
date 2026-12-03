@@ -22,7 +22,6 @@ package com.leafia.blockentity.machine.elevator;
 
 import com.hbm.packet.PayloadHandlerThread;
 import com.hbm.platform.Network;
-import com.hbm.platform.ServerEvents;
 import com.leafia.entity.logic.ElevatorCabinEntity;
 import com.leafia.packet.ElevatorButtonFeedbackPayload;
 import com.leafia.packet.ElevatorCabinActionPayload;
@@ -30,9 +29,7 @@ import com.leafia.packet.ElevatorFloorActionPayload;
 import com.leafia.packet.ElevatorRadioActionPayload;
 import com.leafia.packet.ElevatorStatePayload;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
@@ -76,7 +73,5 @@ public final class ElevatorPackets {
                         ElevatorStatePayload.send(cabin, player);
                 };
         EntityTrackingEvents.START_TRACKING.register(callback::accept);
-        final Consumer<MinecraftServer> callback2 = server -> ElevatorPulleyIndex.clear();
-        ServerEvents.STOPPING.add(callback2);
     }
 }

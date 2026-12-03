@@ -22,6 +22,7 @@ package com.leafia.client.render;
 
 import com.hbm.handler.ImpactWorldHandler;
 import com.hbm.util.GameTime;
+import com.leafia.client.CursedClientLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogData;
@@ -29,44 +30,39 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
 public final class TomClientEffects {
-    private static ClientLevel level;
-    private static long lastTick = Long.MIN_VALUE;
-    private static int exposureTicks;
+    public static final class LevelState {
+        private long lastTick = Long.MIN_VALUE;
+        private int exposureTicks;
+    }
 
     private TomClientEffects() {}
 
     public static void clear() {
-        level = null;
-        lastTick = Long.MIN_VALUE;
-        exposureTicks = 0;
         TomPostEffects.close();
     }
 
     public static void tick() {
         var client = Minecraft.getInstance();
-        if (client.level != level) {
-            clear();
-            level = client.level;
-        }
-        if (level == null
-                || client.player == null
-                || client.isPaused()
-                || GameTime.ticks() == lastTick) return;
-        lastTick = GameTime.ticks();
+        var level = client.level;
+        if (level == null || client.player == null || client.isPaused()) return;
+        var state = CursedClientLevel.of(level).leafia$tom();
+        if (GameTime.ticks() == state.lastTick) return;
+        state.lastTick = GameTime.ticks();
         boolean exposed =
                 ImpactWorldHandler.getDustForClient(level) > 0
                         && level.canSeeSky(BlockPos.containing(client.player.getEyePosition()));
-        exposureTicks = Mth.clamp(exposureTicks + (exposed ? 1 : -1), 0, 30);
+        state.exposureTicks = Mth.clamp(state.exposureTicks + (exposed ? 1 : -1), 0, 30);
     }
 
     public static int exposureTicks() {
-        return exposureTicks;
+        return CursedClientLevel.of(Minecraft.getInstance().level).leafia$tom().exposureTicks;
     }
 
     public static float intensity() {
-        return level == null || level != Minecraft.getInstance().level
-                ? 0
-                : ImpactWorldHandler.getDustForClient(level) * (exposureTicks / 30F);
+        var level = Minecraft.getInstance().level;
+        if (level == null) return 0;
+        int exposure = CursedClientLevel.of(level).leafia$tom().exposureTicks;
+        return ImpactWorldHandler.getDustForClient(level) * (exposure / 30F);
     }
 
     public static void applyFog(FogData fog, ClientLevel world, boolean ranges) {

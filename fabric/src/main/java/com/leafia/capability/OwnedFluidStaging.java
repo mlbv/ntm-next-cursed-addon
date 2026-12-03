@@ -61,7 +61,7 @@ public final class OwnedFluidStaging {
     }
 
     public boolean readable(FluidHandler handler) {
-        return matches(handler) && !be.isRemoved() && ((OwnedFluidPort) handler).storageReadable();
+        return matches(handler) && ((OwnedFluidPort) handler).storageReadable();
     }
 
     public static boolean sameHalf(@Nullable FluidHandler current, FluidHandler captured) {
@@ -101,8 +101,7 @@ public final class OwnedFluidStaging {
 
     public long insertableMb(
             @Nullable FluidHandler receiver, FluidTankAccess tanks, int index, Fluid fluid) {
-        if (receiver == null || be.isRemoved() || !addressable(tanks, index, fluid, true))
-            return 0L;
+        if (receiver == null || !addressable(tanks, index, fluid, true)) return 0L;
         long room = roomIn(tanks.tank(index)) - delta[index(tanks, index)];
         if (!(receiver instanceof OwnedFluidPort port)
                 || receiver != tanks
@@ -113,8 +112,7 @@ public final class OwnedFluidStaging {
 
     public long extractableMb(
             @Nullable FluidHandler provider, FluidTankAccess tanks, int index, Fluid fluid) {
-        if (provider == null || be.isRemoved() || !addressable(tanks, index, fluid, false))
-            return 0L;
+        if (provider == null || !addressable(tanks, index, fluid, false)) return 0L;
         long held = tanks.tank(index).getFill() + delta[index(tanks, index)];
         if (!(provider instanceof OwnedFluidPort port)
                 || provider != tanks

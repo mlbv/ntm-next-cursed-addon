@@ -131,7 +131,6 @@ import com.leafia.client.render.TurbineHighlights;
 import com.leafia.client.render.TurbineItemModel;
 import com.leafia.client.render.TurbineMeshes;
 import com.leafia.client.render.WindTurbineRenderers;
-import com.leafia.client.sound.ElevatorRadioAudio;
 import com.leafia.entity.CursedEntities;
 import com.leafia.fabric.fluid.CursedFabricPlacedFluidClient;
 import com.leafia.handler.cataclysm.CataclysmClientState;
@@ -174,13 +173,8 @@ public final class CursedFabricClient implements ClientModInitializer {
         CataclysmClientState.clear();
         TomClientEffects.clear();
         ShieldTextures.reload();
-        TurbineHighlights.clear();
-        AMRifleClient.clear();
-        FalloutFieldsClient.clear();
-        ElevatorRadioAudio.clear();
         LaserClient.clear();
         SeismicClientState.clear();
-        SeismicPresentation.clear();
     }
 
     @Override
@@ -398,7 +392,6 @@ public final class CursedFabricClient implements ClientModInitializer {
                             FluorescentLightMeshes.reload();
                             TurbineMeshes.reload();
                             TurbineHighlights.reload();
-                            AMRifleClient.clear();
                             ShieldMeshes.reload();
                             RBMKJumpEffects.reload();
                             TomPostEffects.close();

@@ -181,6 +181,12 @@ public final class ElevatorWeightEntity extends Entity {
     }
 
     @Override
+    public void onRemoval(RemovalReason reason) {
+        super.onRemoval(reason);
+        link.release();
+    }
+
+    @Override
     public void remove(RemovalReason reason) {
         super.remove(reason);
         if (reason.shouldDestroy() && !level().isClientSide()) {
@@ -205,6 +211,7 @@ public final class ElevatorWeightEntity extends Entity {
     protected void readAdditionalSaveData(ValueInput input) {
         entityData.set(PULLEY, input.read("pulley", BlockPos.CODEC));
         entityData.set(FACING, input.read("facing", Direction.CODEC).orElse(Direction.NORTH));
+        link.release();
         link = new ContractLink<>(ElevatorLinks::pulley);
         link.load(input, "pulley_connected");
     }

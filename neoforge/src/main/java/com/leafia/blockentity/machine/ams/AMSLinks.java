@@ -23,9 +23,6 @@ package com.leafia.blockentity.machine.ams;
 import com.hbm.inventory.fluid.NTMFluids;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.machine.ams.AMSBlock;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -33,28 +30,24 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
 
 public final class AMSLinks {
-    private static final Map<ServerLevel, LongOpenHashSet> OWNERS = new WeakHashMap<>();
-
     private AMSLinks() {}
 
-    public static void clear() {
-        OWNERS.clear();
-    }
-
     static void attach(ServerLevel server, BlockPos position) {
-        OWNERS.computeIfAbsent(server, key -> new LongOpenHashSet()).add(position.asLong());
+        ((com.leafia.extprop.CursedLevelState) (server)).leafia$amsOwners().add(position.asLong());
         changed(server, position);
     }
 
     static void detach(ServerLevel server, BlockPos position) {
-        var owners = OWNERS.get(server);
-        if (owners != null) owners.remove(position.asLong());
+        ((com.leafia.extprop.CursedLevelState) (server))
+                .leafia$amsOwners()
+                .remove(position.asLong());
         changed(server, position);
     }
 
     private static @Nullable BlockEntity owner(ServerLevel server, long position) {
-        var owners = OWNERS.get(server);
-        return owners != null && owners.contains(position)
+        return ((com.leafia.extprop.CursedLevelState) (server))
+                        .leafia$amsOwners()
+                        .contains(position)
                 ? ChunkUtil.blockEntityIfLoaded(server, BlockPos.of(position))
                 : null;
     }
@@ -66,7 +59,7 @@ public final class AMSLinks {
     }
 
     public static void changed(ServerLevel server, BlockPos position) {
-        if (!OWNERS.containsKey(server)) return;
+        if (((com.leafia.extprop.CursedLevelState) (server)).leafia$amsOwners().isEmpty()) return;
         refresh(server, position.asLong());
         refresh(server, position.offset(6, 0, 0).asLong());
         refresh(server, position.offset(-6, 0, 0).asLong());

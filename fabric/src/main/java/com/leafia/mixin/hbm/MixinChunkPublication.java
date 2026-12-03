@@ -25,6 +25,8 @@ import com.leafia.blockentity.machine.SlopAssembly;
 import com.leafia.blockentity.machine.WelderWetness;
 import com.leafia.blockentity.machine.apr.APRAssembly;
 import com.leafia.blockentity.machine.pwr.PWRGeometryIndex;
+import com.leafia.blockentity.machine.turbine.TurbineShafts;
+import com.leafia.capability.CellFaces;
 import com.leafia.control.ControlEventSystem;
 import com.leafia.control.ControlProvider;
 import net.minecraft.server.level.ServerLevel;
@@ -52,6 +54,8 @@ public abstract class MixinChunkPublication {
         SlopAssembly.chunkReadabilityChanged(server, chunk.getPos().pack(), true);
         PWRGeometryIndex.residency(server, chunk.getPos(), true);
         WelderWetness.residency(server, chunk.getPos(), true);
+        CellFaces.published(server, chunk.getPos().pack());
+        TurbineShafts.readable(server, chunk.getPos().pack());
     }
 
     @Inject(method = "demote", at = @At("TAIL"), remap = false)

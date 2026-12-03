@@ -18,8 +18,14 @@
     },
     {
       "count": 16,
-      "ingredient": "leafia:nugget_u238m2"
+      "ingredient": "leafia:nugget_u238m2",
+      "predicates": {
+        "hbm:consume_component": "hbm:unstable_at"
+      }
     }
+  ],
+  "late_inputs": [
+    2
   ],
   "order": 22024,
   "output_fluids": [

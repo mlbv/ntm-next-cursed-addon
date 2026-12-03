@@ -69,7 +69,7 @@ public final class WindTurbineBlock extends MultiblockCoreBlock
 
     @Override
     public boolean placementClear(Level level, BlockPos core, Direction facing) {
-        return (!(level instanceof ServerLevel server) || !WindTurbineSites.get(server).near(core))
+        return (!(level instanceof ServerLevel server) || !WindTurbineSites.near(server, core))
                 && super.placementClear(level, core, facing);
     }
 

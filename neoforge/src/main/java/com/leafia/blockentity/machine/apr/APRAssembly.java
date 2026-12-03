@@ -21,6 +21,7 @@
 package com.leafia.blockentity.machine.apr;
 
 import com.hbm.blocks.multiblock.MultiblockCoreBlock;
+import com.hbm.uninos.graph.PhysicalGraph;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.CursedBlocks;
 import com.leafia.blocks.machine.apr.APRComponentBlock;
@@ -30,8 +31,6 @@ import com.leafia.blocks.machine.apr.APRPowerOutletBlock;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.Arrays;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -42,7 +41,6 @@ import org.jspecify.annotations.Nullable;
 public final class APRAssembly {
     private static final long[] NONE = new long[0];
     private static final APRComponentBlock.Type[] COMPONENT_TYPES = APRComponentBlock.Type.values();
-    private static final Map<ServerLevel, APRAssembly> LEVELS = new WeakHashMap<>();
     private final Long2IntOpenHashMap cells = new Long2IntOpenHashMap(),
             chunks = new Long2IntOpenHashMap();
     private final LongOpenHashSet attached = new LongOpenHashSet();
@@ -70,7 +68,7 @@ public final class APRAssembly {
                     && !(ChunkUtil.blockEntityIfLoaded(server, position)
                             instanceof APRFluidIOBlockEntity)) return false;
         }
-        bindPorts(core, server);
+        bindPorts(core, server, true);
         core.structureReadable(true);
         return true;
     }
@@ -96,15 +94,16 @@ public final class APRAssembly {
         return type == required;
     }
 
-    private static void bindPorts(APRCoreBlockEntity core, ServerLevel server) {
+    private static void bindPorts(APRCoreBlockEntity core, ServerLevel server, boolean redraw) {
         if (ChunkUtil.blockEntityIfLoaded(server, core.getBlockPos().below(5))
                 instanceof APRPowerOutletBlockEntity outlet) outlet.refreshCore();
         for (var entry : core.requirements.long2ByteEntrySet())
             if (entry.getByteValue() == APRRequirements.SUPPORT) {
                 var position = core.getBlockPos().offset(BlockPos.of(entry.getLongKey()));
                 if (ChunkUtil.blockEntityIfLoaded(server, position)
-                        instanceof APRFluidIOBlockEntity port)
-                    port.bind(core.getBlockPos(), core.radius(closest(core, position)));
+                                instanceof APRFluidIOBlockEntity port
+                        && port.bind(core.getBlockPos(), core.radius(closest(core, position)))
+                        && redraw) PhysicalGraph.refreshAround(server, position);
             }
     }
 
@@ -125,7 +124,10 @@ public final class APRAssembly {
 
     public static void attach(APRCoreBlockEntity core) {
         var server = (ServerLevel) core.getLevel();
-        var index = LEVELS.computeIfAbsent(server, key -> new APRAssembly());
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$aprAssembly();
+        if (index == null)
+            ((com.leafia.extprop.CursedLevelState) (server))
+                    .leafia$aprAssembly(index = new APRAssembly());
         long owner = core.getBlockPos().asLong();
         if (index.attached.add(owner)) {
             var usedChunks = new LongOpenHashSet();
@@ -143,7 +145,7 @@ public final class APRAssembly {
     public static void detach(APRCoreBlockEntity core) {
         if (!(core.getLevel() instanceof ServerLevel server)) return;
         core.structureReadable(false);
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$aprAssembly();
         long owner = core.getBlockPos().asLong();
         if (index == null || !index.attached.remove(owner)) return;
         var usedChunks = new LongOpenHashSet();
@@ -168,11 +170,11 @@ public final class APRAssembly {
         }
         core.structureReadable(readable);
         if (invalid != null) core.disassemble(invalid);
-        else if (readable) bindPorts(core, server);
+        else if (readable) bindPorts(core, server, false);
     }
 
     public static void changed(ServerLevel server, BlockPos position) {
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$aprAssembly();
         if (index == null) return;
         long[] affected = index.snapshot(index.cells, position.asLong());
         for (long owner : affected) {
@@ -191,7 +193,7 @@ public final class APRAssembly {
     }
 
     public static void chunkReadabilityChanged(ServerLevel server, long chunk, boolean readable) {
-        var index = LEVELS.get(server);
+        var index = ((com.leafia.extprop.CursedLevelState) (server)).leafia$aprAssembly();
         if (index == null) return;
         for (long owner : index.snapshot(index.chunks, chunk))
             if (ChunkUtil.blockEntityIfLoaded(server, BlockPos.of(owner))
@@ -199,10 +201,6 @@ public final class APRAssembly {
                 if (readable) refresh(core, server);
                 else core.structureReadable(false);
             }
-    }
-
-    public static void clear() {
-        LEVELS.clear();
     }
 
     private void insert(Long2IntOpenHashMap heads, long key, long owner) {

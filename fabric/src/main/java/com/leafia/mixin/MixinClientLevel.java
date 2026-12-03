@@ -20,8 +20,17 @@
 
 package com.leafia.mixin;
 
+import com.leafia.client.CursedClientLevel;
+import com.leafia.client.DigammaClientEffects;
+import com.leafia.client.FalloutFieldsClient;
 import com.leafia.client.RBMKJumpEffects;
+import com.leafia.client.SeismicPresentation;
+import com.leafia.client.render.DfcClientEffects;
+import com.leafia.client.render.NullApparitions;
 import com.leafia.client.render.SellacityWeather;
+import com.leafia.client.render.TomClientEffects;
+import com.leafia.client.render.TurbineHighlights;
+import com.leafia.client.sound.AMRifleAudio;
 import com.leafia.particle.CursedParticles;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -36,12 +45,89 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientLevel.class)
-public abstract class MixinClientLevel {
+public abstract class MixinClientLevel implements CursedClientLevel {
+    @Unique
+    private final FalloutFieldsClient.LevelState leafia$fallout =
+            new FalloutFieldsClient.LevelState();
+
+    @Unique
+    private final DigammaClientEffects.LevelState leafia$digamma =
+            new DigammaClientEffects.LevelState();
+
+    @Unique
+    private final SeismicPresentation.LevelState leafia$seismic =
+            new SeismicPresentation.LevelState();
+
+    @Unique
+    private final RBMKJumpEffects.LevelState leafia$rbmkJumps = new RBMKJumpEffects.LevelState();
+
+    @Unique
+    private final DfcClientEffects.LevelState leafia$dfc = new DfcClientEffects.LevelState();
+
+    @Unique
+    private final NullApparitions.LevelState leafia$apparitions = new NullApparitions.LevelState();
+
+    @Unique
+    private final TomClientEffects.LevelState leafia$tom = new TomClientEffects.LevelState();
+
+    @Unique
+    private final TurbineHighlights.LevelState leafia$turbineHighlights =
+            new TurbineHighlights.LevelState();
+
+    @Unique
+    private final AMRifleAudio.LevelState leafia$amRifleFans = new AMRifleAudio.LevelState();
+
+    @Override
+    public FalloutFieldsClient.LevelState leafia$fallout() {
+        return leafia$fallout;
+    }
+
+    @Override
+    public DigammaClientEffects.LevelState leafia$digamma() {
+        return leafia$digamma;
+    }
+
+    @Override
+    public SeismicPresentation.LevelState leafia$seismic() {
+        return leafia$seismic;
+    }
+
+    @Override
+    public RBMKJumpEffects.LevelState leafia$rbmkJumps() {
+        return leafia$rbmkJumps;
+    }
+
+    @Override
+    public DfcClientEffects.LevelState leafia$dfc() {
+        return leafia$dfc;
+    }
+
+    @Override
+    public NullApparitions.LevelState leafia$apparitions() {
+        return leafia$apparitions;
+    }
+
+    @Override
+    public TomClientEffects.LevelState leafia$tom() {
+        return leafia$tom;
+    }
+
+    @Override
+    public TurbineHighlights.LevelState leafia$turbineHighlights() {
+        return leafia$turbineHighlights;
+    }
+
+    @Override
+    public AMRifleAudio.LevelState leafia$amRifleFans() {
+        return leafia$amRifleFans;
+    }
+
     @WrapOperation(
             method = "tickWeatherEffects",
             at =

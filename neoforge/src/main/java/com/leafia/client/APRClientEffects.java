@@ -151,7 +151,7 @@ public final class APRClientEffects {
                 Minecraft.getInstance().getSoundManager().stop(sound);
                 sound = null;
             }
-            if (audible && !turbine && Minecraft.getInstance().level == owner.getLevel())
+            if (audible && !turbine)
                 owner.getLevel()
                         .playLocalSound(
                                 owner.getBlockPos(),
@@ -192,9 +192,7 @@ public final class APRClientEffects {
 
             @Override
             public void tick() {
-                if (owner.isRemoved()
-                        || Minecraft.getInstance().level != owner.getLevel()
-                        || !playing) {
+                if (!playing) {
                     stop();
                     return;
                 }

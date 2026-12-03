@@ -20,41 +20,45 @@
 
 package com.leafia.blockentity.machine;
 
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import com.hbm.entity.projectile.MeteorEntity;
 import com.leafia.data.CursedWorldData;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class MeteorDiverters {
-    private static final Map<ServerLevel, Long2ObjectOpenHashMap<MeteorDiverterBlockEntity>>
-            LOADED = new Reference2ObjectOpenHashMap<>();
-
     private MeteorDiverters() {}
 
     public static void loaded(ServerLevel level, MeteorDiverterBlockEntity diverter) {
-        LOADED.computeIfAbsent(level, ignored -> new Long2ObjectOpenHashMap<>())
+        ((com.leafia.extprop.CursedLevelState) (level))
+                .leafia$meteorDiverters()
                 .put(diverter.getBlockPos().asLong(), diverter);
+        ForeignBridges.of(diverter).bind(new Indexed(diverter));
     }
 
-    public static void removed(ServerLevel level, MeteorDiverterBlockEntity diverter) {
-        var loaded = LOADED.get(level);
-        if (loaded != null
-                && loaded.remove(diverter.getBlockPos().asLong(), diverter)
-                && loaded.isEmpty()) LOADED.remove(level);
-    }
+    private record Indexed(MeteorDiverterBlockEntity diverter) implements Binding {
+        @Override
+        public void sever() {
+            ((com.leafia.extprop.CursedLevelState) (((ServerLevel) diverter.getLevel())))
+                    .leafia$meteorDiverters()
+                    .remove(diverter.getBlockPos().asLong(), diverter);
+        }
 
-    public static void clear() {
-        LOADED.clear();
+        @Override
+        public void rearm(BlockEntity be) {
+            ((com.leafia.extprop.CursedLevelState) (((ServerLevel) diverter.getLevel())))
+                    .leafia$meteorDiverters()
+                    .put(diverter.getBlockPos().asLong(), diverter);
+        }
     }
 
     public static boolean protects(ServerLevel level, double x, double z) {
-        var loaded = LOADED.get(level);
-        if (loaded == null) return false;
+        var loaded = ((com.leafia.extprop.CursedLevelState) (level)).leafia$meteorDiverters();
+        if (loaded.isEmpty()) return false;
         long radius = CursedWorldData.DIVERTER_RADIUS_CHUNKS.get();
         int chunkX = chunk(x), chunkZ = chunk(z);
         for (var diverter : loaded.values()) {

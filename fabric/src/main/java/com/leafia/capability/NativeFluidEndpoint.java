@@ -36,8 +36,7 @@ public interface NativeFluidEndpoint {
 
     static @Nullable NativeFluidEndpoint ownerAt(
             Level level, BlockPos position, BlockState state, @Nullable BlockEntity entity) {
-        if (entity instanceof NativeFluidEndpoint endpoint)
-            return entity.isRemoved() ? null : endpoint;
+        if (entity instanceof NativeFluidEndpoint endpoint) return endpoint;
         if (!MultiblockSurface.isFoldedCell(state)) return null;
         return MultiblockSurface.resolveOwner(level, position, state, null)
                         instanceof NativeFluidEndpoint endpoint

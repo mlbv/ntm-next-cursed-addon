@@ -21,13 +21,9 @@
 package com.leafia.blocks.machine.apr;
 
 import com.hbm.items.CreativeContents;
-import com.hbm.platform.ServerEvents;
-import com.leafia.blockentity.machine.apr.APRAssembly;
 import com.leafia.blocks.CursedBlocks;
 import com.leafia.items.CursedCreativeContents;
-import java.util.function.Consumer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 
 public final class APRContent {
@@ -35,8 +31,6 @@ public final class APRContent {
     private APRContent() {}
 
     public static void register() {
-        final Consumer<MinecraftServer> callback = server -> APRAssembly.clear();
-        ServerEvents.STOPPING.add(callback);
         CursedCreativeContents.insertBefore(
                 CreativeContents.Tab.MACHINES,
                 Identifier.parse("leafia:apr_component"),

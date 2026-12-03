@@ -24,7 +24,6 @@ import com.hbm.items.ModDataComponents;
 import com.hbm.items.machine.FluidIdentifierData;
 import com.hbm.items.machine.FluidIdentifierItem;
 import com.hbm.platform.Platform;
-import com.hbm.util.ChunkUtil;
 import com.leafia.sound.CursedSounds;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -205,11 +204,8 @@ public final class PWRStorage implements Container {
         if (PWRFuelTransfer.transactionOpen()
                 || failureInProgress()
                 || !live
-                || owner.isRemoved()
                 || !(owner instanceof PWRComponentBlockEntity part)
-                || !part.ownsStorage(this)
-                || ChunkUtil.blockEntityIfLoaded(owner.getLevel(), owner.getBlockPos()) != owner)
-            return false;
+                || !part.ownsStorage(this)) return false;
         var input = resources.get(1).copy();
         var output = resources.get(2).copy();
         boolean drained =
@@ -342,8 +338,6 @@ public final class PWRStorage implements Container {
     @Override
     public boolean stillValid(Player player) {
         return !(owner instanceof PWRComponentBlockEntity part && !part.ownsStorage(this))
-                && !owner.isRemoved()
-                && ChunkUtil.blockEntityIfLoaded(owner.getLevel(), owner.getBlockPos()) == owner
                 && player.isWithinBlockInteractionRange(owner.getBlockPos(), 4);
     }
 

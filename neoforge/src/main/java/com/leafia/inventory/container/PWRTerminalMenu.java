@@ -20,10 +20,10 @@
 
 package com.leafia.inventory.container;
 
+import com.hbm.capability.ForeignBridges;
 import com.hbm.inventory.container.BlockEntityMenu;
 import com.hbm.packet.PacketWire;
 import com.hbm.platform.Platform;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.pwr.PWRControls;
 import com.leafia.blockentity.machine.pwr.PWRFuelTransfer;
 import com.leafia.blockentity.machine.pwr.PWRMenuView;
@@ -78,6 +78,10 @@ public final class PWRTerminalMenu extends BlockEntityMenu<PWRTerminalBlockEntit
                             view.fuels().get(i),
                             0,
                             0));
+        if (session != null) {
+            ForeignBridges.of(session.choice().owner()).bind(this);
+            for (var fuel : session.fuelOwners()) ForeignBridges.of(fuel).bind(this);
+        }
     }
 
     public PWRMenuView view() {
@@ -136,13 +140,19 @@ public final class PWRTerminalMenu extends BlockEntityMenu<PWRTerminalBlockEntit
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         var terminal = blockEntity();
-        return !terminal.isRemoved()
-                && player.level() == terminal.getLevel()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), terminal.getBlockPos()) == terminal
+        return player.level() == terminal.getLevel()
                 && player.isWithinBlockInteractionRange(terminal.getBlockPos(), 4)
                 && (session == null || terminal.matches(session));
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        if (session == null) return;
+        ForeignBridges.of(session.choice().owner()).unbind(this);
+        for (var fuel : session.fuelOwners()) ForeignBridges.of(fuel).unbind(this);
     }
 
     @Override

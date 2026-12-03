@@ -20,59 +20,58 @@
 
 package com.leafia.client.sound;
 
+import com.leafia.client.CursedClientLevel;
 import com.leafia.packet.AMRifleFanPayload;
 import com.leafia.sound.CursedSounds;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 
 public final class AMRifleAudio {
-    private static final Long2ObjectOpenHashMap<Fan> FANS = new Long2ObjectOpenHashMap<>();
+    public static final class LevelState {
+        private final Long2ObjectOpenHashMap<Fan> fans = new Long2ObjectOpenHashMap<>();
+    }
 
     private AMRifleAudio() {}
 
     public static void receive(AMRifleFanPayload message) {
+        var client = Minecraft.getInstance();
+        var level = client.level;
+        if (level == null) return;
+        var fans = CursedClientLevel.of(level).leafia$amRifleFans().fans;
         if (message.volume == 0) {
-            var fan = FANS.remove(message.soundId);
+            var fan = fans.remove(message.soundId);
             if (fan != null) fan.cancel();
             return;
         }
-        var client = Minecraft.getInstance();
-        if (client.level == null) return;
-        var entity = client.level.getEntity(message.entityId);
+        var entity = level.getEntity(message.entityId);
         if (entity == null) return;
-        var fan = FANS.get(message.soundId);
-        if (fan != null && (fan.entity != entity || fan.level != client.level || fan.isStopped())) {
+        var fan = fans.get(message.soundId);
+        if (fan != null && (fan.entity != entity || fan.isStopped())) {
             fan.cancel();
-            FANS.remove(message.soundId);
+            fans.remove(message.soundId);
             fan = null;
         }
         if (fan == null) {
-            fan = new Fan(client.level, entity, message.soundId);
-            FANS.put(message.soundId, fan);
+            fan = new Fan(fans, entity, message.soundId);
+            fans.put(message.soundId, fan);
         }
         fan.refresh(message);
         if (!client.getSoundManager().isActive(fan)) client.getSoundManager().play(fan);
     }
 
-    public static void clear() {
-        for (var fan : FANS.values()) fan.cancel();
-        FANS.clear();
-    }
-
     private static final class Fan extends AbstractTickableSoundInstance {
-        private final ClientLevel level;
+        private final Long2ObjectOpenHashMap<Fan> fans;
         private final Entity entity;
         private final long id;
         private long stamp;
 
-        Fan(ClientLevel level, Entity entity, long id) {
+        Fan(Long2ObjectOpenHashMap<Fan> fans, Entity entity, long id) {
             super(CursedSounds.FAN.get(), SoundSource.PLAYERS, RandomSource.create());
-            this.level = level;
+            this.fans = fans;
             this.entity = entity;
             this.id = id;
             looping = true;
@@ -89,7 +88,7 @@ public final class AMRifleAudio {
         void refresh(AMRifleFanPayload message) {
             volume = message.volume;
             pitch = message.pitch;
-            stamp = level.getGameTime();
+            stamp = entity.level().getGameTime();
             position();
         }
 
@@ -99,11 +98,9 @@ public final class AMRifleAudio {
 
         @Override
         public void tick() {
-            if (Minecraft.getInstance().level != level
-                    || entity.isRemoved()
-                    || level.getGameTime() > stamp + 40) {
+            if (entity.isRemoved() || entity.level().getGameTime() > stamp + 40) {
                 stop();
-                if (FANS.get(id) == this) FANS.remove(id);
+                if (fans.get(id) == this) fans.remove(id);
                 return;
             }
             position();

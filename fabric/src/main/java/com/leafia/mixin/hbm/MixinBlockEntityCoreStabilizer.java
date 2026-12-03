@@ -133,6 +133,11 @@ abstract class MixinBlockEntityCoreStabilizer extends MachineBlockEntity
         return leafia$lens;
     }
 
+    @Inject(method = "appendReadout", at = @At("HEAD"), cancellable = true)
+    private void leafia$readout(CallbackInfo callback) {
+        if (DfcRuntimeData.enabled()) callback.cancel();
+    }
+
     @Inject(method = "getMaxPower", at = @At("HEAD"), cancellable = true)
     private void leafia$capacity(CallbackInfoReturnable<Long> callback) {
         if (DfcRuntimeData.enabled()) callback.setReturnValue(10_000_000_000_000L);

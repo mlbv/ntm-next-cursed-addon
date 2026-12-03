@@ -264,6 +264,11 @@ abstract class MixinBlockEntityCoreReceiver extends MachineBlockEntity
         return DfcRuntimeData.enabled() ? leafia$sending : FluidTankHandler.NO_TANKS;
     }
 
+    @Inject(method = "appendReadout", at = @At("HEAD"), cancellable = true)
+    private void leafia$readout(CallbackInfo callback) {
+        if (DfcRuntimeData.enabled()) callback.cancel();
+    }
+
     @Inject(method = "receiveLaserEnergy", at = @At("HEAD"), cancellable = true)
     private void leafia$beam(
             Level world, BlockPos position, long amount, Direction travel, CallbackInfo callback) {

@@ -70,7 +70,7 @@ public final class APRFluidIOBlockEntity extends BlockEntity
         super(type, position, state);
     }
 
-    void bind(BlockPos position, int radius) {
+    boolean bind(BlockPos position, int radius) {
         boolean changed = !position.equals(target) || boundRadius != radius;
         if (changed) {
             target = position.immutable();
@@ -82,6 +82,7 @@ public final class APRFluidIOBlockEntity extends BlockEntity
         }
         owner.refresh(level, target);
         if (changed) Caps.invalidateCaps(level, worldPosition);
+        return changed;
     }
 
     void publishLayout(APRCoreBlockEntity core) {
@@ -178,6 +179,12 @@ public final class APRFluidIOBlockEntity extends BlockEntity
     @Override
     public void onGraphLoad(ServerLevel server) {
         if (target != null) owner.refresh(server, target);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        owner.release();
     }
 
     @Override

@@ -23,7 +23,6 @@ package com.leafia.inventory.container;
 import com.hbm.inventory.container.BlockEntityMenu;
 import com.hbm.packet.PacketWire;
 import com.hbm.platform.Platform;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.ControlPanelBlockEntity;
 import com.leafia.control.ControlPanel;
 import com.leafia.control.EditOutcome;
@@ -321,11 +320,8 @@ public final class ControlPanelMenu extends BlockEntityMenu<ControlPanelBlockEnt
     }
 
     @Override
-    public boolean stillValid(Player player) {
-        return !blockEntity().isRemoved()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), blockEntity().getBlockPos())
-                        == blockEntity()
-                && player.distanceToSqr(Vec3.atCenterOf(blockEntity().getBlockPos())) <= 64;
+    protected boolean usableBy(Player player) {
+        return player.distanceToSqr(Vec3.atCenterOf(blockEntity().getBlockPos())) <= 64;
     }
 
     @Override

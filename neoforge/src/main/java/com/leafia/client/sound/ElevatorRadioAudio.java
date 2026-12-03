@@ -23,7 +23,6 @@ package com.leafia.client.sound;
 import com.hbm.sound.SoundHandle;
 import com.leafia.entity.logic.ElevatorCabinEntity;
 import com.leafia.sound.CursedSounds;
-import java.util.IdentityHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -31,17 +30,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 
 public final class ElevatorRadioAudio {
-    private static final IdentityHashMap<ElevatorCabinEntity, Radio> PLAYING =
-            new IdentityHashMap<>();
-
     private ElevatorRadioAudio() {}
 
     public static void tick(ElevatorCabinEntity cabin) {
         int selected = cabin.music();
-        var current = PLAYING.get(cabin);
+        var current = (Radio) cabin.radioLoop;
         if (current != null && current.track != selected) {
             current.stop();
-            PLAYING.remove(cabin);
+            cabin.radioLoop = null;
             current = null;
         }
         if (selected < 0) return;
@@ -49,19 +45,15 @@ public final class ElevatorRadioAudio {
             throw new IllegalStateException("Unknown elevator radio track " + selected);
         if (current == null) {
             current = new Radio(cabin, selected);
-            PLAYING.put(cabin, current);
+            cabin.radioLoop = current;
         }
         current.start();
     }
 
     public static void removed(ElevatorCabinEntity cabin) {
-        var audio = PLAYING.remove(cabin);
+        var audio = cabin.radioLoop;
+        cabin.radioLoop = null;
         if (audio != null) audio.stop();
-    }
-
-    public static void clear() {
-        for (var audio : PLAYING.values()) audio.stop();
-        PLAYING.clear();
     }
 
     private static final class Radio implements SoundHandle {
@@ -91,7 +83,7 @@ public final class ElevatorRadioAudio {
                 Minecraft.getInstance().getSoundManager().stop(sound);
                 sound = null;
             }
-            if (end && Minecraft.getInstance().level == cabin.level())
+            if (end)
                 cabin.level()
                         .playLocalSound(
                                 cabin.getX(),
@@ -134,9 +126,7 @@ public final class ElevatorRadioAudio {
 
             @Override
             public void tick() {
-                if (!requested
-                        || cabin.isRemoved()
-                        || Minecraft.getInstance().level != cabin.level()) {
+                if (!requested) {
                     stop();
                     return;
                 }

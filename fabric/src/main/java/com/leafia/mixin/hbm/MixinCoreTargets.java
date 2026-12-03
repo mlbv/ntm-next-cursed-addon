@@ -25,6 +25,7 @@ import com.hbm.blockentity.machine.*;
 import com.hbm.blockentity.machine.dfc.*;
 import com.hbm.blocks.machine.CoreComponentBlock;
 import com.hbm.sound.SoundHandle;
+import com.leafia.blockentity.PeerLink;
 import com.leafia.blockentity.machine.dfc.DfcAiming;
 import com.leafia.blockentity.machine.dfc.DfcAudioOwner;
 import com.leafia.blockentity.machine.dfc.DfcRuntimeData;
@@ -56,7 +57,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class MixinCoreTargets extends MachineBlockEntity implements DfcTarget, DfcAudioOwner {
     @Unique private static final int LEAFIA_TARGET_UNIT = 17;
     @Unique private BlockPos leafia$target = BlockPos.ZERO;
-    @Unique private @Nullable DfcChamberBlockEntity leafia$targetCore;
+    @Unique private final PeerLink<DfcChamberBlockEntity> leafia$targetCore = new PeerLink<>();
+    @Unique private volatile CoreSample leafia$coreSample = CoreSample.NONE;
 
     protected MixinCoreTargets(
             BlockEntityType<?> type, BlockPos position, BlockState state, int slots) {
@@ -95,12 +97,22 @@ abstract class MixinCoreTargets extends MachineBlockEntity implements DfcTarget,
 
     @Override
     public @Nullable DfcChamberBlockEntity dfc$lastCore() {
-        return leafia$targetCore;
+        return leafia$targetCore.get();
     }
 
     @Override
     public void dfc$lastCore(@Nullable DfcChamberBlockEntity core) {
-        leafia$targetCore = core;
+        leafia$targetCore.set(core);
+    }
+
+    @Override
+    public CoreSample dfc$coreSample() {
+        return leafia$coreSample;
+    }
+
+    @Override
+    public void dfc$coreSample(CoreSample sample) {
+        leafia$coreSample = sample;
     }
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
@@ -176,6 +188,7 @@ abstract class MixinCoreTargets extends MachineBlockEntity implements DfcTarget,
 
     @Override
     public void setRemoved() {
+        leafia$targetCore.set(null);
         if (leafia$sound != null) leafia$sound.stop();
         super.setRemoved();
     }

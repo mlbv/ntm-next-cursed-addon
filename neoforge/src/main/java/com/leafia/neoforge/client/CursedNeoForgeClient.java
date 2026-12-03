@@ -136,7 +136,6 @@ import com.leafia.client.render.TurbineHighlights;
 import com.leafia.client.render.TurbineItemModel;
 import com.leafia.client.render.TurbineMeshes;
 import com.leafia.client.render.WindTurbineRenderers;
-import com.leafia.client.sound.ElevatorRadioAudio;
 import com.leafia.entity.CursedEntities;
 import com.leafia.handler.cataclysm.CataclysmClientState;
 import com.leafia.hazard.CursedAdvisorWarnings;
@@ -192,13 +191,8 @@ public final class CursedNeoForgeClient {
                     CataclysmClientState.clear();
                     TomClientEffects.clear();
                     ShieldTextures.reload();
-                    TurbineHighlights.clear();
-                    AMRifleClient.clear();
-                    FalloutFieldsClient.clear();
-                    ElevatorRadioAudio.clear();
                     LaserClient.clear();
                     SeismicClientState.clear();
-                    SeismicPresentation.clear();
                 });
         NeoForge.EVENT_BUS.addListener(
                 (LoggingOut event) -> {
@@ -209,13 +203,8 @@ public final class CursedNeoForgeClient {
                     CataclysmClientState.clear();
                     TomClientEffects.clear();
                     ShieldTextures.reload();
-                    TurbineHighlights.clear();
-                    AMRifleClient.clear();
-                    FalloutFieldsClient.clear();
-                    ElevatorRadioAudio.clear();
                     LaserClient.clear();
                     SeismicClientState.clear();
-                    SeismicPresentation.clear();
                 });
         NeoForge.EVENT_BUS.addListener(
                 (Post event) -> {
@@ -482,7 +471,6 @@ public final class CursedNeoForgeClient {
                                         FluorescentLightMeshes.reload();
                                         TurbineMeshes.reload();
                                         TurbineHighlights.reload();
-                                        AMRifleClient.clear();
                                         ShieldMeshes.reload();
                                         RBMKJumpEffects.reload();
                                         TomPostEffects.close();

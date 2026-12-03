@@ -25,6 +25,7 @@ import com.hbm.blockentity.machine.dfc.DfcChamberBlockEntity;
 import com.hbm.blocks.machine.CoreComponentBlock;
 import com.hbm.packet.SyncUnitSchema;
 import com.hbm.sound.SoundHandle;
+import com.leafia.blockentity.PeerLink;
 import com.leafia.client.DfcClientComponentTick;
 import com.leafia.control.endpoint.BlockEntityControllable;
 import io.netty.buffer.ByteBuf;
@@ -41,7 +42,8 @@ import org.jspecify.annotations.Nullable;
 public abstract class DfcTargetMachine extends MachineBlockEntity
         implements DfcTarget, MenuProvider, SyncUnitSchema, DfcAudioOwner, BlockEntityControllable {
     private BlockPos target;
-    private @Nullable DfcChamberBlockEntity core;
+    private final PeerLink<DfcChamberBlockEntity> core = new PeerLink<>();
+    private volatile CoreSample coreSample = CoreSample.NONE;
 
     protected DfcTargetMachine(
             BlockEntityType<?> type, BlockPos position, BlockState state, int slots) {
@@ -50,15 +52,16 @@ public abstract class DfcTargetMachine extends MachineBlockEntity
     }
 
     protected @Nullable DfcChamberBlockEntity resolveCore() {
-        core =
+        var found =
                 DfcRuntimeData.enabled()
                         ? DfcAiming.core(
                                 level, worldPosition, target, DfcRuntimeData.COMPONENT_RANGE.get())
                         : null;
-        if (core != null)
-            ((com.leafia.blockentity.machine.dfc.DfcCore) (core))
+        core.set(found);
+        if (found != null)
+            ((com.leafia.blockentity.machine.dfc.DfcCore) (found))
                     .dfc$component(worldPosition.asLong());
-        return core;
+        return found;
     }
 
     @Override
@@ -87,12 +90,22 @@ public abstract class DfcTargetMachine extends MachineBlockEntity
 
     @Override
     public @Nullable DfcChamberBlockEntity dfc$lastCore() {
-        return core;
+        return core.get();
     }
 
     @Override
     public void dfc$lastCore(@Nullable DfcChamberBlockEntity value) {
-        core = value;
+        core.set(value);
+    }
+
+    @Override
+    public CoreSample dfc$coreSample() {
+        return coreSample;
+    }
+
+    @Override
+    public void dfc$coreSample(CoreSample sample) {
+        coreSample = sample;
     }
 
     @Override
@@ -170,6 +183,7 @@ public abstract class DfcTargetMachine extends MachineBlockEntity
 
     @Override
     public void setRemoved() {
+        core.set(null);
         if (leafia$sound != null) leafia$sound.stop();
         super.setRemoved();
     }

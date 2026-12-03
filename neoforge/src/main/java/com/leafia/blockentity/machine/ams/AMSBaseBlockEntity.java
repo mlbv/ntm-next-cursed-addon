@@ -475,8 +475,7 @@ public final class AMSBaseBlockEntity extends MachineBlockEntity
 
     @Override
     public boolean stillValid(Player player) {
-        return ChunkUtil.blockEntityIfLoaded(level, worldPosition) == this
-                && player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
+        return player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
     }
 
     @Override
@@ -492,6 +491,16 @@ public final class AMSBaseBlockEntity extends MachineBlockEntity
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new AMSBaseMenu(id, inventory, this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        east.release();
+        west.release();
+        south.release();
+        north.release();
+        emitter.release();
     }
 
     @Override

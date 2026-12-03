@@ -22,7 +22,6 @@ package com.leafia.blockentity.machine;
 
 import com.hbm.util.ChunkUtil;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -36,9 +35,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 final class WindObstructionQuery implements AutoCloseable {
-    private static final ReferenceOpenHashSet<WindObstructionQuery> ACTIVE =
-            new ReferenceOpenHashSet<>();
-
     enum Result {
         PENDING,
         CLEAR,
@@ -58,7 +54,7 @@ final class WindObstructionQuery implements AutoCloseable {
         this.level = level;
         this.origin = origin.immutable();
         this.angle = angle + 180;
-        ACTIVE.add(this);
+        WindChunkClaims.of(level).active.add(this);
     }
 
     Result poll() {
@@ -105,21 +101,19 @@ final class WindObstructionQuery implements AutoCloseable {
     }
 
     static void tick(MinecraftServer server) {
-        if (ACTIVE.isEmpty()) return;
-        for (WindObstructionQuery query : ACTIVE.toArray(new WindObstructionQuery[0]))
-            if (query.level.getServer() == server) query.poll();
-    }
-
-    static void stop(MinecraftServer server) {
-        for (WindObstructionQuery query : ACTIVE.toArray(new WindObstructionQuery[0]))
-            if (query.level.getServer() == server) query.close();
+        for (ServerLevel level : server.getAllLevels()) {
+            var claims = ((com.leafia.extprop.CursedLevelState) (level)).leafia$windClaims();
+            if (claims == null || claims.active.isEmpty()) continue;
+            for (WindObstructionQuery query : claims.active.toArray(new WindObstructionQuery[0]))
+                query.poll();
+        }
     }
 
     @Override
     public void close() {
         if (closed) return;
         closed = true;
-        ACTIVE.remove(this);
+        ((com.leafia.extprop.CursedLevelState) (level)).leafia$windClaims().active.remove(this);
         var iterator = held.iterator();
         while (iterator.hasNext()) WindChunkClaims.release(level, iterator.nextLong());
         held.clear();

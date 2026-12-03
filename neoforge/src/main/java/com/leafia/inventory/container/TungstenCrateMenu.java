@@ -23,7 +23,6 @@ package com.leafia.inventory.container;
 import com.hbm.blockentity.machine.storage.CrateTungstenBlockEntity;
 import com.hbm.blockentity.machine.storage.CrateType;
 import com.hbm.inventory.container.CrateMenu;
-import com.hbm.util.ChunkUtil;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -41,10 +40,8 @@ public final class TungstenCrateMenu extends CrateMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
-        return !crate.isRemoved()
-                && crate.getLevel() == player.level()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), crate.getBlockPos()) == crate
+    protected boolean usableBy(Player player) {
+        return crate.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(crate.getBlockPos())) <= 64;
     }
 }

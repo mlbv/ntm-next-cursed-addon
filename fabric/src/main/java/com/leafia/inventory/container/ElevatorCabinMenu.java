@@ -97,7 +97,7 @@ public final class ElevatorCabinMenu extends NtmContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return owner == null || owner.near(player);
     }
 

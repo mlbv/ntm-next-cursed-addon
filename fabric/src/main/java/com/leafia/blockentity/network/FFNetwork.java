@@ -20,6 +20,8 @@
 
 package com.leafia.blockentity.network;
 
+import com.hbm.capability.Binding;
+import com.hbm.capability.ForeignBridges;
 import com.hbm.inventory.fluid.NTMFluidProperties;
 import com.hbm.uninos.graph.LevelNodeGraph;
 import com.hbm.uninos.graph.NodeNetwork;
@@ -37,29 +39,57 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
+import org.jspecify.annotations.Nullable;
 
 public final class FFNetwork {
     private static final long LINK_TICKS = 60;
+    private static final Dead DEAD = new Dead();
 
     private FFNetwork() {}
 
+    private static final class Endpoint implements Binding {
+        FFConnector connector;
+
+        Endpoint(FFConnector connector) {
+            this.connector = connector;
+        }
+
+        @Override
+        public void sever() {
+            connector = DEAD;
+        }
+
+        @Override
+        public void rearm(BlockEntity be) {
+            connector = (FFConnector) be;
+        }
+    }
+
+    private static final class Dead implements FFReceiver, FFProvider {
+        @Override
+        public boolean canConnectFF(@Nullable Direction side) {
+            return false;
+        }
+
+        @Override
+        public @Nullable TaggedFluidTank receiving(TaggedFluidStack offered) {
+            return null;
+        }
+
+        @Override
+        public @Nullable TaggedFluidTank sending(Fluid fluid) {
+            return null;
+        }
+    }
+
     private record Subscription(
-            FFReceiver receiver,
-            BlockPos owner,
-            BlockPos conductor,
-            Direction side,
-            Fluid fluid,
-            long tick) {}
+            Endpoint endpoint, BlockPos conductor, Direction side, Fluid fluid, long tick) {}
 
     private record Offer(
-            FFProvider provider,
-            BlockPos owner,
-            BlockPos conductor,
-            Direction side,
-            TaggedFluidTank tank) {}
+            Endpoint endpoint, BlockPos conductor, Direction side, TaggedFluidTank tank) {}
 
     private static final class State {
-        final IdentityHashMap<FFReceiver, Subscription> subscribers = new IdentityHashMap<>();
+        final IdentityHashMap<Endpoint, Subscription> subscribers = new IdentityHashMap<>();
         final List<Offer> offers = new ArrayList<>();
         boolean settling;
     }
@@ -75,9 +105,9 @@ public final class FFNetwork {
         if (!(drain.distributor instanceof State from)) return;
         State into = state(keep);
         from.subscribers.forEach(
-                (receiver, subscription) ->
+                (endpoint, subscription) ->
                         into.subscribers.merge(
-                                receiver, subscription, (a, b) -> a.tick > b.tick ? a : b));
+                                endpoint, subscription, (a, b) -> a.tick > b.tick ? a : b));
         into.offers.addAll(from.offers);
     }
 
@@ -94,18 +124,27 @@ public final class FFNetwork {
                 || !graph.isOpenAt(target.asLong(), towardTarget.getOpposite())) return;
         NodeNetwork<Fluid> net = graph.networkAt(target.asLong());
         if (net == null) return;
-        BlockPos owner = ((BlockEntity) receiver).getBlockPos();
+        Endpoint endpoint = endpoint(receiver);
         state(net)
                 .subscribers
                 .put(
-                        receiver,
+                        endpoint,
                         new Subscription(
-                                receiver,
-                                owner,
+                                endpoint,
                                 target.immutable(),
                                 towardTarget,
                                 fluid,
                                 level.getGameTime()));
+    }
+
+    private static Endpoint endpoint(FFConnector connector) {
+        var bridges = ForeignBridges.of((BlockEntity) connector);
+        var bound = bridges.bindings();
+        if (bound != null)
+            for (Binding binding : bound) if (binding instanceof Endpoint endpoint) return endpoint;
+        var created = new Endpoint(connector);
+        bridges.bind(created);
+        return created;
     }
 
     public static int provide(
@@ -125,31 +164,21 @@ public final class FFNetwork {
                 && graph.isOpenAt(target.asLong(), incoming)) {
             State state = state(net);
             if (state.settling) throw new IllegalStateException("Reentrant FF network settlement");
+            Endpoint endpoint = endpoint(provider);
             boolean present = false;
             for (Offer offer : state.offers)
-                if (offer.provider == provider && offer.tank == sending) {
+                if (offer.endpoint == endpoint && offer.tank == sending) {
                     present = true;
                     break;
                 }
             if (!present)
-                state.offers.add(
-                        new Offer(
-                                provider,
-                                ((BlockEntity) provider).getBlockPos(),
-                                target.immutable(),
-                                towardTarget,
-                                sending));
+                state.offers.add(new Offer(endpoint, target.immutable(), towardTarget, sending));
             return 0;
         }
         FFReceiver receiving = FFContracts.RECEIVER.at(level, target, targetState, incoming);
         if (receiving == null || receiving == provider) return 0;
         TaggedFluidTank tank = receiving.receiving(sending.contents());
         return tank == null ? 0 : move(sending, tank, sending.contents().amount());
-    }
-
-    private static boolean resident(ServerLevel level, Object owner, BlockPos position) {
-        return ChunkUtil.blockEntityIfLoaded(level, position) == owner
-                && !((BlockEntity) owner).isRemoved();
     }
 
     static void tick(ServerLevel level, LevelNodeGraph<Fluid> graph) {
@@ -163,28 +192,24 @@ public final class FFNetwork {
                         .removeIf(
                                 subscription ->
                                         level.getGameTime() - subscription.tick > LINK_TICKS
-                                                || !resident(
-                                                        level,
-                                                        subscription.receiver,
-                                                        subscription.owner)
                                                 || graph.networkAt(subscription.conductor.asLong())
                                                         != net
                                                 || graph.dataAt(subscription.conductor.asLong())
                                                         != subscription.fluid
-                                                || !subscription.receiver.canConnectFF(
+                                                || !subscription.endpoint.connector.canConnectFF(
                                                         subscription.side));
                 for (Offer offer : state.offers) {
-                    if (!resident(level, offer.provider, offer.owner)
-                            || graph.networkAt(offer.conductor.asLong()) != net
-                            || !offer.provider.canConnectFF(offer.side)
+                    if (graph.networkAt(offer.conductor.asLong()) != net
+                            || !offer.endpoint.connector.canConnectFF(offer.side)
                             || offer.tank.contents().isEmpty()) continue;
                     TaggedFluidStack source = offer.tank.contents();
                     List<TaggedFluidTank> receiving = new ArrayList<>();
                     IdentityHashMap<TaggedFluidTank, Boolean> seen = new IdentityHashMap<>();
                     long totalDemand = 0;
                     for (Subscription subscription : state.subscribers.values()) {
-                        if (subscription.receiver == offer.provider) continue;
-                        TaggedFluidTank target = subscription.receiver.receiving(source);
+                        if (subscription.endpoint == offer.endpoint) continue;
+                        TaggedFluidTank target =
+                                ((FFReceiver) subscription.endpoint.connector).receiving(source);
                         if (target == null
                                 || target == offer.tank
                                 || seen.put(target, Boolean.TRUE) != null

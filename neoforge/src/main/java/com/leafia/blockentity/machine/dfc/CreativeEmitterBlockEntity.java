@@ -24,7 +24,9 @@ import com.hbm.blockentity.machine.dfc.DfcEmitterBlockEntity;
 import com.leafia.blocks.CursedBlockEntities;
 import com.leafia.inventory.container.DfcCreativeEmitterMenu;
 import io.netty.buffer.ByteBuf;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -67,6 +69,9 @@ public final class CreativeEmitterBlockEntity extends DfcEmitterBlockEntity {
         if (units != 0) syncUnitsChanged(1, units);
         networkPackNT(250);
     }
+
+    @Override
+    public void appendReadout(Consumer<Component> lines) {}
 
     public void select(int index) {
         if (index < 0 || index >= pulses.length)

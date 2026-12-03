@@ -326,9 +326,7 @@ public final class SlopBlockEntity extends MachineBlockEntity
 
     @Override
     public boolean stillValid(Player player) {
-        return formed()
-                && ChunkUtil.blockEntityIfLoaded(level, worldPosition) == this
-                && player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
+        return formed() && player.position().distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 128;
     }
 
     @Override

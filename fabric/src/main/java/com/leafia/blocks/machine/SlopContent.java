@@ -20,11 +20,7 @@
 
 package com.leafia.blocks.machine;
 
-import com.hbm.platform.ServerEvents;
-import com.leafia.blockentity.machine.SlopAssembly;
 import com.leafia.entity.effect.Annihilation;
-import java.util.function.Consumer;
-import net.minecraft.server.MinecraftServer;
 
 public final class SlopContent {
 
@@ -32,7 +28,5 @@ public final class SlopContent {
 
     public static void register() {
         Annihilation.register();
-        final Consumer<MinecraftServer> callback = server -> SlopAssembly.clear();
-        ServerEvents.STOPPING.add(callback);
     }
 }

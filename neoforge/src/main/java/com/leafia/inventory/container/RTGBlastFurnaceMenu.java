@@ -68,7 +68,7 @@ public final class RTGBlastFurnaceMenu extends BlockEntityMenu<RTGBlastFurnaceBl
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return blockEntity().stillValid(player);
     }
 }

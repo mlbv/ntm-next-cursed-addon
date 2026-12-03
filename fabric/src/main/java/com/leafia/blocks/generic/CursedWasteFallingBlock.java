@@ -32,14 +32,14 @@ public final class CursedWasteFallingBlock extends FallingBlock {
     public static final MapCodec<CursedWasteFallingBlock> CODEC =
             simpleCodec(CursedWasteFallingBlock::new);
 
+    @Override
+    protected MapCodec<? extends CursedWasteFallingBlock> codec() {
+        return CODEC;
+    }
+
     public CursedWasteFallingBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CursedWasteBlock.CONTAMINATION, 0));
-    }
-
-    @Override
-    protected MapCodec<CursedWasteFallingBlock> codec() {
-        return CODEC;
     }
 
     @Override

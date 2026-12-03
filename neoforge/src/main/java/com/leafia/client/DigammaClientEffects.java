@@ -40,6 +40,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import org.jspecify.annotations.Nullable;
 
 public final class DigammaClientEffects {
     public record Message(Component text, float x, float y, float scale, float lifetime) {}
@@ -54,16 +55,19 @@ public final class DigammaClientEffects {
         }
     }
 
+    public static final class LevelState {
+        private final List<TimedMessage> messages = new ArrayList<>();
+        private long lastTick = Long.MIN_VALUE;
+        private double ambienceVolume;
+        private int beatTicks, vignetteTicks;
+        private int noiseOffset;
+        private double cameraOffset;
+        private float dose, messageTimer, nextMessage = 5;
+    }
+
     private static final Random RANDOM = new Random();
-    private static final List<TimedMessage> MESSAGES = new ArrayList<>();
-    private static ClientLevel level;
-    private static Ambience ambience;
-    private static long lastTick = Long.MIN_VALUE;
-    private static double ambienceVolume;
-    private static int beatTicks, vignetteTicks, staticTicks;
-    private static int noiseOffset;
-    private static double cameraOffset;
-    private static float dose, messageTimer, nextMessage = 5;
+    private static @Nullable Ambience ambience;
+    private static int staticTicks;
 
     private DigammaClientEffects() {}
 
@@ -78,36 +82,29 @@ public final class DigammaClientEffects {
     }
 
     public static void clear() {
-        clearWorld();
+        if (ambience != null) Minecraft.getInstance().getSoundManager().stop(ambience);
+        ambience = null;
+        DigammaPostEffects.close();
         staticTicks = 0;
         CursedWorldClientConfig.forced(false);
     }
 
-    private static void clearWorld() {
-        if (ambience != null) Minecraft.getInstance().getSoundManager().stop(ambience);
-        ambience = null;
-        level = null;
-        lastTick = Long.MIN_VALUE;
-        ambienceVolume = 0;
-        beatTicks = vignetteTicks = 0;
-        noiseOffset = 0;
-        cameraOffset = 0;
-        DigammaPostEffects.close();
-        dose = messageTimer = 0;
-        nextMessage = 5;
-        MESSAGES.clear();
+    private static LevelState state(ClientLevel level) {
+        return CursedClientLevel.of(level).leafia$digamma();
+    }
+
+    private static LevelState current() {
+        return state(Minecraft.getInstance().level);
     }
 
     public static void tick() {
         var client = Minecraft.getInstance();
-        if (client.level != level) {
-            clearWorld();
-            level = client.level;
-        }
+        var level = client.level;
         if (level == null || client.player == null) return;
-        if (!client.isPaused() && GameTime.ticks() != lastTick) {
-            lastTick = GameTime.ticks();
-            if (vignetteTicks > 0) vignetteTicks--;
+        var state = state(level);
+        if (!client.isPaused() && GameTime.ticks() != state.lastTick) {
+            state.lastTick = GameTime.ticks();
+            if (state.vignetteTicks > 0) state.vignetteTicks--;
             if (staticTicks > 0 && --staticTicks == 0) {
                 CursedWorldClientConfig.forced(true);
                 client.getSoundManager()
@@ -138,10 +135,10 @@ public final class DigammaClientEffects {
                                 0,
                                 CursedWorldClientConfig.schizoMode()));
             if (inBiome()) {
-                ambienceVolume = Math.min(ambienceVolume + .01, 1);
-                if (++beatTicks >= 17) {
-                    beatTicks = 0;
-                    vignetteTicks = 10;
+                state.ambienceVolume = Math.min(state.ambienceVolume + .01, 1);
+                if (++state.beatTicks >= 17) {
+                    state.beatTicks = 0;
+                    state.vignetteTicks = 10;
                     client.getSoundManager()
                             .play(
                                     new SimpleSoundInstance(
@@ -158,21 +155,21 @@ public final class DigammaClientEffects {
                                             0,
                                             true));
                 }
-            } else ambienceVolume = Math.max(ambienceVolume - .01, 0);
-            dose = (float) Math.pow(LivingHazards.digamma(client.player) / 10, .666);
-            for (var it = MESSAGES.iterator(); it.hasNext(); ) {
+            } else state.ambienceVolume = Math.max(state.ambienceVolume - .01, 0);
+            state.dose = (float) Math.pow(LivingHazards.digamma(client.player) / 10, .666);
+            for (var it = state.messages.iterator(); it.hasNext(); ) {
                 var message = it.next();
                 message.elapsed += .05F;
                 if (message.elapsed > message.message.lifetime()) it.remove();
             }
-            messageTimer += .05F;
-            if (messageTimer >= nextMessage) {
-                messageTimer = 0;
-                nextMessage = RANDOM.nextFloat() * 3 + 1;
-                if (RANDOM.nextFloat() + .1F < dose) {
+            state.messageTimer += .05F;
+            if (state.messageTimer >= state.nextMessage) {
+                state.messageTimer = 0;
+                state.nextMessage = RANDOM.nextFloat() * 3 + 1;
+                if (RANDOM.nextFloat() + .1F < state.dose) {
                     var text = Component.translatable("gui.digamma_message." + RANDOM.nextInt(10));
                     float offset = RANDOM.nextFloat() - .5F;
-                    MESSAGES.add(
+                    state.messages.add(
                             new TimedMessage(
                                     new Message(
                                             text,
@@ -189,16 +186,19 @@ public final class DigammaClientEffects {
                                             5 + RANDOM.nextFloat() * 4)));
                 }
             }
-            for (var message : MESSAGES) {
+            for (var message : state.messages) {
                 message.jitterX = RANDOM.nextFloat() * 4 - 2;
                 message.jitterY = RANDOM.nextFloat() * 4 - 2;
             }
-            cameraOffset = dose <= .25F ? 0 : RANDOM.nextGaussian() * ((dose - .25F) / .75F) * .065;
-            if (staticTicks > 0) noiseOffset = level.getRandom().nextInt(1280);
+            state.cameraOffset =
+                    state.dose <= .25F
+                            ? 0
+                            : RANDOM.nextGaussian() * ((state.dose - .25F) / .75F) * .065;
+            if (staticTicks > 0) state.noiseOffset = level.getRandom().nextInt(1280);
         }
-        if (ambienceVolume > 0) {
-            if (ambience == null || ambience.isStopped()) ambience = new Ambience(level);
-            ambience.setGain((float) ambienceVolume);
+        if (state.ambienceVolume > 0) {
+            if (ambience == null || ambience.isStopped()) ambience = new Ambience();
+            ambience.setGain((float) state.ambienceVolume);
             if (!client.getSoundManager().isActive(ambience))
                 client.getSoundManager().play(ambience);
         } else if (ambience != null) {
@@ -207,8 +207,8 @@ public final class DigammaClientEffects {
         }
     }
 
-    public static float dose() {
-        return dose;
+    public static float dose(ClientLevel level) {
+        return state(level).dose;
     }
 
     public static int staticTicks() {
@@ -216,15 +216,12 @@ public final class DigammaClientEffects {
     }
 
     public static float noiseOffset() {
-        return noiseOffset / 2160F;
+        return current().noiseOffset / 2160F;
     }
 
     public static void force() {
-        if (level != Minecraft.getInstance().level) {
-            clearWorld();
-            level = Minecraft.getInstance().level;
-        }
         if (CursedWorldClientConfig.schizoMode()) return;
+        var level = Minecraft.getInstance().level;
         Minecraft.getInstance()
                 .getSoundManager()
                 .play(
@@ -242,7 +239,7 @@ public final class DigammaClientEffects {
                                 0,
                                 true));
         staticTicks = 5;
-        noiseOffset = level.getRandom().nextInt(1280);
+        state(level).noiseOffset = level.getRandom().nextInt(1280);
     }
 
     public static void backstab() {
@@ -266,6 +263,7 @@ public final class DigammaClientEffects {
     }
 
     public static float vignetteAlpha(float partialTick) {
+        int vignetteTicks = current().vignetteTicks;
         return vignetteTicks <= 0
                 ? 0
                 : (float) Math.sin((vignetteTicks - partialTick) / 10F * Math.PI) / 2.5F;
@@ -273,7 +271,7 @@ public final class DigammaClientEffects {
 
     public static void extractMessages(GuiGraphicsExtractor graphics) {
         var font = Minecraft.getInstance().font;
-        for (var timed : MESSAGES) {
+        for (var timed : current().messages) {
             var message = timed.message;
             graphics.pose().pushMatrix();
             graphics.pose()
@@ -288,15 +286,12 @@ public final class DigammaClientEffects {
     }
 
     public static double cameraJitter() {
-        return cameraOffset;
+        return current().cameraOffset;
     }
 
     private static final class Ambience extends AbstractTickableSoundInstance {
-        private final ClientLevel owner;
-
-        Ambience(ClientLevel owner) {
+        Ambience() {
             super(CursedSounds.AMBIENCE.get(), SoundSource.AMBIENT, RandomSource.create());
-            this.owner = owner;
             looping = true;
             relative = true;
             attenuation = SoundInstance.Attenuation.NONE;
@@ -307,8 +302,6 @@ public final class DigammaClientEffects {
         }
 
         @Override
-        public void tick() {
-            if (Minecraft.getInstance().level != owner || ambienceVolume <= 0) stop();
-        }
+        public void tick() {}
     }
 }

@@ -20,13 +20,10 @@
 
 package com.leafia.potion;
 
-import com.hbm.platform.ServerEvents;
 import com.hbm.registration.Registrar;
 import com.hbm.registration.RegistryHandle;
 import com.leafia.hazard.CursedAdvisorWarnings;
 import com.leafia.particle.CursedParticleEmitters;
-import java.util.ArrayDeque;
-import java.util.function.Consumer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
@@ -37,6 +34,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 
@@ -44,9 +42,6 @@ public final class CursedSkinDamage {
     public static final RegistryHandle<MobEffect> EFFECT =
             Registrar.registerMobEffect("leafia:skindamage", SkinDamageEffect::new);
     private static Holder<MobEffect> holder;
-    private static final ArrayDeque<Recovery> RECOVERIES = new ArrayDeque<>();
-
-    private record Recovery(LivingEntity entity, int amplifier) {}
 
     private CursedSkinDamage() {}
 
@@ -57,11 +52,6 @@ public final class CursedSkinDamage {
 
     public static void register() {
         CursedAdvisorWarnings.register();
-        final Consumer<MinecraftServer> callback =
-                server ->
-                        RECOVERIES.removeIf(
-                                recovery -> recovery.entity.level().getServer() == server);
-        ServerEvents.STOPPING.add(callback);
     }
 
     public static int getSkinDamage(LivingEntity entity) {
@@ -90,29 +80,52 @@ public final class CursedSkinDamage {
     }
 
     public static void removed(LivingEntity entity, MobEffectInstance effect) {
-        if (entity.level() instanceof ServerLevel
+        if (entity.level() instanceof ServerLevel level
                 && effect.getEffect().is(CursedSkinDamage.effect())
-                && effect.getAmplifier() > 0)
-            RECOVERIES.add(new Recovery(entity, effect.getAmplifier() - 1));
+                && effect.getAmplifier() > 0) {
+            ((com.leafia.hazard.CursedDeferredHazards) (entity))
+                    .cursed$skinRecoveries()
+                    .add(effect.getAmplifier() - 1);
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$skinRecoveries().add(entity);
+        }
+    }
+
+    public static void left(LivingEntity entity, Entity.RemovalReason reason) {
+        var recoveries =
+                ((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$skinRecoveries();
+        if (recoveries.isEmpty()) return;
+        ((com.leafia.extprop.CursedLevelState) (((ServerLevel) entity.level())))
+                .leafia$skinRecoveries()
+                .remove(entity);
+        if (reason != Entity.RemovalReason.CHANGED_DIMENSION) recoveries.clear();
+    }
+
+    public static void arrived(ServerLevel level, LivingEntity entity) {
+        if (!((com.leafia.hazard.CursedDeferredHazards) (entity)).cursed$skinRecoveries().isEmpty())
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$skinRecoveries().add(entity);
     }
 
     public static void tick(MinecraftServer server) {
-        int count = RECOVERIES.size();
-        for (int i = 0; i < count; i++) {
-            Recovery recovery = RECOVERIES.poll();
-            if (recovery == null) break;
-            if (recovery.entity.level().getServer() != server) {
-                RECOVERIES.add(recovery);
-                continue;
+        for (ServerLevel level : server.getAllLevels()) {
+            var pending = ((com.leafia.extprop.CursedLevelState) (level)).leafia$skinRecoveries();
+            if (pending.isEmpty()) continue;
+            for (LivingEntity entity : pending.toArray(LivingEntity[]::new)) {
+                if (!pending.remove(entity)) continue;
+                if (level.tickRateManager().isEntityFrozen(entity)) {
+                    pending.add(entity);
+                    continue;
+                }
+                var recoveries =
+                        ((com.leafia.hazard.CursedDeferredHazards) (entity))
+                                .cursed$skinRecoveries();
+                for (int due = recoveries.size(); due > 0 && !recoveries.isEmpty(); due--) {
+                    int amplifier = recoveries.removeInt(0);
+                    if (entity.isAlive())
+                        entity.addEffect(
+                                new MobEffectInstance(
+                                        effect(), 6000, amplifier, false, false, true));
+                }
             }
-            if (recovery.entity.level().tickRateManager().isEntityFrozen(recovery.entity)) {
-                RECOVERIES.add(recovery);
-                continue;
-            }
-            if (recovery.entity.isAlive())
-                recovery.entity.addEffect(
-                        new MobEffectInstance(
-                                effect(), 6000, recovery.amplifier, false, false, true));
         }
     }
 

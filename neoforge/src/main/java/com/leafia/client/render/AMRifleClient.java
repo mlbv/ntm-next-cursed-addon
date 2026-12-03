@@ -105,8 +105,4 @@ public final class AMRifleClient {
         }
         return ((int) (r * 255) << 16) | ((int) (g * 255) << 8) | (int) (b * 255);
     }
-
-    public static void clear() {
-        AMRifleAudio.clear();
-    }
 }

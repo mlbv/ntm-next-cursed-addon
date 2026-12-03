@@ -282,7 +282,7 @@ public final class APRMainScreen extends InfoContainerScreen<APRMainMenu> {
                     mouseX,
                     mouseY);
         if (checkClick(mouseX, mouseY, 153, 96, 52, 16))
-            GUIElements.drawHoveringText(
+            GUIElements.headedTooltip(
                     graphics,
                     font,
                     List.of(
@@ -292,15 +292,7 @@ public final class APRMainScreen extends InfoContainerScreen<APRMainMenu> {
                                     (int) Math.ceil(core.particles()),
                                     core.particleCapacity())),
                     mouseX,
-                    mouseY,
-                    width,
-                    height,
-                    6,
-                    GUIElements.STANDARD_LINE_DIST,
-                    GUIElements.STANDARD_COLOR_BACKGROUND,
-                    GUIElements.STANDARD_COLOR_BACKGROUND,
-                    0xFFEE35FF,
-                    0xFF59F7FF);
+                    mouseY);
         if (checkClick(mouseX, mouseY, 102, 25, 16, 52))
             tooltip(graphics, tankInfo(core.coolant), mouseX, mouseY);
         if (checkClick(mouseX, mouseY, 120, 25, 16, 52))

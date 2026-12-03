@@ -70,7 +70,7 @@ public final class TurbineFluidPortBlockEntity extends TurbineComponentBlockEnti
         return true;
     }
 
-    public void retireForUnload() {
+    void retireForUnload() {
         if (view.storageOwner() != null) view.retire();
         view = OwnedFluidPort.none();
         input = output = EMPTY;
@@ -97,16 +97,14 @@ public final class TurbineFluidPortBlockEntity extends TurbineComponentBlockEnti
                         new int[] {index * 2 + 1},
                         core::tanksChanged,
                         () -> {
-                            if (stage == captured
-                                    && controller() == core
-                                    && captured.receiving.add(shaftIndex())) core.tanksChanged();
+                            if (captured.receiving.add(shaftIndex())) core.tanksChanged();
                         });
         input = new FluidTankNTM[] {stage.input};
         output = new FluidTankNTM[] {stage.output};
         publishView();
     }
 
-    private void publishView() {
+    void publishView() {
         flush.invalidate();
         if (level instanceof ServerLevel server) {
             ((TurbineFluidPortBlock) getBlockState().getBlock())
@@ -121,7 +119,7 @@ public final class TurbineFluidPortBlockEntity extends TurbineComponentBlockEnti
     @Override
     public void tickServer() {
         super.tickServer();
-        if (stage != null && controller() != null) flush.provide((ServerLevel) level, this);
+        if (stage != null) flush.provide((ServerLevel) level, this);
     }
 
     @Override

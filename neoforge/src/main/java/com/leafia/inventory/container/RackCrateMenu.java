@@ -22,7 +22,6 @@ package com.leafia.inventory.container;
 
 import com.hbm.blockentity.machine.storage.CrateType;
 import com.hbm.inventory.container.CrateMenu;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.storage.RackBlockEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -42,7 +41,7 @@ public final class RackCrateMenu extends CrateMenu {
             int slot,
             CrateType type,
             Container contents) {
-        super(CursedMenus.RACK_CRATE.get(), id, inventory, type, contents);
+        super(CursedMenus.RACK_CRATE.get(), id, inventory, type, contents, rack);
         this.rack = rack;
         rackSlot = slot;
         target = rack.crate(slot);
@@ -50,10 +49,8 @@ public final class RackCrateMenu extends CrateMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
-        return !rack.isRemoved()
-                && player.level() == rack.getLevel()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), rack.getBlockPos()) == rack
+    protected boolean usableBy(Player player) {
+        return player.level() == rack.getLevel()
                 && (rack.getLevel().isClientSide()
                         ? !rack.displayStates().get(rackSlot).isAir()
                         : rack.crate(rackSlot) == target && !target.isEmpty())

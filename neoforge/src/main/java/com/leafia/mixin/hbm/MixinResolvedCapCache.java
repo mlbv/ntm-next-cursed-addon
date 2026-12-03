@@ -23,7 +23,6 @@ package com.leafia.mixin.hbm;
 import com.hbm.capability.ResolvedCapCache;
 import com.leafia.capability.OwnedFluidPort;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -34,9 +33,8 @@ public abstract class MixinResolvedCapCache {
             at =
                     @At(
                             value = "INVOKE",
-                            target =
-                                    "Lcom/hbm/util/ChunkUtil;resident(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/level/chunk/LevelChunk;)Z"))
-    private boolean leafia$ownedReadable(boolean resident, @Local Object value) {
-        return resident && (!(value instanceof OwnedFluidPort port) || port.storageReadable());
+                            target = "Ljava/lang/Class;cast(Ljava/lang/Object;)Ljava/lang/Object;"))
+    private Object leafia$ownedReadable(Object value) {
+        return value instanceof OwnedFluidPort port && !port.storageReadable() ? null : value;
     }
 }

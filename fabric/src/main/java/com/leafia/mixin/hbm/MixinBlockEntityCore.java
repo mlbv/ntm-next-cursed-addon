@@ -30,6 +30,7 @@ import com.hbm.items.machine.CatalystItem;
 import com.hbm.items.special.AMSCoreItem;
 import com.hbm.packet.SyncUnitSchema;
 import com.hbm.sound.SoundHandle;
+import com.leafia.blockentity.PeerList;
 import com.leafia.blockentity.machine.dfc.CorePulserBlockEntity;
 import com.leafia.blockentity.machine.dfc.DfcAbsorber;
 import com.leafia.blockentity.machine.dfc.DfcCore;
@@ -46,8 +47,6 @@ import com.leafia.items.machine.DfcCoreItem;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -121,8 +120,8 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
     @Unique private int leafia$activationParticles;
     @Unique private int leafia$sampleIndex;
     @Unique private final double[] leafia$expelHistory = new double[20];
-    @Unique private final List<DfcReceiverBlockEntity> leafia$absorbers = new ArrayList<>();
-    @Unique private final List<CorePulserBlockEntity> leafia$pulsers = new ArrayList<>();
+    @Unique private final PeerList<DfcReceiverBlockEntity> leafia$absorbers = new PeerList<>();
+    @Unique private final PeerList<CorePulserBlockEntity> leafia$pulsers = new PeerList<>();
     @Unique private final LongOpenHashSet leafia$components = new LongOpenHashSet();
     @Unique private final LongOpenHashSet leafia$previousComponents = new LongOpenHashSet();
     @Unique private volatile long[] leafia$renderComponents = new long[0];
@@ -329,11 +328,10 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
                             * Math.pow(leafia$potential, .25);
             leafia$lastAbsorberCount = leafia$absorbers.size();
             double divisor = .001;
-            for (var absorber : leafia$absorbers)
-                if (!absorber.isRemoved() && absorber.getLevel() == level)
-                    divisor +=
-                            ((com.leafia.blockentity.machine.dfc.DfcAbsorber) (absorber))
-                                    .dfc$level();
+            for (int i = 0; i < leafia$absorbers.size(); i++)
+                divisor +=
+                        ((com.leafia.blockentity.machine.dfc.DfcAbsorber) (leafia$absorbers.get(i)))
+                                .dfc$level();
             double collapseAddition = Math.pow(leafia$collapsing, 2) * 500000;
             leafia$contained += Math.max(collapseAddition - addition0 - addition1, 0);
             leafia$contained = Math.min(leafia$contained, LEAFIA_FAILSAFE);
@@ -341,9 +339,10 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
             double absorbed =
                     Math.pow(leafia$contained, .75 + .25 * (1 - 1 / (1 + divisor))) * divisor;
             double transferred = 0;
-            for (var absorber : leafia$absorbers) {
-                if (absorber.isRemoved() || absorber.getLevel() != level) continue;
-                DfcAbsorber output = ((com.leafia.blockentity.machine.dfc.DfcAbsorber) (absorber));
+            while (!leafia$absorbers.isEmpty()) {
+                DfcAbsorber output =
+                        ((com.leafia.blockentity.machine.dfc.DfcAbsorber)
+                                (leafia$absorbers.take()));
                 if (leafia$finalPhase) {
                     output.dfc$explode();
                     continue;
@@ -589,6 +588,11 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
         return stack.is(ModItems.AMS_CORE_THINGY.get()) ? 4 : -1;
     }
 
+    @Inject(method = "appendReadout", at = @At("HEAD"), cancellable = true)
+    private void leafia$readout(CallbackInfo callback) {
+        if (DfcRuntimeData.enabled()) callback.cancel();
+    }
+
     @Inject(method = "fuelCoefficient", at = @At("HEAD"), cancellable = true)
     private static void leafia$fuel(Fluid fluid, CallbackInfoReturnable<Float> callback) {
         if (DfcRuntimeData.enabled()) {
@@ -786,6 +790,8 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
 
     @Override
     public void setRemoved() {
+        leafia$absorbers.clear();
+        leafia$pulsers.clear();
         if (leafia$sound != null) leafia$sound.stop();
         for (int kind = 0; kind < 4; kind++) {
             var sound = dfc$hazardSound(kind);
@@ -906,12 +912,12 @@ abstract class MixinBlockEntityCore extends MachineBlockEntity
 
     @Override
     public void dfc$absorber(DfcReceiverBlockEntity receiver) {
-        if (!leafia$absorbers.contains(receiver)) leafia$absorbers.add(receiver);
+        leafia$absorbers.add(receiver);
     }
 
     @Override
     public void dfc$pulser(CorePulserBlockEntity pulser) {
-        if (!leafia$pulsers.contains(pulser)) leafia$pulsers.add(pulser);
+        leafia$pulsers.add(pulser);
     }
 
     @Override

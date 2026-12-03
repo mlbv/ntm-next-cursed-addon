@@ -303,6 +303,7 @@ public final class PWRWreckBlockEntity extends BlockEntity implements Synced, Sy
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -531,5 +532,11 @@ public final class PWRWreckBlockEntity extends BlockEntity implements Synced, Sy
     public void setRemoved() {
         super.setRemoved();
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

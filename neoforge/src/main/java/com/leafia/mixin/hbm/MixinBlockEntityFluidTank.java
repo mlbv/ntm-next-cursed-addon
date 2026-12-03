@@ -210,7 +210,7 @@ abstract class MixinBlockEntityFluidTank extends MachineBlockEntity
     @Override
     public void setBlockState(BlockState state) {
         super.setBlockState(state);
-        if (level instanceof ServerLevel server && !isRemoved()) refreshChargedBridge(server);
+        if (level instanceof ServerLevel server) refreshChargedBridge(server);
     }
 
     @Inject(method = "tickServer", at = @At("HEAD"))

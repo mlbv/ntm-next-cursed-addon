@@ -20,7 +20,6 @@
 
 package com.leafia.mixin.hbm;
 
-import com.hbm.api.fluidmk2.PipeData;
 import com.hbm.blocks.network.FluidDuctBlock;
 import com.hbm.items.machine.FluidIdentifierItem;
 import com.leafia.blockentity.network.AmatDuctOperations;
@@ -31,26 +30,11 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.material.Fluid;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(FluidIdentifierItem.class)
 public abstract class MixinFluidIdentifierItem {
-    @WrapOperation(
-            method = "useOn",
-            at =
-                    @At(
-                            value = "INVOKE",
-                            target =
-                                    "Lcom/hbm/api/fluidmk2/FluidPipeGraph;dataAt(Lnet/minecraft/server/level/ServerLevel;J)Lcom/hbm/api/fluidmk2/PipeData;"))
-    private @Nullable PipeData leafia$chargedData(
-            ServerLevel level, long key, Operation<PipeData> original, @Local FluidDuctBlock duct) {
-        return AmatGraph.isCharged(duct)
-                ? AmatDuctOperations.data(level, BlockPos.of(key))
-                : original.call(level, key);
-    }
-
     @WrapOperation(
             method = "useOn",
             at =

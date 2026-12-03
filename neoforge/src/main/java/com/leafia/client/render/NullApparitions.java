@@ -21,6 +21,7 @@
 package com.leafia.client.render;
 
 import com.hbm.util.GameTime;
+import com.leafia.client.CursedClientLevel;
 import com.leafia.world.CursedWorldClientConfig;
 import com.leafia.world.biome.CursedBiomes;
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
@@ -33,14 +34,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 public final class NullApparitions {
-    private static final List<NullActor> ACTORS = new ArrayList<>();
-    private static ClientLevel level;
-    private static VisualizationManager manager;
+    public static final class LevelState {
+        private final ArrayList<NullActor> actors = new ArrayList<>();
+        private @Nullable VisualizationManager manager;
+        private long lastTick = Long.MIN_VALUE;
+    }
+
     private static volatile long generation;
     private static boolean screenshotPending, screenshotControl;
-    private static long lastTick = Long.MIN_VALUE;
 
     private NullApparitions() {}
 
@@ -49,7 +53,7 @@ public final class NullApparitions {
     }
 
     public static List<NullActor> actors() {
-        return List.copyOf(ACTORS);
+        return List.copyOf(state(Minecraft.getInstance().level).actors);
     }
 
     public static boolean inBiome(ClientLevel world, BlockPos position) {
@@ -57,36 +61,29 @@ public final class NullApparitions {
                 || world.getBiome(position).is(CursedBiomes.DIGAMMA_CRATER);
     }
 
-    private static void retireActors() {
-        generation++;
-        for (NullActor actor : ACTORS) {
-            actor.alive = false;
-            if (manager != null) manager.effects().queueRemove(actor);
-        }
-        ACTORS.clear();
+    private static LevelState state(ClientLevel level) {
+        return CursedClientLevel.of(level).leafia$apparitions();
     }
 
-    public static void clear() {
-        retireActors();
-        manager = null;
-        level = null;
-        lastTick = Long.MIN_VALUE;
+    private static void retireActors(LevelState state) {
+        generation++;
+        for (NullActor actor : state.actors) {
+            actor.alive = false;
+            if (state.manager != null) state.manager.effects().queueRemove(actor);
+        }
+        state.actors.clear();
     }
 
     public static void tick() {
         var client = Minecraft.getInstance();
-        if (client.level != level) {
-            clear();
-            level = client.level;
-        }
-        if (level == null
-                || client.player == null
-                || client.isPaused()
-                || GameTime.ticks() == lastTick) return;
-        lastTick = GameTime.ticks();
+        var level = client.level;
+        if (level == null || client.player == null || client.isPaused()) return;
+        var state = state(level);
+        if (GameTime.ticks() == state.lastTick) return;
+        state.lastTick = GameTime.ticks();
         Vec3 player = client.player.position();
         boolean playerInBiome = inBiome(level, client.player.blockPosition());
-        for (var iterator = ACTORS.iterator(); iterator.hasNext(); ) {
+        for (var iterator = state.actors.iterator(); iterator.hasNext(); ) {
             NullActor actor = iterator.next();
             actor.tick(player, client.player.getEyeY());
             double distance = player.distanceTo(actor.position);
@@ -95,11 +92,12 @@ public final class NullApparitions {
                     || distance < 20
                     || distance > 200) {
                 actor.alive = false;
-                if (manager != null) manager.effects().queueRemove(actor);
+                if (state.manager != null) state.manager.effects().queueRemove(actor);
                 iterator.remove();
             }
         }
-        if (ACTORS.size() >= 20 || client.isPaused() || screenshotPending || !playerInBiome) return;
+        if (state.actors.size() >= 20 || client.isPaused() || screenshotPending || !playerInBiome)
+            return;
         var random = level.getRandom();
         double radius = 60D + random.nextDouble() * 80D, angle = random.nextDouble() * Math.PI * 2D;
         int x = Mth.floor(player.x + Math.cos(angle) * radius),
@@ -109,35 +107,35 @@ public final class NullApparitions {
                 new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
         if (level.getBlockState(position.below()).isSolid() && inBiome(level, position)) {
             var actor = new NullActor(level, new Vec3(x + .5D, position.getY(), z + .5D));
-            ACTORS.add(actor);
-            if (manager != null) manager.effects().queueAdd(actor);
+            state.actors.add(actor);
+            if (state.manager != null) state.manager.effects().queueAdd(actor);
         }
     }
 
     public static NullFrame[] prepare(float partialTick) {
         var client = Minecraft.getInstance();
-        if (client.level != level) {
-            clear();
-            level = client.level;
-        }
+        var level = client.level;
         if (level == null || client.player == null) return new NullFrame[0];
+        var state = state(level);
         VisualizationManager next = VisualizationManager.get(level);
-        if (next != manager) {
-            if (manager != null) for (var actor : ACTORS) manager.effects().queueRemove(actor);
-            manager = next;
-            if (manager != null) for (var actor : ACTORS) manager.effects().queueAdd(actor);
+        if (next != state.manager) {
+            if (state.manager != null)
+                for (var actor : state.actors) state.manager.effects().queueRemove(actor);
+            state.manager = next;
+            if (next != null) for (var actor : state.actors) next.effects().queueAdd(actor);
         }
-        NullFrame[] frames = new NullFrame[ACTORS.size()];
+        NullFrame[] frames = new NullFrame[state.actors.size()];
         for (int i = 0; i < frames.length; i++) {
-            var actor = ACTORS.get(i);
+            var actor = state.actors.get(i);
             frames[i] =
                     actor.frame = actor.prepare(client.player.position(), partialTick, generation);
         }
-        return manager == null ? frames : new NullFrame[0];
+        return state.manager == null ? frames : new NullFrame[0];
     }
 
     public static void requestScreenshot(boolean control) {
-        retireActors();
+        var level = Minecraft.getInstance().level;
+        if (level != null) retireActors(state(level));
         screenshotPending = true;
         screenshotControl = control;
     }

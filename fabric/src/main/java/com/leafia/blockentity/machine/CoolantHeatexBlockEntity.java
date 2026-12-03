@@ -221,6 +221,12 @@ public final class CoolantHeatexBlockEntity extends MachineBlockEntity
 
     public void toggleMode() {
         ntmfMode = !ntmfMode;
+        if (level instanceof ServerLevel server) {
+            var block = (MultiblockCoreBlock) getBlockState().getBlock();
+            MultiblockCoreBlock.notifyCell(server, worldPosition);
+            block.footprint(getBlockState().getValue(MultiblockCoreBlock.FACING))
+                    .visit(worldPosition, cell -> MultiblockCoreBlock.notifyCell(server, cell));
+        }
         FluidPipeBlock.scheduleConnections(this);
         stateChanged();
     }

@@ -105,8 +105,7 @@ final class PWRNeutronView implements PWRNeutronMap.View {
     @Override
     public double controlPosition(BlockPos position) {
         BlockEntity entity = entity(position);
-        if (entity instanceof PWRControlHost control && !entity.isRemoved())
-            return control.pwrControlPosition();
+        if (entity instanceof PWRControlHost control) return control.pwrControlPosition();
         int state = flags(position);
         return (state & PWRNeutronMap.LOADED) == 0 || (state & PWRNeutronMap.RESISTANT) != 0
                 ? 0
@@ -118,7 +117,7 @@ final class PWRNeutronView implements PWRNeutronMap.View {
         if ((flags(position) & (PWRNeutronMap.FUEL | PWRNeutronMap.TOP))
                 != (PWRNeutronMap.FUEL | PWRNeutronMap.TOP)) return 0;
         BlockEntity entity = entity(position);
-        if (!(entity instanceof PWRFuelHost fuel) || entity.isRemoved()) return 0;
+        if (!(entity instanceof PWRFuelHost fuel)) return 0;
         ItemStack stack = fuel.pwrFuel();
         return (moderated ? receiver.flux(stack, true) : receiver.flux(stack)) * coolantMultiplier;
     }

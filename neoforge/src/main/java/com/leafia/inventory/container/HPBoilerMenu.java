@@ -42,7 +42,7 @@ public final class HPBoilerMenu extends BlockEntityMenu<HPBoilerBlockEntity> {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return blockEntity().stillValid(player);
     }
 

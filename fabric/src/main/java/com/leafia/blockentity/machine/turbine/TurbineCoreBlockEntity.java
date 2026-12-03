@@ -73,9 +73,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
@@ -102,7 +105,27 @@ public final class TurbineCoreBlockEntity extends BlockEntity
 
     public record AssemblyError(BlockPos first, BlockPos second, Error reason) {}
 
-    final List<TurbineComponentBlockEntity> components = new ArrayList<>();
+    static final class Slot {
+        final long origin;
+        final int shaft;
+        final BlockState state;
+        final @Nullable Fluid identifier;
+        @Nullable TurbineStage stage;
+        @Nullable TurbineComponentBlockEntity member;
+
+        Slot(TurbineComponentBlockEntity component, int shaft) {
+            origin = component.getBlockPos().asLong();
+            this.shaft = shaft;
+            state = component.getBlockState();
+            identifier =
+                    component instanceof TurbineFluidPortBlockEntity port
+                            ? port.identifier()
+                            : null;
+        }
+    }
+
+    private static final long[] NO_CHUNKS = new long[0];
+    final List<Slot> slots = new ArrayList<>();
     final List<TurbineStage> stages = new ArrayList<>();
     final List<TurbinePowerPortBlockEntity> powerPorts = new ArrayList<>();
     final EnergyHandler[] powerBuffers = {this};
@@ -121,6 +144,7 @@ public final class TurbineCoreBlockEntity extends BlockEntity
     private boolean surgeReason, inverseReason, stackReason, pendingAttach;
     private double previousAngle, angle;
     private volatile TurbineFrame frame = TurbineFrame.EMPTY;
+    private long[] filedChunks = NO_CHUNKS;
     private TurbineFrame.Stage[] clientStageFrames = new TurbineFrame.Stage[0];
     public SoundHandle[] loopSounds = new SoundHandle[0];
     public int clientAssemblyRevision, audioAssemblyRevision;
@@ -134,6 +158,7 @@ public final class TurbineCoreBlockEntity extends BlockEntity
     public void setRemoved() {
         stopSounds();
         super.setRemoved();
+        if (level instanceof ServerLevel server) leaveShafts(server);
 
         com$hbm$blockentity$Synced$setRemoved();
     }
@@ -247,11 +272,12 @@ public final class TurbineCoreBlockEntity extends BlockEntity
     }
 
     public void disassemble() {
-        if (length == 0 && stages.isEmpty() && components.isEmpty()) return;
+        if (length == 0 && stages.isEmpty() && slots.isEmpty()) return;
         for (var port : List.copyOf(powerPorts)) port.retireCore(this);
-        for (var component : components) component.detach(this);
+        for (var slot : slots) if (slot.member != null) slot.member.detach();
         OwnedFluidPort.retireStorage(this, tanks);
-        components.clear();
+        leaveShafts((ServerLevel) level);
+        slots.clear();
         stages.clear();
         tanks = new FluidTankNTM[0];
         length = 0;
@@ -271,16 +297,24 @@ public final class TurbineCoreBlockEntity extends BlockEntity
         boolean previousSeparator = false;
         TurbineStage stage = null;
         BlockPos previousPort = null;
+        var server = (ServerLevel) level;
         for (int shaft = 0; ; shaft++) {
             BlockPos position = worldPosition.relative(direction, shaft + 1);
             if (shaft > 300) return fail(worldPosition, position, Error.TOO_LONG);
-            BlockState state = ChunkUtil.blockStateIfLoaded(level, position);
-            if (state == null) {
+            LevelChunk chunk =
+                    MultiblockCoreBlock.readableChunk(server, position.getX(), position.getZ());
+            BlockState state = chunk == null ? null : chunk.getBlockState(position);
+            BlockPos owner =
+                    state == null ? null : MultiblockSurface.coreOfAny(level, position, state);
+            LevelChunk held =
+                    owner == null
+                            ? null
+                            : MultiblockCoreBlock.readableChunk(server, owner.getX(), owner.getZ());
+            if (state == null || owner != null && held == null) {
                 disassemble();
                 return new AssemblyError(previous, position, Error.OPEN_END);
             }
-            BlockPos owner = MultiblockSurface.coreOfAny(level, position, state);
-            BlockEntity entity = owner == null ? null : ChunkUtil.blockEntityIfLoaded(level, owner);
+            BlockEntity entity = held == null ? null : held.getBlockEntity(owner);
             if (!(entity instanceof TurbineComponentBlockEntity component)) {
                 if (state.getBlock() instanceof TurbineComponentBlock)
                     return fail(previous, position, Error.BUG);
@@ -292,7 +326,7 @@ public final class TurbineCoreBlockEntity extends BlockEntity
                 length = shaft;
                 break;
             }
-            if (!components.contains(component)) {
+            if (!holds(component)) {
                 var part = component.part();
                 BlockPos core = component.getBlockPos();
                 Direction partFacing = component.direction();
@@ -306,8 +340,9 @@ public final class TurbineCoreBlockEntity extends BlockEntity
                     return fail(previous, position, Error.NOT_ALIGNED);
                 if (!part.compatible(previousPart))
                     return fail(previous, position, Error.INCOMPATIBLE_SIZE);
-                component.attach(this, shaft);
-                components.add(component);
+                var slot = new Slot(component, shaft);
+                slots.add(slot);
+                component.link(this, slot);
                 weight += part.weight();
                 boolean separates = part.role().separates;
                 if (part.role() == TurbinePart.Role.INLINE_PORT && previousSeparator)
@@ -322,6 +357,7 @@ public final class TurbineCoreBlockEntity extends BlockEntity
                         stages.add(stage);
                     }
                     stage.positions.add(shaft);
+                    slot.stage = stage;
                     component.stage = stage;
                     if (part.role() == TurbinePart.Role.BLADES) {
                         stage.blades.put(shaft, partFacing != direction);
@@ -373,9 +409,25 @@ public final class TurbineCoreBlockEntity extends BlockEntity
         }
         rebuildStorage();
         compileGenerator();
+        fileShafts(server);
         markChanged();
         syncUnitsChanged(-1, 7L);
         return null;
+    }
+
+    private boolean holds(TurbineComponentBlockEntity component) {
+        for (var slot : slots) if (slot.member == component) return true;
+        return false;
+    }
+
+    private void fileShafts(ServerLevel server) {
+        filedChunks = TurbineShafts.file(server, this, length);
+    }
+
+    private void leaveShafts(ServerLevel server) {
+        if (filedChunks.length == 0) return;
+        TurbineShafts.leave(server, worldPosition, filedChunks);
+        filedChunks = NO_CHUNKS;
     }
 
     private @Nullable AssemblyError validateStage(TurbineStage stage, BlockPos end) {
@@ -398,8 +450,9 @@ public final class TurbineCoreBlockEntity extends BlockEntity
 
     private void compileGenerator() {
         generatorLoad = .000001D;
-        for (var component : components)
-            if (component.part().role() == TurbinePart.Role.GENERATOR) generatorLoad += 5D;
+        for (var slot : slots)
+            if (((TurbineComponentBlock) slot.state.getBlock()).part().role()
+                    == TurbinePart.Role.GENERATOR) generatorLoad += 5D;
     }
 
     void tanksChanged() {
@@ -416,17 +469,16 @@ public final class TurbineCoreBlockEntity extends BlockEntity
             stage.input.bindOwner(this);
             stage.output.bindOwner(this);
         }
-        for (var component : components) {
-            component.publishStage();
-            if (component instanceof TurbineFluidPortBlockEntity port) port.rebuildView();
+        for (var slot : slots) {
+            var member = slot.member;
+            member.publishStage();
+            if (member instanceof TurbineFluidPortBlockEntity port) port.rebuildView();
         }
     }
 
     @Override
     public void tickServer() {
-        if (pendingAttach) {
-            if (!attachSaved()) return;
-        }
+        if (pendingAttach) return;
         if (stressTimer <= 0) {
             stressTimer = 70;
             TurbineEffects.stress((ServerLevel) level, worldPosition, direction(), length, rps);
@@ -570,39 +622,47 @@ public final class TurbineCoreBlockEntity extends BlockEntity
         TurbineClientTickers.tick(this);
     }
 
-    void componentLoaded(TurbineComponentBlockEntity loaded, int savedShaft) {
-        if (isRemoved()
-                || loaded.isRemoved()
-                || loaded.getLevel() != level
-                || ChunkUtil.blockEntityIfLoaded(level, worldPosition) != this
-                || ChunkUtil.blockEntityIfLoaded(level, loaded.getBlockPos()) != loaded) return;
+    void componentLoaded(TurbineComponentBlockEntity loaded) {
         if (pendingAttach) {
             attachSaved();
             return;
         }
-        if (!assembled()) return;
-        for (int i = 0; i < components.size(); i++) {
-            var previous = components.get(i);
-            if (previous == loaded) return;
-            if (!previous.getBlockPos().equals(loaded.getBlockPos())) continue;
-            if (!previous.isRemoved()
-                    || !previous.attachedTo(this)
-                    || previous.shaftIndex() != savedShaft
-                    || previous.getBlockState() != loaded.getBlockState()
-                    || !physicalMember(loaded, savedShaft)) return;
-            if (previous instanceof TurbineFluidPortBlockEntity oldPort
-                    && loaded instanceof TurbineFluidPortBlockEntity newPort
-                    && oldPort.identifier() != newPort.identifier()) return;
-            if (previous.stage != null && !stages.contains(previous.stage))
-                throw new IllegalStateException("Turbine component references a foreign stage");
-            if (previous instanceof TurbineFluidPortBlockEntity port) port.retireForUnload();
-            loaded.stage = previous.stage;
-            components.set(i, loaded);
-            loaded.attach(this, savedShaft);
-            loaded.publishStage();
-            if (loaded instanceof TurbineFluidPortBlockEntity port) port.rebuildView();
+        long origin = loaded.getBlockPos().asLong();
+        for (var slot : slots)
+            if (slot.origin == origin) {
+                if (slot.member == null) relink(slot, loaded);
+                return;
+            }
+    }
+
+    void chunkReadable(long chunk) {
+        if (pendingAttach) {
+            attachSaved();
             return;
         }
+        var server = (ServerLevel) level;
+        boolean own = chunk == ChunkPos.pack(worldPosition);
+        for (var slot : slots) {
+            if (slot.member != null) continue;
+            int x = BlockPos.getX(slot.origin), z = BlockPos.getZ(slot.origin);
+            if (!own && ChunkPos.pack(x >> 4, z >> 4) != chunk) continue;
+            var held = MultiblockCoreBlock.readableChunk(server, x, z);
+            if (held != null
+                    && held.getBlockEntity(BlockPos.of(slot.origin))
+                            instanceof TurbineComponentBlockEntity member) relink(slot, member);
+        }
+    }
+
+    private void relink(Slot slot, TurbineComponentBlockEntity member) {
+        if (!worldPosition.equals(member.controllerPosition())
+                || member.shaftIndex() != slot.shaft
+                || member.getBlockState() != slot.state
+                || member instanceof TurbineFluidPortBlockEntity port
+                        && port.identifier() != slot.identifier
+                || !physicalMember(member, slot.shaft)) return;
+        member.link(this, slot);
+        member.publishStage();
+        if (member instanceof TurbineFluidPortBlockEntity port) port.rebuildView();
     }
 
     private boolean physicalMember(TurbineComponentBlockEntity component, int shaft) {
@@ -645,45 +705,53 @@ public final class TurbineCoreBlockEntity extends BlockEntity
         return true;
     }
 
-    private boolean attachSaved() {
+    private void attachSaved() {
+        var server = (ServerLevel) level;
         List<TurbineComponentBlockEntity> found = new ArrayList<>();
         for (int shaft = 0; shaft < length; shaft++) {
             BlockPos position = worldPosition.relative(direction(), shaft + 1);
-            BlockState state = ChunkUtil.blockStateIfLoaded(level, position);
-            if (state == null) return false;
-            BlockPos owner = MultiblockSurface.coreOfAny(level, position, state);
-            if (!(owner != null
-                    && ChunkUtil.blockEntityIfLoaded(level, owner)
-                            instanceof TurbineComponentBlockEntity component)) {
+            LevelChunk chunk =
+                    MultiblockCoreBlock.readableChunk(server, position.getX(), position.getZ());
+            if (chunk == null) return;
+            BlockPos owner =
+                    MultiblockSurface.coreOfAny(level, position, chunk.getBlockState(position));
+            if (owner == null) {
                 disassemble();
-                return true;
+                return;
+            }
+            LevelChunk held = MultiblockCoreBlock.readableChunk(server, owner.getX(), owner.getZ());
+            if (held == null) return;
+            if (!(held.getBlockEntity(owner) instanceof TurbineComponentBlockEntity component)) {
+                disassemble();
+                return;
             }
             if (!found.contains(component)) found.add(component);
         }
-        components.addAll(found);
-        for (var component : components) {
+        for (var component : found) {
             int shaft =
                     (component.getBlockPos().getX() - worldPosition.getX()) * direction().getStepX()
                             + (component.getBlockPos().getZ() - worldPosition.getZ())
                                     * direction().getStepZ()
                             - 1;
-            component.attach(this, shaft);
-            component.stage = null;
+            var slot = new Slot(component, shaft);
             for (var stage : stages)
                 if (stage.positions.contains(shaft)) {
-                    component.stage = stage;
+                    slot.stage = stage;
                     break;
                 }
+            slots.add(slot);
+            component.link(this, slot);
         }
         compileGenerator();
         rebuildStorage();
         pendingAttach = false;
-        return true;
     }
 
     @Override
     public void onGraphLoad(ServerLevel server) {
-        if (pendingAttach) attachSaved();
+        if (!pendingAttach) return;
+        fileShafts(server);
+        attachSaved();
     }
 
     @Override
@@ -1054,6 +1122,7 @@ public final class TurbineCoreBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -1280,5 +1349,11 @@ public final class TurbineCoreBlockEntity extends BlockEntity
 
     private void com$hbm$blockentity$Synced$setRemoved() {
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

@@ -22,17 +22,11 @@ package com.leafia.blocks.machine;
 
 import com.hbm.blockentity.BlockEntityTicks;
 import com.hbm.blocks.ModBlockEntities;
-import com.hbm.platform.ServerEvents;
-import com.leafia.blockentity.machine.WelderWetness;
-import java.util.function.Consumer;
-import net.minecraft.server.MinecraftServer;
 
 public final class FabricationContent {
     private FabricationContent() {}
 
     public static void register() {
-        final Consumer<MinecraftServer> callback = server -> WelderWetness.clear();
-        ServerEvents.STOPPING.add(callback);
         ModBlockEntities.ARC_WELDER.ticksClientAt(BlockEntityTicks.CLIENT);
         ModBlockEntities.SOLDERING_STATION.ticksClientAt(BlockEntityTicks.CLIENT);
     }

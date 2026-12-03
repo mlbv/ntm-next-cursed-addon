@@ -123,7 +123,7 @@ public final class DfcLoopAudio implements SoundHandle {
             Minecraft.getInstance().getSoundManager().stop(sound);
             sound = null;
         }
-        if (audible && end != null && Minecraft.getInstance().level == owner.getLevel())
+        if (audible && end != null)
             owner.getLevel()
                     .playLocalSound(
                             owner.getBlockPos(), end, SoundSource.BLOCKS, initialVolume, 1, false);
@@ -150,9 +150,7 @@ public final class DfcLoopAudio implements SoundHandle {
 
         @Override
         public void tick() {
-            if (owner.isRemoved()
-                    || Minecraft.getInstance().level != owner.getLevel()
-                    || !playing) {
+            if (!playing) {
                 stop();
                 return;
             }

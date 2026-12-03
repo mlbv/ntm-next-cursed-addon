@@ -31,7 +31,6 @@ import com.leafia.blockentity.machine.dfc.CorePulserBlockEntity;
 import com.leafia.blockentity.machine.dfc.CreativeEmitterBlockEntity;
 import com.leafia.blockentity.machine.dfc.DfcAbsorber;
 import com.leafia.blockentity.machine.dfc.DfcAiming;
-import com.leafia.blockentity.machine.dfc.DfcCore;
 import com.leafia.blockentity.machine.dfc.DfcEmitter;
 import com.leafia.blockentity.machine.dfc.DfcStabilizer;
 import com.leafia.blockentity.machine.dfc.DfcTarget;
@@ -92,8 +91,8 @@ public final class DfcComponentSnapshot {
         var beams = new ArrayList<Beam>();
         long time = machine.getLevel().getGameTime();
         Vec3 flare = null;
-        DfcChamberBlockEntity core = target.dfc$lastCore();
-        double range = core == null ? 0 : Math.sqrt(origin.distSqr(core.getBlockPos()));
+        var core = target.dfc$coreSample();
+        double range = core.range();
         if (machine instanceof ReinforcedAbsorberBlockEntity) {
             float angle = ((DfcAbsorber) machine).dfc$fanAngle();
             draws.add(
@@ -199,16 +198,12 @@ public final class DfcComponentSnapshot {
                             0x7F7F7F);
                 }
         }
-        if (machine instanceof DfcReceiverBlockEntity && core != null) {
+        if (machine instanceof DfcReceiverBlockEntity && core != DfcTarget.CoreSample.NONE) {
             var state = (DfcAbsorber) machine;
-            var producer = (DfcCore) ((java.lang.Object) (core));
             double amount =
-                    producer.dfc$absorberCount() == 0
+                    core.absorbers() == 0
                             ? 0
-                            : producer.dfc$expelledPerTick()
-                                    * 20
-                                    / producer.dfc$absorberCount()
-                                    * state.dfc$level();
+                            : core.expelledPerTick() * 20 / core.absorbers() * state.dfc$level();
             amount *= state.dfc$renderMultiplier(GameTime.ticks());
             amount = Math.min(100000, amount);
             int distance = (int) Math.round(range);
@@ -258,10 +253,9 @@ public final class DfcComponentSnapshot {
                     0xFFD000);
         }
         if (machine instanceof CorePulserBlockEntity pulser) {
-            DfcCore producer = core == null ? null : (DfcCore) ((java.lang.Object) (core));
             int neon =
-                    producer != null && producer.dfc$detonation()
-                            ? producer.dfc$detonationTicks() >= 480 ? 0xFFFFFFFF : 0xFFFF0000
+                    core.detonation()
+                            ? core.detonationTicks() >= 480 ? 0xFFFFFFFF : 0xFFFF0000
                             : 0xFF000000;
             draws.add(
                     new Draw(
@@ -285,7 +279,7 @@ public final class DfcComponentSnapshot {
                                 sheet,
                                 -1,
                                 Material.ADDITIVE));
-                if (producer != null && producer.dfc$detonationTicks() >= 599) {
+                if (core.detonationTicks() >= 599) {
                     flare = DfcAiming.direction(origin, target.dfc$target()).add(.5, .5, .5);
                     float width = .35F;
                     beam(

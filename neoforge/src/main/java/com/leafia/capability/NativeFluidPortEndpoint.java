@@ -20,7 +20,6 @@
 
 package com.leafia.capability;
 
-import com.hbm.util.ChunkUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -36,12 +35,5 @@ public interface NativeFluidPortEndpoint {
             Level level, BlockPos position, BlockState state, @Nullable BlockEntity entity) {
         BlockEntity owner = OwnedFluidHost.at(level, position, state, entity);
         return owner instanceof NativeFluidPortEndpoint ? owner : null;
-    }
-
-    static boolean readable(BlockEntity owner, Level level, BlockPos position) {
-        return !owner.isRemoved()
-                && owner.getLevel() == level
-                && ChunkUtil.blockStateIfLoaded(level, position) != null
-                && ChunkUtil.blockEntityIfLoaded(level, owner.getBlockPos()) == owner;
     }
 }

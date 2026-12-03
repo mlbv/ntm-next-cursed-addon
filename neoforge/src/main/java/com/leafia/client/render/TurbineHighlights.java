@@ -23,6 +23,7 @@ package com.leafia.client.render;
 import com.hbm.client.render.ParticleRenderTypes;
 import com.hbm.render.util.Vertices;
 import com.hbm.util.GameTime;
+import com.leafia.client.CursedClientLevel;
 import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
@@ -40,7 +41,6 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.TextRenderable;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -73,8 +73,10 @@ public final class TurbineHighlights {
     private static final RenderPipeline TEXT = textPipeline(false), GRAYSCALE = textPipeline(true);
     private static final Map<Identifier, RenderType> textTypes = new HashMap<>(),
             grayscaleTypes = new HashMap<>();
-    private static final ArrayList<Mark> marks = new ArrayList<>();
-    private static ClientLevel world;
+
+    public static final class LevelState {
+        private final ArrayList<Mark> marks = new ArrayList<>();
+    }
 
     private record Mark(Vec3[] lines, Vec3 label, long expires) {}
 
@@ -106,10 +108,7 @@ public final class TurbineHighlights {
 
     public static void show(BlockPos first, BlockPos second) {
         var level = Minecraft.getInstance().level;
-        if (level != world) {
-            clear();
-            world = level;
-        }
+        var marks = CursedClientLevel.of(level).leafia$turbineHighlights().marks;
         Vec3 a = Vec3.atCenterOf(first), b = Vec3.atCenterOf(second), ray = b.subtract(a);
         long expires = GameTime.millis(level) + 8000;
         marks.add(mark(a, ray, expires));
@@ -147,10 +146,10 @@ public final class TurbineHighlights {
     }
 
     public static void submit(CameraRenderState camera, SubmitNodeCollector collector) {
-        if (world != Minecraft.getInstance().level) {
-            clear();
-            return;
-        }
+        var marks =
+                CursedClientLevel.of(Minecraft.getInstance().level)
+                        .leafia$turbineHighlights()
+                        .marks;
         marks.removeIf(mark -> GameTime.now() >= mark.expires());
         if (marks.isEmpty()) return;
         var pose = new PoseStack();
@@ -218,11 +217,6 @@ public final class TurbineHighlights {
                             });
             pose.popPose();
         }
-    }
-
-    public static void clear() {
-        marks.clear();
-        world = null;
     }
 
     public static void reload() {

@@ -37,12 +37,6 @@ abstract class MixinMachineArcWelder extends MultiblockCoreBlock {
     @Override
     public void hbm$blockEntityLoaded(ServerLevel level, BlockEntity entity) {
         super.hbm$blockEntityLoaded(level, entity);
-        WelderWetness.register(level, (ArcWelderBlockEntity) entity);
-    }
-
-    @Override
-    public void hbm$blockEntityRemoved(ServerLevel level, BlockEntity entity) {
-        WelderWetness.remove(level, (ArcWelderBlockEntity) entity);
-        super.hbm$blockEntityRemoved(level, entity);
+        WelderWetness.attach(level, (ArcWelderBlockEntity) entity);
     }
 }

@@ -40,7 +40,7 @@ public final class RTGHeaterMenu extends BlockEntityMenu<RTGHeaterBlockEntity> {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         return blockEntity().stillValid(player);
     }
 

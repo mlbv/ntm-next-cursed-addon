@@ -26,6 +26,7 @@ import com.hbm.api.energymk2.EnergyHandler;
 import com.hbm.api.energymk2.PowerNetwork;
 import com.hbm.blockentity.BlockEntityTicks;
 import com.hbm.blockentity.GraphResident;
+import com.hbm.blockentity.TransitionWatch;
 import com.hbm.blocks.multiblock.MultiblockSurface;
 import com.hbm.capability.ContractLink;
 import com.hbm.capability.MachineCaps;
@@ -56,6 +57,11 @@ public final class TurbinePowerPortBlockEntity extends BlockEntity
     private final ArrayList<EnergyHandler> flush = new ArrayList<>(1);
     private final EnergyConversion.Carry carry = new EnergyConversion.Carry();
     private @Nullable TurbineCoreBlockEntity boundCore;
+    private final TransitionWatch.Watcher binding =
+            (be, _) -> {
+                unbind();
+                if (be != this) publishBinding();
+            };
     private OwnedEnergyPort view = OwnedEnergyPort.none();
     private @Nullable BlockLookupCache<EnergyHandler> receiver;
     private @Nullable BlockLookupCache<EnergyStorage> foreign;
@@ -110,6 +116,11 @@ public final class TurbinePowerPortBlockEntity extends BlockEntity
         boundCore = next;
         view = OwnedEnergyPort.owned(next, this, next.powerBuffers, NONE, OUTPUT);
         next.powerPorts.add(this);
+        var transitions =
+                ((com.hbm.interfaces.injected.ServerLevelExtension) (((ServerLevel) level)))
+                        .hbm$transitions();
+        transitions.watch(next.getBlockPos().asLong(), binding);
+        transitions.watch(worldPosition.asLong(), binding);
         publishBinding();
     }
 
@@ -119,18 +130,24 @@ public final class TurbinePowerPortBlockEntity extends BlockEntity
 
     public void retireBinding() {
         if (boundCore == null) return;
-        view.retire();
-        boundCore.powerPorts.remove(this);
-        boundCore = null;
-        view = OwnedEnergyPort.none();
+        unbind();
         publishBinding();
     }
 
+    private void unbind() {
+        view.retire();
+        boundCore.powerPorts.remove(this);
+        var transitions =
+                ((com.hbm.interfaces.injected.ServerLevelExtension) (((ServerLevel) level)))
+                        .hbm$transitions();
+        transitions.unwatch(boundCore.getBlockPos().asLong(), binding);
+        transitions.unwatch(worldPosition.asLong(), binding);
+        boundCore = null;
+        view = OwnedEnergyPort.none();
+    }
+
     private void publishBinding() {
-        if (level instanceof ServerLevel server) {
-            Caps.invalidateCaps(level, worldPosition);
-            GraphResident.attach(server, this);
-        }
+        if (level instanceof ServerLevel) Caps.invalidateCaps(level, worldPosition);
     }
 
     @Override
@@ -220,6 +237,12 @@ public final class TurbinePowerPortBlockEntity extends BlockEntity
     @Override
     public void onGraphDetach(ServerLevel server) {
         retireBinding();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        support.release();
     }
 
     @Override

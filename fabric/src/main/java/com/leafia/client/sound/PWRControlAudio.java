@@ -73,7 +73,7 @@ public final class PWRControlAudio implements SoundHandle {
             Minecraft.getInstance().getSoundManager().stop(loop);
             loop = null;
         }
-        if (cue && Minecraft.getInstance().level == owner.getLevel())
+        if (cue)
             owner.getLevel()
                     .playLocalSound(
                             owner.getBlockPos(),
@@ -120,10 +120,6 @@ public final class PWRControlAudio implements SoundHandle {
 
         @Override
         public void tick() {
-            if (owner.isRemoved() || Minecraft.getInstance().level != owner.getLevel()) {
-                stop();
-                return;
-            }
             volume = PWRControlAudio.this.volume;
             pitch = PWRControlAudio.this.pitch;
         }

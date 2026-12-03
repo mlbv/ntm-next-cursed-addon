@@ -139,7 +139,7 @@ abstract class MixinBlockEntityBarrel extends MachineBlockEntity
 
     @Inject(method = "setMode", at = @At("RETURN"))
     private void leafia$modeChanged(TransferMode next, CallbackInfo callback) {
-        if (level instanceof ServerLevel server && !isRemoved()) refreshChargedBridge(server);
+        if (level instanceof ServerLevel server) refreshChargedBridge(server);
     }
 
     @Override

@@ -64,6 +64,12 @@ import org.jspecify.annotations.Nullable;
 public final class ThermonuclearAshBlock extends FallingBlock {
     public static final MapCodec<ThermonuclearAshBlock> CODEC =
             simpleCodec(ThermonuclearAshBlock::new);
+
+    @Override
+    protected MapCodec<? extends ThermonuclearAshBlock> codec() {
+        return CODEC;
+    }
+
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     private static final VoxelShape[] SHAPES =
             Block.boxes(8, height -> Block.column(16, 0, height * 2));
@@ -71,11 +77,6 @@ public final class ThermonuclearAshBlock extends FallingBlock {
     public ThermonuclearAshBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LAYERS, 1));
-    }
-
-    @Override
-    protected MapCodec<ThermonuclearAshBlock> codec() {
-        return CODEC;
     }
 
     @Override

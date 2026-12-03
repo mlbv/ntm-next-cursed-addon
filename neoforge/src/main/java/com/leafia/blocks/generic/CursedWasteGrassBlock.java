@@ -42,6 +42,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class CursedWasteGrassBlock extends VegetationBlock {
     public static final MapCodec<CursedWasteGrassBlock> CODEC =
             simpleCodec(CursedWasteGrassBlock::new);
+
+    @Override
+    protected MapCodec<? extends CursedWasteGrassBlock> codec() {
+        return CODEC;
+    }
+
     private static final VoxelShape SHAPE =
             Shapes.box(
                     .09999999403953552,
@@ -54,11 +60,6 @@ public final class CursedWasteGrassBlock extends VegetationBlock {
     public CursedWasteGrassBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CursedWasteBlock.CONTAMINATION, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends CursedWasteGrassBlock> codec() {
-        return CODEC;
     }
 
     @Override

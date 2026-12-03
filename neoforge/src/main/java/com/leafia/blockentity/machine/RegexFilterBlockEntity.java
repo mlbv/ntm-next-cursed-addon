@@ -121,7 +121,6 @@ public final class RegexFilterBlockEntity extends MachineBlockEntity
     }
 
     public void tickServer() {
-        if (isRemoved() || ChunkUtil.blockEntityIfLoaded(level, worldPosition) != this) return;
         if (!getItem(0).isEmpty()) {
             refreshOutput();
             if (ChunkUtil.chunkIfLoaded(level, outputPosition) != null) {
@@ -146,12 +145,12 @@ public final class RegexFilterBlockEntity extends MachineBlockEntity
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
-        return !isRemoved() && intake(side) && canPlaceItem(slot, stack);
+        return intake(side) && canPlaceItem(slot, stack);
     }
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return !isRemoved() && slot == 0 && intake(side);
+        return slot == 0 && intake(side);
     }
 
     @Override

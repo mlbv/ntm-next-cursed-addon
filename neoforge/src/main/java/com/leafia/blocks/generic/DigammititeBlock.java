@@ -34,16 +34,17 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public final class DigammititeBlock extends Block {
     public static final MapCodec<DigammititeBlock> CODEC = simpleCodec(DigammititeBlock::new);
+
+    @Override
+    protected MapCodec<? extends DigammititeBlock> codec() {
+        return CODEC;
+    }
+
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 5);
 
     public DigammititeBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
-    }
-
-    @Override
-    protected MapCodec<DigammititeBlock> codec() {
-        return CODEC;
     }
 
     @Override

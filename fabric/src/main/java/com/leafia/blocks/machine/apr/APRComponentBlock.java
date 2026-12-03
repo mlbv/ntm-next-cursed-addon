@@ -50,6 +50,11 @@ public final class APRComponentBlock extends Block
         implements ToolInteractionHandler, LookOverlayProvider {
     public static final MapCodec<APRComponentBlock> CODEC = simpleCodec(APRComponentBlock::new);
 
+    @Override
+    protected MapCodec<? extends APRComponentBlock> codec() {
+        return CODEC;
+    }
+
     public enum Type implements StringRepresentable {
         SUPPORT,
         HULL,
@@ -71,11 +76,6 @@ public final class APRComponentBlock extends Block
     public APRComponentBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(TYPE, Type.SUPPORT));
-    }
-
-    @Override
-    protected MapCodec<APRComponentBlock> codec() {
-        return CODEC;
     }
 
     @Override

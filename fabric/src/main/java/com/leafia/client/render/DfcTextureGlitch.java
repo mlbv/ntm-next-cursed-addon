@@ -21,7 +21,6 @@
 package com.leafia.client.render;
 
 import com.hbm.blockentity.machine.dfc.DfcChamberBlockEntity;
-import com.hbm.util.GameTime;
 import com.leafia.blockentity.machine.dfc.DfcCore;
 import com.leafia.blockentity.machine.dfc.DfcRuntimeData;
 import com.mojang.blaze3d.GpuFormat;
@@ -62,10 +61,6 @@ public final class DfcTextureGlitch {
                     .withCull(false)
                     .build();
     private static final RandomSource RANDOM = RandomSource.create();
-    private static DfcChamberBlockEntity core;
-    private static ClientLevel level;
-    private static long lastTick = Long.MIN_VALUE;
-    private static float randomU, randomV;
     private static TextureTarget swap;
     private static MappableRingBuffer parameters;
 
@@ -73,34 +68,23 @@ public final class DfcTextureGlitch {
 
     public static void track(DfcChamberBlockEntity candidate) {
         var state = (DfcCore) ((java.lang.Object) (candidate));
-        if (state.dfc$coreType() == 3 && state.dfc$temperature() >= 100) core = candidate;
+        if (state.dfc$coreType() == 3 && state.dfc$temperature() >= 100)
+            DfcClientEffects.state((ClientLevel) candidate.getLevel()).texture.hold(candidate);
     }
 
-    public static void tick() {
-        var client = Minecraft.getInstance();
-        if (client.level != level) {
-            level = client.level;
-            lastTick = Long.MIN_VALUE;
-            randomU = randomV = 0;
-            if (core != null && core.getLevel() != level) core = null;
-        }
-        if (level == null || client.player == null || client.isPaused()) return;
-        long tick = GameTime.ticks();
-        if (tick == lastTick) return;
-        lastTick = tick;
-        if (!active()) {
-            randomU = randomV = 0;
+    static void tick(DfcClientEffects.LevelState state) {
+        if (!active(state)) {
+            state.randomU = state.randomV = 0;
             return;
         }
-        randomU = (float) RANDOM.nextGaussian() * .05F;
-        randomV = (float) RANDOM.nextGaussian() * .05F;
+        state.randomU = (float) RANDOM.nextGaussian() * .05F;
+        state.randomV = (float) RANDOM.nextGaussian() * .05F;
         RANDOM.nextGaussian();
     }
 
-    private static boolean active() {
+    private static boolean active(DfcClientEffects.LevelState state) {
+        var core = state.texture.core;
         return core != null
-                && !core.isRemoved()
-                && core.getLevel() == level
                 && DfcRuntimeData.enabled()
                 && ((com.leafia.blockentity.machine.dfc.DfcCore) (core)).dfc$coreType() == 3
                 && ((com.leafia.blockentity.machine.dfc.DfcCore) (core)).dfc$temperature() >= 100;
@@ -108,10 +92,16 @@ public final class DfcTextureGlitch {
 
     public static GpuTextureView presentation(GpuTextureView input) {
         var client = Minecraft.getInstance();
-        if (client.level != level || client.player == null || !active()) return input;
-        double distance = client.player.position().distanceTo(Vec3.atCenterOf(core.getBlockPos()));
+        var level = client.level;
+        if (level == null || client.player == null) return input;
+        var state = DfcClientEffects.state(level);
+        if (!active(state)) return input;
+        double distance =
+                client.player
+                        .position()
+                        .distanceTo(Vec3.atCenterOf(state.texture.core.getBlockPos()));
         float fade = (float) Math.pow(Math.clamp(1 - (distance - 3) / 125, 0, 1), 12);
-        float u = randomU * fade, v = randomV * fade;
+        float u = state.randomU * fade, v = state.randomV * fade;
         if (u == 0 && v == 0) return input;
         int width = input.getWidth(0), height = input.getHeight(0);
         if (swap == null || swap.width != width || swap.height != height) {
@@ -165,13 +155,5 @@ public final class DfcTextureGlitch {
             parameters.close();
             parameters = null;
         }
-    }
-
-    public static void clear() {
-        core = null;
-        level = null;
-        lastTick = Long.MIN_VALUE;
-        randomU = randomV = 0;
-        close();
     }
 }

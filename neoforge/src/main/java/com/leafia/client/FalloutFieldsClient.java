@@ -29,10 +29,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import org.jspecify.annotations.Nullable;
 
 public final class FalloutFieldsClient {
-    private static @Nullable ClientLevel owner;
-    private static List<FalloutField> fields = List.of();
-    private static long receivedTick;
-    private static long serverTick;
+    public static final class LevelState {
+        private List<FalloutField> fields = List.of();
+        private long receivedTick;
+        private long serverTick = Long.MIN_VALUE;
+    }
 
     private FalloutFieldsClient() {}
 
@@ -40,38 +41,30 @@ public final class FalloutFieldsClient {
         FalloutSnapshotPayload.CLIENT = FalloutFieldsClient::receive;
     }
 
-    public static void clear() {
-        owner = null;
-        fields = List.of();
-        receivedTick = 0;
-        serverTick = 0;
-    }
-
     private static void receive(FalloutSnapshotPayload payload) {
         var level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().identifier().equals(payload.dimension)) return;
-        if (level == owner && payload.gameTime < serverTick) return;
-        owner = level;
-        fields = payload.fields;
-        receivedTick = GameTime.ticks();
-        serverTick = payload.gameTime;
+        var state = CursedClientLevel.of(level).leafia$fallout();
+        if (payload.gameTime < state.serverTick) return;
+        state.fields = payload.fields;
+        state.receivedTick = GameTime.ticks();
+        state.serverTick = payload.gameTime;
     }
 
     public static List<FalloutField> fields(ClientLevel level) {
-        if (level != owner) return List.of();
-        return fields;
+        return CursedClientLevel.of(level).leafia$fallout().fields;
     }
 
     public static long additionalTicks(ClientLevel level) {
-        return level == owner ? Math.max(0, GameTime.ticks() - receivedTick) : 0;
+        return Math.max(
+                0, GameTime.ticks() - CursedClientLevel.of(level).leafia$fallout().receivedTick);
     }
 
     public static @Nullable FalloutField densest(ClientLevel level, double x, double z) {
-        if (level != owner) return null;
         long age = additionalTicks(level);
         FalloutField chosen = null;
         double strongest = 0;
-        for (var field : fields)
+        for (var field : fields(level))
             if (field.contains(x, z)) {
                 double strength = field.density(age) * field.distanceMultiplier(x, z);
                 if (strength >= strongest) {

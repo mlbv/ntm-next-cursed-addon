@@ -21,6 +21,7 @@
 package com.leafia.blockentity.machine.pwr;
 
 import com.hbm.util.ChunkUtil;
+import com.hbm.util.Frame;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,6 +38,7 @@ import org.jspecify.annotations.Nullable;
 import static com.leafia.blockentity.machine.pwr.PWRComponentBlockEntity.Status;
 
 final class PWRAssembly {
+    @Frame
     private static final Set<ServerLevel> BUSY = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private record Owned(PWRComponentBlockEntity carrier, PWRStorage payload) {}

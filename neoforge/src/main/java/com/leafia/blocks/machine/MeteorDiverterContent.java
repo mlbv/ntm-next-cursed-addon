@@ -21,15 +21,11 @@
 package com.leafia.blocks.machine;
 
 import com.hbm.items.CreativeContents;
-import com.hbm.platform.ServerEvents;
-import com.leafia.blockentity.machine.MeteorDiverters;
 import com.leafia.blocks.CursedBlocks;
 import com.leafia.items.CursedCreativeContents;
 import com.leafia.packet.MeteorImpactPayload;
 import com.leafia.packet.MeteorShakePayload;
-import java.util.function.Consumer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 
 public final class MeteorDiverterContent {
@@ -43,7 +39,5 @@ public final class MeteorDiverterContent {
                 () -> new ItemStack(CursedBlocks.METEOR_DIVERTER.get()));
         MeteorShakePayload.register();
         MeteorImpactPayload.register();
-        final Consumer<MinecraftServer> callback = server -> MeteorDiverters.clear();
-        ServerEvents.STOPPING.add(callback);
     }
 }

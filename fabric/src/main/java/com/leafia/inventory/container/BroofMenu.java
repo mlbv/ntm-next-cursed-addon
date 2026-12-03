@@ -22,7 +22,6 @@ package com.leafia.inventory.container;
 
 import com.hbm.inventory.container.BlockEntityMenu;
 import com.hbm.inventory.slot.SlotFiltered;
-import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.storage.BroofBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -41,11 +40,9 @@ public final class BroofMenu extends BlockEntityMenu<BroofBlockEntity> {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    protected boolean usableBy(Player player) {
         var broof = blockEntity();
-        return !broof.isRemoved()
-                && broof.getLevel() == player.level()
-                && ChunkUtil.blockEntityIfLoaded(player.level(), broof.getBlockPos()) == broof
+        return broof.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(broof.getBlockPos())) <= 64;
     }
 

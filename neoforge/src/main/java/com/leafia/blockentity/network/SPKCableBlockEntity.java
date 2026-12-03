@@ -21,6 +21,8 @@
 package com.leafia.blockentity.network;
 
 import com.hbm.blockentity.BlockEntityTicks;
+import com.hbm.blockentity.TransitionWatch;
+import com.hbm.interfaces.injected.TransitionHost;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blockentity.machine.dfc.DfcRuntimeData;
 import com.leafia.blocks.CursedBlockEntities;
@@ -74,12 +76,9 @@ public final class SPKCableBlockEntity extends BlockEntity implements BlockEntit
                     link.clear();
                     continue;
                 }
-                if (link.peer != null) {
-                    if (link.peer.isRemoved() || link.peer.getLevel() != level) link.clear();
-                    else if (link.peer instanceof SPKCableBlockEntity cable
-                            && cable.links[link.direction.getOpposite().ordinal()].peer != this)
-                        link.clear();
-                }
+                if (link.peer instanceof SPKCableBlockEntity cable
+                        && cable.links[link.direction.getOpposite().ordinal()].peer != this)
+                    link.clear();
                 if (link.peer == null) discover(link);
             }
         }
@@ -115,6 +114,12 @@ public final class SPKCableBlockEntity extends BlockEntity implements BlockEntit
         }
     }
 
+    @Override
+    public void setRemoved() {
+        for (Link link : links) link.clear();
+        super.setRemoved();
+    }
+
     private void publishFrame() {
         List<Beam> beams = new ArrayList<>();
         AABB bounds = new AABB(worldPosition);
@@ -128,7 +133,7 @@ public final class SPKCableBlockEntity extends BlockEntity implements BlockEntit
         changed = false;
     }
 
-    private final class Link {
+    private final class Link implements TransitionWatch.Watcher {
         final Direction direction;
         @Nullable BlockEntity peer;
         boolean emit;
@@ -139,19 +144,34 @@ public final class SPKCableBlockEntity extends BlockEntity implements BlockEntit
         }
 
         void clear() {
-            if (peer == null) return;
+            BlockEntity held = peer;
+            if (held == null) return;
             peer = null;
             emit = false;
             terminal = false;
             changed = true;
+            transitions().unwatch(held.getBlockPos().asLong(), this);
         }
 
         void set(BlockEntity target, boolean terminal) {
             if (peer == target && this.terminal == terminal) return;
+            if (peer != target) {
+                clear();
+                transitions().watch(target.getBlockPos().asLong(), this);
+            }
             peer = target;
             this.terminal = terminal;
             emit = false;
             changed = true;
+        }
+
+        @Override
+        public void gone(BlockEntity be, boolean expired) {
+            clear();
+        }
+
+        private TransitionWatch transitions() {
+            return ((TransitionHost) level).hbm$transitions();
         }
     }
 }

@@ -22,6 +22,7 @@ package com.leafia.blockentity.network;
 
 import com.hbm.api.fluidmk2.FluidHandler;
 import com.hbm.api.fluidmk2.PipeData;
+import com.hbm.blockentity.TransitionWatch;
 import com.hbm.inventory.fluid.NTMFluidProperties;
 import com.hbm.inventory.fluid.trait.FluidTraitSimple.FT_Amat;
 import com.hbm.platform.ServerEvents;
@@ -29,7 +30,6 @@ import com.hbm.uninos.graph.LevelNodeGraph;
 import com.hbm.uninos.graph.NodeNetwork;
 import com.hbm.util.ChunkUtil;
 import com.leafia.capability.OwnedFluidPort;
-import java.util.ArrayList;
 import java.util.function.Consumer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -39,17 +39,31 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
 public final class OrdinaryAntimatter {
-    private record Failure(ServerLevel level, BlockEntity owner) {}
+    public static final class Failure implements TransitionWatch.Watcher {
+        private final BlockEntity owner;
 
-    private static final ArrayList<Failure> FAILURES = new ArrayList<>();
+        private Failure(BlockEntity owner) {
+            this.owner = owner;
+        }
+
+        @Override
+        public void gone(BlockEntity be, boolean expired) {
+            var level = (ServerLevel) be.getLevel();
+            ((com.leafia.extprop.CursedLevelState) (level)).leafia$amatFailures().remove(this);
+            ((com.hbm.interfaces.injected.ServerLevelExtension) (level))
+                    .hbm$transitions()
+                    .unwatch(be.getBlockPos().asLong(), this);
+        }
+    }
 
     private OrdinaryAntimatter() {}
 
     public static void register() {
-        final Consumer<MinecraftServer> callback = server -> flush();
+        final Consumer<MinecraftServer> callback =
+                server -> {
+                    for (ServerLevel level : server.getAllLevels()) flush(level);
+                };
         ServerEvents.TICK_POST.add(callback);
-        final Consumer<MinecraftServer> callback2 = server -> FAILURES.clear();
-        ServerEvents.STOPPING.add(callback2);
     }
 
     public static boolean handles(NodeNetwork<PipeData> net) {
@@ -102,31 +116,32 @@ public final class OrdinaryAntimatter {
     }
 
     private static void queue(ServerLevel level, BlockEntity owner) {
-        for (var failure : FAILURES) if (failure.level == level && failure.owner == owner) return;
-        FAILURES.add(new Failure(level, owner));
+        var failures = ((com.leafia.extprop.CursedLevelState) (level)).leafia$amatFailures();
+        for (int index = 0; index < failures.size(); index++)
+            if (failures.get(index).owner == owner) return;
+        var failure = new Failure(owner);
+        failures.add(failure);
+        ((com.hbm.interfaces.injected.ServerLevelExtension) (level))
+                .hbm$transitions()
+                .watch(owner.getBlockPos().asLong(), failure);
     }
 
-    private static void flush() {
-        try {
-            for (int index = 0; index < FAILURES.size(); index++) {
-                var failure = FAILURES.get(index);
-                var owner = failure.owner;
-                var position = owner.getBlockPos();
-                if (owner.isRemoved()
-                        || owner.getLevel() != failure.level
-                        || ChunkUtil.blockEntityIfLoaded(failure.level, position) != owner)
-                    continue;
-                failure.level.explode(
-                        null,
-                        position.getX() + .5,
-                        position.getY() + .5,
-                        position.getZ() + .5,
-                        5,
-                        true,
-                        Level.ExplosionInteraction.BLOCK);
-            }
-        } finally {
-            FAILURES.clear();
+    private static void flush(ServerLevel level) {
+        var failures = ((com.leafia.extprop.CursedLevelState) (level)).leafia$amatFailures();
+        while (!failures.isEmpty()) {
+            var failure = failures.removeFirst();
+            var position = failure.owner.getBlockPos();
+            ((com.hbm.interfaces.injected.ServerLevelExtension) (level))
+                    .hbm$transitions()
+                    .unwatch(position.asLong(), failure);
+            level.explode(
+                    null,
+                    position.getX() + .5,
+                    position.getY() + .5,
+                    position.getZ() + .5,
+                    5,
+                    true,
+                    Level.ExplosionInteraction.BLOCK);
         }
     }
 }

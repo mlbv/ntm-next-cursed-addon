@@ -42,13 +42,13 @@ import org.jspecify.annotations.Nullable;
 public final class ElevatorLightBlock extends Block {
     public static final MapCodec<ElevatorLightBlock> CODEC = simpleCodec(ElevatorLightBlock::new);
 
-    public ElevatorLightBlock(Properties properties) {
-        super(properties);
+    @Override
+    protected MapCodec<? extends ElevatorLightBlock> codec() {
+        return CODEC;
     }
 
-    @Override
-    protected MapCodec<ElevatorLightBlock> codec() {
-        return CODEC;
+    public ElevatorLightBlock(Properties properties) {
+        super(properties);
     }
 
     @Override

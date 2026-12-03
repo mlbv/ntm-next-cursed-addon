@@ -23,6 +23,7 @@ package com.leafia.blockentity.machine.turbine;
 import com.hbm.blockentity.BlockEntityTicks;
 import com.hbm.blockentity.GraphResident;
 import com.hbm.blockentity.Synced;
+import com.hbm.blockentity.TransitionWatch;
 import com.hbm.blocks.multiblock.MultiblockCoreBlock;
 import com.hbm.capability.ContractLink;
 import com.hbm.client.ClientSyncRecovery;
@@ -70,6 +71,9 @@ import org.jspecify.annotations.Nullable;
 public class TurbineComponentBlockEntity extends BlockEntity
         implements BlockEntityTicks, Synced, SyncUnitSchema, GraphResident {
     private @Nullable TurbineCoreBlockEntity controller;
+    private TurbineCoreBlockEntity.@Nullable Slot slot;
+    private final TransitionWatch.Watcher slotWatch =
+            (_, _) -> unlink();
     private @Nullable BlockPos clientControllerPosition;
     private final ContractLink<TurbineCoreBlockEntity> coreLink =
             new ContractLink<>(
@@ -129,11 +133,8 @@ public class TurbineComponentBlockEntity extends BlockEntity
     }
 
     public @Nullable TurbineCoreBlockEntity controller() {
+        if (!level.isClientSide()) return controller;
         if (controllerPosition == null) return null;
-        if (!level.isClientSide())
-            return controller != null && coreLink.get(level, controllerPosition) == controller
-                    ? controller
-                    : null;
         if (!controllerPosition.equals(clientControllerPosition)) {
             clientControllerPosition = controllerPosition;
             coreLink.refresh(level, controllerPosition);
@@ -141,24 +142,31 @@ public class TurbineComponentBlockEntity extends BlockEntity
         return coreLink.get(level, controllerPosition);
     }
 
-    void attach(TurbineCoreBlockEntity core, int position) {
+    @Nullable BlockPos controllerPosition() {
+        return controllerPosition;
+    }
+
+    void link(TurbineCoreBlockEntity core, TurbineCoreBlockEntity.Slot slot) {
         if (controller != null && controller != core) controller.disassemble();
         BlockPos next = core.getBlockPos();
-        boolean changed = !next.equals(controllerPosition) || shaftIndex != position;
+        boolean changed = !next.equals(controllerPosition) || shaftIndex != slot.shaft;
         controller = core;
+        this.slot = slot;
+        slot.member = this;
+        stage = slot.stage;
         controllerPosition = next;
-        shaftIndex = position;
-        coreLink.refresh(level, next);
+        shaftIndex = slot.shaft;
+        var transitions =
+                ((com.hbm.interfaces.injected.ServerLevelExtension) (((ServerLevel) level)))
+                        .hbm$transitions();
+        transitions.watch(worldPosition.asLong(), slotWatch);
+        transitions.watch(next.asLong(), slotWatch);
         neighborsKnown = false;
         refreshGeometryEdge();
         if (changed) {
             markChanged();
             syncUnitsChanged(-1, 1L);
         }
-    }
-
-    boolean attachedTo(TurbineCoreBlockEntity core) {
-        return controller == core;
     }
 
     @Nullable TurbineStage stageData() {
@@ -179,14 +187,24 @@ public class TurbineComponentBlockEntity extends BlockEntity
         }
     }
 
-    void detach(TurbineCoreBlockEntity core) {
-        if (controller != core) return;
+    private void unlink() {
+        var transitions =
+                ((com.hbm.interfaces.injected.ServerLevelExtension) (((ServerLevel) level)))
+                        .hbm$transitions();
+        transitions.unwatch(worldPosition.asLong(), slotWatch);
+        transitions.unwatch(controller.getBlockPos().asLong(), slotWatch);
+        slot.member = null;
+        slot = null;
         controller = null;
+        stage = null;
+        if (this instanceof TurbineFluidPortBlockEntity port) port.retireForUnload();
+    }
+
+    void detach() {
+        unlink();
         controllerPosition = null;
         shaftIndex = stageIndex = -1;
-        stage = null;
-        coreLink.refresh(level, worldPosition);
-        if (this instanceof TurbineFluidPortBlockEntity port) port.retireView();
+        if (this instanceof TurbineFluidPortBlockEntity port) port.publishView();
         markChanged();
         syncUnitsChanged(-1, 1L);
     }
@@ -276,10 +294,13 @@ public class TurbineComponentBlockEntity extends BlockEntity
     @Override
     public void onGraphLoad(ServerLevel server) {
         refreshGeometryEdge();
-        if (controllerPosition != null
-                && ChunkUtil.blockEntityIfLoaded(server, controllerPosition)
-                        instanceof TurbineCoreBlockEntity core)
-            core.componentLoaded(this, shaftIndex);
+        if (controllerPosition == null) return;
+        var chunk =
+                MultiblockCoreBlock.readableChunk(
+                        server, controllerPosition.getX(), controllerPosition.getZ());
+        if (chunk != null
+                && chunk.getBlockEntity(controllerPosition) instanceof TurbineCoreBlockEntity core)
+            core.componentLoaded(this);
     }
 
     @Override
@@ -291,6 +312,16 @@ public class TurbineComponentBlockEntity extends BlockEntity
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         structureChanged();
         super.preRemoveSideEffects(pos, state);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        coreLink.release();
+        forwardBlade.release();
+        backwardBlade.release();
+
+        com$hbm$blockentity$Synced$setRemoved();
     }
 
     @Override
@@ -308,7 +339,6 @@ public class TurbineComponentBlockEntity extends BlockEntity
         var packed = in.getLong("controller");
         controllerPosition = packed.isPresent() ? BlockPos.of(packed.get()) : null;
         shaftIndex = in.getIntOr("shaft", -1);
-        controller = null;
     }
 
     @Override
@@ -330,7 +360,6 @@ public class TurbineComponentBlockEntity extends BlockEntity
         controllerPosition = in.readBoolean() ? BlockPos.of(in.readLong()) : null;
         shaftIndex = in.readShort();
         stageIndex = in.readShort();
-        controller = null;
     }
 
     private int hbm$syncDirty = 3;
@@ -503,6 +532,7 @@ public class TurbineComponentBlockEntity extends BlockEntity
 
     private void hbm$syncRemove() {
         releaseSync();
+        syncWatching(false);
     }
 
     public final void releaseSync() {
@@ -727,9 +757,13 @@ public class TurbineComponentBlockEntity extends BlockEntity
         return null;
     }
 
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
+    private void com$hbm$blockentity$Synced$setRemoved() {
         hbm$syncRemove();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        syncWatching(true);
     }
 }

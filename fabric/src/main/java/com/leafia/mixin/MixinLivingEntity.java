@@ -20,19 +20,24 @@
 
 package com.leafia.mixin;
 
+import com.leafia.hazard.CursedDeferredHazards;
 import com.leafia.hazard.CursedSharpDamage;
 import com.leafia.hazard.CursedSharpImpact;
+import com.leafia.items.food.CursedFluidBottles;
 import com.leafia.lib.CursedHazardDamageTypes;
 import com.leafia.potion.CursedSkinDamage;
 import com.leafia.world.gen.sellacity.SellacityRain;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
+import it.unimi.dsi.fastutil.floats.FloatArrayList;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import java.util.Collection;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
@@ -44,10 +49,36 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
-public abstract class MixinLivingEntity implements CursedSharpImpact {
+public abstract class MixinLivingEntity implements CursedSharpImpact, CursedDeferredHazards {
+    @Unique private final FloatArrayList cursed$sharpHits = new FloatArrayList(0);
+    @Unique private final IntArrayList cursed$skinRecoveries = new IntArrayList(0);
+    @Unique private final IntArrayList cursed$retches = new IntArrayList(0);
     @Unique private float cursed$sharpImpact;
     @Unique private long cursed$sharpImpactTick;
     @Unique private @Nullable DamageSource cursed$sharpImpactSource;
+
+    @Override
+    public final FloatArrayList cursed$sharpHits() {
+        return cursed$sharpHits;
+    }
+
+    @Override
+    public final IntArrayList cursed$skinRecoveries() {
+        return cursed$skinRecoveries;
+    }
+
+    @Override
+    public final IntArrayList cursed$retches() {
+        return cursed$retches;
+    }
+
+    @Inject(method = "onRemoval", at = @At("TAIL"))
+    private void cursed$leaveDeferredHazards(Entity.RemovalReason reason, CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        CursedSharpDamage.left(entity, reason);
+        CursedSkinDamage.left(entity, reason);
+        CursedFluidBottles.left(entity, reason);
+    }
 
     @Override
     public final void cursed$recordSharpImpact(DamageSource source, float damage) {

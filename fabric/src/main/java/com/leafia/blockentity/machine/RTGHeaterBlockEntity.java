@@ -211,6 +211,12 @@ public final class RTGHeaterBlockEntity extends MachineBlockEntity
         heatBelow.refresh(level, worldPosition.below());
     }
 
+    @java.lang.Override
+    public void setRemoved() {
+        super.setRemoved();
+        heatBelow.release();
+    }
+
     public final void hbm$syncSet$RTGHeaterBlockEntity$heatEnergy(int next) {
         if (this.heatEnergy != next) {
             this.heatEnergy = next;

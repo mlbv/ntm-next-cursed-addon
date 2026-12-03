@@ -215,7 +215,7 @@ public final class TurbineClientEffects {
             @Override
             public void tick() {
                 var client = Minecraft.getInstance();
-                if (!playing || owner.isRemoved() || client.level != owner.getLevel()) {
+                if (!playing) {
                     stop();
                     return;
                 }
