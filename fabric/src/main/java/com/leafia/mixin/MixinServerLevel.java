@@ -215,8 +215,7 @@ public abstract class MixinServerLevel
             var random = level.getChunkSource().randomState();
             leafia$generatedBiomes =
                     level.getBiomeManager()
-                            .withDifferentSource(
-                                    (x, y, z) -> source.getNoiseBiome(x, y, z, random.sampler()));
+                            .withDifferentSource(source.createCachingResolver(random));
         }
         if (leafia$generatedBiomes == null) return false;
         var biome = leafia$generatedBiomes.getBiome(position);

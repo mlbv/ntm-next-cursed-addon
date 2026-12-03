@@ -109,7 +109,7 @@ public final class FolkvangrEntity extends ExplosionChunkloadingEntity {
                                                 * 1.75
                                                 * vacuumFalloff(distance, vacuumStart, vacuumEnd));
                 entity.setDeltaMovement(entity.getDeltaMovement().add(pull));
-                entity.hurtMarked = true;
+                entity.syncVelocity = true;
                 if (distance <= vacuumStart && !(entity instanceof Ocelot))
                     entity.hurtServer(
                             server, server.damageSources().source(DfcDamageTypes.FLEIJA), 3);

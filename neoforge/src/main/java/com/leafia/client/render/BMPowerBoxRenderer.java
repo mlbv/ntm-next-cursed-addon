@@ -74,10 +74,10 @@ public final class BMPowerBoxRenderer
             State state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
         poses.pushPose();
         poses.translate(.5, 0, .5);
-        poses.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
+        poses.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
         poses.translate(-.5, 0, 0);
         poses.translate(.077964F, .456887F, .104706F);
-        poses.mulPose((Quaternionfc) Axis.ZP.rotationDegrees(state.angle));
+        poses.rotate((Quaternionfc) Axis.ZP.rotationDegrees(state.angle));
         poses.translate(-.077964F, -.456887F, -.104706F);
         collector.submitCustomGeometry(
                 poses,

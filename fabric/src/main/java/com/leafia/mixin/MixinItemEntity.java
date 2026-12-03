@@ -59,7 +59,7 @@ public abstract class MixinItemEntity {
     private void leafia$immune(CallbackInfo callback) {
         var item = (ItemEntity) (Object) this;
         if (!item.isRemoved() && item.getItem().getItem() instanceof DfcCrucifixItem)
-            ((Entity) item).setInvulnerable(true);
+            ((Entity) item).setPermanentlyInvulnerable(true);
     }
 
     @Unique private boolean leafia$endothermicDestroyed;

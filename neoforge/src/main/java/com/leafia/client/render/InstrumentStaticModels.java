@@ -68,7 +68,7 @@ public final class InstrumentStaticModels {
                                     material,
                                     Transparency.TRANSPARENT,
                                     -1,
-                                    draw.surface().lighting(),
+                                    draw.surface().lighting() ? null : Direction.UP,
                                     draw.surface().fullBright() ? 15 : 0,
                                     false),
                             QuadLighting.OWN_BLOCK,

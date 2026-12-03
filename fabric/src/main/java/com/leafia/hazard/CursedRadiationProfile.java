@@ -27,8 +27,8 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -46,7 +46,7 @@ public record CursedRadiationProfile(
             RecordCodecBuilder.create(
                     instance ->
                             instance.group(
-                                            RegistryCodecs.<Item>homogeneousList(
+                                            RegistryCodecs.<Item>holderSet(
                                                             (ResourceKey<? extends Registry<Item>>)
                                                                     Registries.ITEM)
                                                     .fieldOf("targets")

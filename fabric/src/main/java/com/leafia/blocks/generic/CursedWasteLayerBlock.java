@@ -69,7 +69,8 @@ public final class CursedWasteLayerBlock extends CursedWasteBlock {
         var below = level.getBlockState(pos.below());
         return !below.is(Blocks.ICE)
                 && !below.is(Blocks.PACKED_ICE)
-                && (below.is(BlockTags.LEAVES) || below.isSolidRender() && below.blocksMotion());
+                && (below.is(BlockTags.LEAVES)
+                        || below.isSolidRender() && below.is(BlockTags.BLOCKS_MOTION));
     }
 
     @Override

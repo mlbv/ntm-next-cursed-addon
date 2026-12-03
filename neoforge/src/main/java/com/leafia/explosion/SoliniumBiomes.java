@@ -40,12 +40,12 @@ public final class SoliniumBiomes {
                 chunk.getNoiseBiome(targetX, QuartPos.fromBlock(position.getY()), targetZ))) return;
         var source = level.getChunkSource().getGenerator().getBiomeSource();
         var random = level.getChunkSource().randomState();
+        var generated = source.createCachingResolver(random);
         chunk.fillBiomesFromNoise(
-                (x, y, z, sampler) ->
+                (x, y, z) ->
                         x == targetX && z == targetZ
-                                ? source.getNoiseBiome(x, y, z, sampler)
-                                : chunk.getNoiseBiome(x, y, z),
-                random.sampler());
+                                ? generated.getNoiseBiome(x, y, z)
+                                : chunk.getNoiseBiome(x, y, z));
         chunk.markUnsaved();
         level.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
     }

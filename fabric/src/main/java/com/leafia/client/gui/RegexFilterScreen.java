@@ -118,8 +118,8 @@ public final class RegexFilterScreen extends InfoContainerScreen<RegexFilterMenu
     }
 
     private boolean shift() {
-        return InputConstants.isKeyDown(minecraft.getWindow(), InputConstants.KEY_LSHIFT)
-                || InputConstants.isKeyDown(minecraft.getWindow(), InputConstants.KEY_RSHIFT);
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+                || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     private int maxScroll() {

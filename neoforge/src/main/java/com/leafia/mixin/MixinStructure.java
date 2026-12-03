@@ -31,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -50,6 +51,7 @@ public abstract class MixinStructure {
             RegistryAccess registries,
             ChunkGenerator generator,
             BiomeSource source,
+            Climate.Sampler sampler,
             RandomState random,
             StructureTemplateManager templates,
             long seed,
@@ -63,7 +65,7 @@ public abstract class MixinStructure {
         int x = QuartPos.fromBlock(chunk.getMiddleBlockX()),
                 y = QuartPos.fromBlock(65),
                 z = QuartPos.fromBlock(chunk.getMiddleBlockZ());
-        var biome = source.getNoiseBiome(x, y, z, random.sampler());
+        var biome = source.createResolver(sampler).getNoiseBiome(x, y, z);
         if (SellacityStructures.blockedBiome(biome))
             ci.setReturnValue(StructureStart.INVALID_START);
     }

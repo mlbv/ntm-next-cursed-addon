@@ -25,6 +25,7 @@ import com.hbm.util.ChunkUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 
 public final class WelderFire {
@@ -54,7 +55,7 @@ public final class WelderFire {
                             level.setBlockAndUpdate(at, Blocks.FIRE.defaultBlockState());
                             return;
                         }
-                } else if (state.blocksMotion()) return;
+                } else if (state.is(BlockTags.BLOCKS_MOTION)) return;
                 Firestorm.ignite(level, at);
             }
         } else

@@ -62,6 +62,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -450,7 +451,8 @@ public final class APRCoreBlockEntity extends MachineBlockEntity
                 if (stack.isEmpty()) player.getInventory().setItem(slot, ItemStack.EMPTY);
                 player.getInventory()
                         .placeItemBackInInventory(
-                                new ItemStack(CursedItems.PARTICLE_ABSORPTION.get()));
+                                new ItemStack(CursedItems.PARTICLE_ABSORPTION.get()),
+                                Prediction.SERVER_ONLY);
             }
         }
         if (count > 0) {

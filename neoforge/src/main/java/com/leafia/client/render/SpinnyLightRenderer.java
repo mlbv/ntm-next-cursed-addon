@@ -91,7 +91,7 @@ public final class SpinnyLightRenderer
         poses.mulPose(SpinnyLightMeshes.pose(state.facing));
         if (!state.retained) {
             poses.pushPose();
-            poses.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.angle));
+            poses.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.angle));
             collector
                     .order(0)
                     .submitCustomGeometry(
@@ -139,7 +139,7 @@ public final class SpinnyLightRenderer
                                                     state.domeColor,
                                                     parts.dome()));
         if (state.powered && !state.retained) {
-            poses.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.angle));
+            poses.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.angle));
             collector
                     .order(2)
                     .submitCustomGeometry(

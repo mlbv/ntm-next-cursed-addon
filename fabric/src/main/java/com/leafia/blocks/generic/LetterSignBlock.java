@@ -21,9 +21,6 @@
 package com.leafia.blocks.generic;
 
 import com.leafia.blockentity.LetterSignBlockEntity;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -52,15 +49,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class LetterSignBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<LetterSignBlock> CODEC =
-            RecordCodecBuilder.mapCodec(
-                    instance ->
-                            instance.group(
-                                            Codec.STRING
-                                                    .fieldOf("letter")
-                                                    .forGetter(LetterSignBlock::letter),
-                                            propertiesCodec())
-                                    .apply(instance, LetterSignBlock::new));
     private static final VoxelShape NORTH = Block.box(0, 0, 14, 16, 16, 16),
             SOUTH = Block.box(0, 0, 0, 16, 16, 2),
             WEST = Block.box(14, 0, 0, 16, 16, 16),
@@ -78,11 +66,6 @@ public final class LetterSignBlock extends HorizontalDirectionalBlock implements
 
     public String letter() {
         return letter;
-    }
-
-    @Override
-    public MapCodec<LetterSignBlock> codec() {
-        return CODEC;
     }
 
     @Override

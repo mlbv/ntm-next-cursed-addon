@@ -83,6 +83,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -153,7 +154,6 @@ public final class ElevatorCabinEntity extends Entity
     public long collisionKey = Long.MIN_VALUE;
     public List<AABB> collisionParts = List.of();
     public @Nullable SoundHandle radioLoop;
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
     private ContractLink<ElevatorPulleyBlockEntity> link =
             new ContractLink<>(ElevatorLinks::pulley);
     private ElevatorController.@Nullable Chip installedChip;
@@ -223,8 +223,8 @@ public final class ElevatorCabinEntity extends Entity
     }
 
     @Override
-    public InterpolationHandler getInterpolation() {
-        return interpolation;
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this);
     }
 
     @Override
@@ -374,8 +374,7 @@ public final class ElevatorCabinEntity extends Entity
         presses.replaceAll((button, age) -> age + 1);
         presses.entrySet().removeIf(entry -> entry.getValue() > 4);
         if (level().isClientSide()) {
-            Vec3 before = position();
-            interpolation.interpolate();
+            Vec3 before = new Vec3(xo, yo, zo);
             refreshView();
             ElevatorCollision.carryLocal(this, before, position().subtract(before));
             CLIENT_TICK.accept(this);

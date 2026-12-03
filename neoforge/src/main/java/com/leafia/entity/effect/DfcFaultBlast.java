@@ -30,6 +30,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -167,7 +168,7 @@ public final class DfcFaultBlast {
                                 down = down.below();
                             }
                             boolean visible =
-                                    state.blocksMotion()
+                                    state.is(BlockTags.BLOCKS_MOTION)
                                             && !state.canBeReplaced()
                                             && state.getRenderShape() == RenderShape.MODEL
                                             && state.isCollisionShapeFullBlock(world, at);

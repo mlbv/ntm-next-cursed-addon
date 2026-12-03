@@ -101,7 +101,12 @@ public final class MSRArbitraryModel implements BlockStateModel {
                 displayMaterial(((BlockItem) display.getItem()).getBlock().defaultBlockState());
         var info =
                 QuadLighting.copy(
-                        BakedQuad.MaterialInfo.of(material, Transparency.TRANSPARENT, -1, false, 0),
+                        BakedQuad.MaterialInfo.of(
+                                material,
+                                Transparency.TRANSPARENT,
+                                -1,
+                                false ? null : Direction.UP,
+                                0),
                         QuadLighting.OWN_BLOCK,
                         false);
         QuadCollection.Builder quads = new QuadCollection.Builder();
