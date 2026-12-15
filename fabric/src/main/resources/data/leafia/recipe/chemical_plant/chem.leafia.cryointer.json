@@ -16,7 +16,7 @@
       "ingredient": "hbm:pellet_charged"
     }
   ],
-  "order": 22018,
+  "order": 24066,
   "output_fluids": [
     {
       "type": "leafia:cryointer",

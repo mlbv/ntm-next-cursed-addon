@@ -115,6 +115,7 @@
         "leafia:item/ntmfbottle/hbm/thorium_salt": "hbm:gui/fluids/thorium_salt",
         "leafia:item/ntmfbottle/hbm/thorium_salt_depleted": "hbm:gui/fluids/thorium_salt_depleted",
         "leafia:item/ntmfbottle/hbm/thorium_salt_hot": "hbm:gui/fluids/thorium_salt_hot",
+        "leafia:item/ntmfbottle/hbm/titanium_tetrachloride": "hbm:gui/fluids/titanium_tetrachloride",
         "leafia:item/ntmfbottle/hbm/vitriol": "hbm:gui/fluids/vitriol",
         "leafia:item/ntmfbottle/hbm/wastefluid": "hbm:gui/fluids/wastefluid",
         "leafia:item/ntmfbottle/hbm/water": "hbm:gui/fluids/water",

@@ -45,7 +45,7 @@
       "ingredient": "hbm:struct_icf_core"
     }
   ],
-  "order": 110397,
+  "order": 113469,
   "output_items": [
     "leafia:ams_emitter"
   ],

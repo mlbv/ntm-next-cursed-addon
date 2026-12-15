@@ -24,10 +24,12 @@ import com.hbm.explosion.ExplosionNukeRayParallelized;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 public final class EndothermicRay extends ExplosionNukeRayParallelized {
     private int lowestRemovalY = Integer.MAX_VALUE;
@@ -42,8 +44,9 @@ public final class EndothermicRay extends ExplosionNukeRayParallelized {
             Long2ObjectOpenHashMap<BlockState> modified,
             LongArrayList neighbors,
             long sections,
-            Long2LongOpenHashMap neighborSections) {
-        super.chunkFixup(chunk, modified, neighbors, sections, neighborSections);
+            Long2LongOpenHashMap neighborSections,
+            @Nullable LongSet lightSeeds) {
+        super.chunkFixup(chunk, modified, neighbors, sections, neighborSections, lightSeeds);
         for (var positions = modified.keySet().iterator(); positions.hasNext(); ) {
             lowestRemovalY = Math.min(lowestRemovalY, BlockPos.getY(positions.nextLong()));
         }

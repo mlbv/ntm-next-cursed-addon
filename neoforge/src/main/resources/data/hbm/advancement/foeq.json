@@ -2,15 +2,7 @@
   "parent": "hbm:redballoons",
   "criteria": {
     "impossible": {
-      "conditions": {
-        "item": {
-          "items": [
-            "hbm:satellite_relay",
-            "hbm:sat_foeq"
-          ]
-        }
-      },
-      "trigger": "hbm:orbit"
+      "trigger": "minecraft:impossible"
     }
   },
   "display": {

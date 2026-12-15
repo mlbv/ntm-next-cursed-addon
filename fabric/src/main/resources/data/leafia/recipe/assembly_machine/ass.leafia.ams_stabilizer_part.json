@@ -47,7 +47,7 @@
       "ingredient": "hbm:icf_controller"
     }
   ],
-  "order": 110337,
+  "order": 113409,
   "output_items": [
     "leafia:component_limiter"
   ],

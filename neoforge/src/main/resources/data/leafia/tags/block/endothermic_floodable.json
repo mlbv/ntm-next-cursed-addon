@@ -141,6 +141,7 @@
     "hbm:radio_torch_logic",
     "hbm:radio_torch_reader",
     "hbm:radio_torch_receiver",
+    "hbm:radio_torch_relay",
     "hbm:radio_torch_sender",
     "minecraft:rail",
     "hbm:rail_booster",

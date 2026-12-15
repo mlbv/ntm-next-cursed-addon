@@ -109,7 +109,7 @@ public final class FluorescentLightBlock extends MultiblockCoreBlock
 
     @Override
     protected void removedAt(BlockState state, ServerLevel level, BlockPos pos, boolean piston) {
-        if (isCellState(state)) foldedCellRemoved(level, pos, piston);
+        if (isCellState(state)) foldedCellRemoved(level, pos, state, piston);
         else {
             super.removedAt(state, level, pos, piston);
             Direction sideways = state.getValue(FACING).getClockWise();

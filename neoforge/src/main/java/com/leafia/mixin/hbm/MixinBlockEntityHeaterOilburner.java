@@ -51,10 +51,11 @@ public abstract class MixinBlockEntityHeaterOilburner implements BlockEntityCont
 
     @Override
     public Map<String, DataValue> getQueryData() {
+        var heater = (HeaterOilburnerBlockEntity) (Object) this;
         return Map.of(
                 "heat",
-                new DataValueFloat(((HeaterOilburnerBlockEntity) (Object) this).heatEnergy),
+                new DataValueFloat(heater.heatEnergy),
                 "maxHeat",
-                new DataValueFloat(HeaterOilburnerBlockEntity.MAX_HEAT_ENERGY));
+                new DataValueFloat(heater.maxHeatEnergy));
     }
 }

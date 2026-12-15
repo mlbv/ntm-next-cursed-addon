@@ -22,18 +22,13 @@ package com.leafia.mixin.hbm;
 
 import com.hbm.capability.ResolvedCapCache;
 import com.leafia.capability.OwnedFluidPort;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = ResolvedCapCache.class, remap = false)
 public abstract class MixinResolvedCapCache {
-    @ModifyExpressionValue(
-            method = "serve",
-            at =
-                    @At(
-                            value = "INVOKE",
-                            target = "Ljava/lang/Class;cast(Ljava/lang/Object;)Ljava/lang/Object;"))
+    @ModifyReturnValue(method = "serve", at = @At("RETURN"))
     private Object leafia$ownedReadable(Object value) {
         return value instanceof OwnedFluidPort port && !port.storageReadable() ? null : value;
     }

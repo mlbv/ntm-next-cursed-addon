@@ -64,6 +64,7 @@ public final class CursedSimpleItems {
         for (MaterialShape shape : List.of(CAST_PLATE, WELDED_PLATE, FINE_WIRE)) {
             Identifier anchor = null;
             for (Material material : MaterialRegistry.ordered()) {
+                if (material.isConfigured()) continue;
                 var handle = Autogen.handle(shape, material);
                 if (handle == null) continue;
                 if (!handle.id().getNamespace().equals(Cursed.MOD_ID)) anchor = handle.id();

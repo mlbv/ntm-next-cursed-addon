@@ -17,7 +17,7 @@
       "ingredient": "#hbm:ingots/any_hard_plastic"
     }
   ],
-  "order": 22020,
+  "order": 24068,
   "output_fluids": [
     {
       "type": "hbm:perfluoromethyl",

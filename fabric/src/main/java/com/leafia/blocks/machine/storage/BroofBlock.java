@@ -117,7 +117,7 @@ public final class BroofBlock extends MultiblockCoreBlock implements EntityBlock
     @Override
     protected void removedAt(
             BlockState state, ServerLevel level, BlockPos position, boolean piston) {
-        if (isCellState(state)) foldedCellRemoved(level, position, piston);
+        if (isCellState(state)) foldedCellRemoved(level, position, state, piston);
         else super.removedAt(state, level, position, piston);
     }
 

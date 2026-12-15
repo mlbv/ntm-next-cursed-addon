@@ -179,7 +179,6 @@ public final class LeafiaRodPages {
                     new ItemStack(CursedBlocks.REACTOR_ELEMENT.get()),
                     new ItemStack(CursedBlocks.REACTOR_ELEMENT_BLANK.get()),
                     new ItemStack(ModBlocks.REACTOR_ZIRNOX.get()),
-                    new ItemStack(ModBlocks.REACTOR_RESEARCH.get()),
                     new ItemStack(CursedBlocks.MACHINE_DIFURNACE_RTG.get()),
                     new ItemStack(CursedBlocks.HEATER_RT.get()));
         }

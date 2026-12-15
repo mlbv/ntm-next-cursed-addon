@@ -64,6 +64,22 @@ public final class PanelIC10Host implements IC10Host {
             case RadioSignal.Int32 number -> ScriptValue.integral(number.value());
             case RadioSignal.Int64 number -> ScriptValue.integral(number.value());
             case RadioSignal.Decimal number -> ScriptValue.decimal(number.value());
+            case RadioSignal.Value raw ->
+                    switch (raw.value()) {
+                        case String text -> ScriptValue.text(text);
+                        case Character character -> ScriptValue.text(character.toString());
+                        case Byte number -> ScriptValue.integral(number.longValue());
+                        case Short number -> ScriptValue.integral(number.longValue());
+                        case Integer number -> ScriptValue.integral(number.longValue());
+                        case Long number -> ScriptValue.integral(number);
+                        case Float number -> ScriptValue.decimal(number.doubleValue());
+                        case Double number -> ScriptValue.decimal(number);
+                        case null -> null;
+                        case Object unsupported ->
+                                throw new PanelFormatException(
+                                        "Unsupported RTTY signal type: "
+                                                + unsupported.getClass().getName());
+                    };
         };
     }
 

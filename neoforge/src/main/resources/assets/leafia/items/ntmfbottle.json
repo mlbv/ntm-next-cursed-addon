@@ -1015,6 +1015,16 @@
       {
         "model": {
           "type": "minecraft:model",
+          "model": "leafia:item/ntmfbottle/hbm/titanium_tetrachloride"
+        },
+        "when": {
+          "type": "hbm:titanium_tetrachloride",
+          "amount": 333
+        }
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
           "model": "leafia:item/ntmfbottle/hbm/concrete"
         },
         "when": {

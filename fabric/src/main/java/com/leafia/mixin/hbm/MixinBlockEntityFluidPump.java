@@ -34,6 +34,7 @@ import com.leafia.control.endpoint.BlockEntityControllable;
 import com.leafia.control.endpoint.CEControlQueries;
 import com.leafia.control.types.DataValue;
 import com.leafia.control.types.DataValueFloat;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -49,24 +50,23 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(FluidPumpBlockEntity.class)
 public abstract class MixinBlockEntityFluidPump implements BlockEntityControllable {
-    @WrapOperation(
+    @ModifyExpressionValue(
             method = "transferFluid",
             at =
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lcom/hbm/api/fluidmk2/FluidPipeGraph;graphAt(Lnet/minecraft/server/level/ServerLevel;J)Lcom/hbm/uninos/graph/LevelNodeGraph;"),
+                                    "Lcom/hbm/api/fluidmk2/FluidPipeGraph;existing(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/material/Fluid;)Lcom/hbm/uninos/graph/LevelNodeGraph;"),
             require = 1)
     private @Nullable LevelNodeGraph<PipeData> leafia$chargedOutput(
-            ServerLevel level,
-            long cell,
-            Operation<LevelNodeGraph<PipeData>> original,
+            @Nullable LevelNodeGraph<PipeData> nativeGraph,
+            @Local ServerLevel level,
+            @Local(name = "outKey") long cell,
             @Local(argsOnly = true) Fluid fluid) {
-        var nativeGraph = original.call(level, cell);
-        if (nativeGraph != null) return nativeGraph;
+        if (nativeGraph != null && nativeGraph.containsCell(cell)) return nativeGraph;
         var charged = AmatGraph.TYPE.loaded(level);
         var data = charged == null ? null : charged.dataAt(cell);
-        return data != null && data.fluid() == fluid ? charged : null;
+        return data != null && data.fluid() == fluid ? charged : nativeGraph;
     }
 
     @WrapOperation(

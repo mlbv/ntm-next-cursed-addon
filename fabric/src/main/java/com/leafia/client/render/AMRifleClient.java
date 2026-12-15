@@ -63,7 +63,9 @@ public final class AMRifleClient {
                             collector,
                             (color >> 16) & 255,
                             (color >> 8) & 255,
-                            color & 255);
+                            color & 255,
+                            4,
+                            0.025F);
                 });
     }
 
