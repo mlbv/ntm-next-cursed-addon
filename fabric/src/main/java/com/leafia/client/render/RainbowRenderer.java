@@ -23,14 +23,14 @@ package com.leafia.client.render;
 import com.hbm.client.render.WorldRenderPipeline;
 import com.hbm.render.util.Vertices;
 import com.leafia.entity.effect.RainbowEntity;
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.engine_room.flywheel.api.visualization.ConcurrentRenderStateExtraction;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -80,8 +80,8 @@ public final class RainbowRenderer extends EntityRenderer<RainbowEntity, Rainbow
     public void submit(
             State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
-        pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose((Quaternionfc) Axis.XP.rotationDegrees(-state.pitch));
+        pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate((Quaternionfc) Axis.XP.rotationDegrees(-state.pitch));
         int flags = state.flags;
         collector.submitCustomGeometry(
                 pose,

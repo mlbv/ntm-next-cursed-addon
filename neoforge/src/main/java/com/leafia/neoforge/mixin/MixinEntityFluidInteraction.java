@@ -22,38 +22,44 @@ package com.leafia.neoforge.mixin;
 
 import com.hbm.blocks.fluid.ClassicFluid.Physics;
 import com.leafia.neoforge.fluid.CursedFluidType;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EntityFluidInteraction;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityFluidInteraction.class)
 public abstract class MixinEntityFluidInteraction {
-    @ModifyVariable(
-            method =
-                    "getTrackerFor(Lnet/neoforged/neoforge/fluids/FluidType;)Lnet/minecraft/world/entity/EntityFluidInteraction$Tracker;",
-            at = @At("HEAD"),
-            argsOnly = true)
-    private FluidType cursed$nativeMedium(FluidType type) {
-        if (!(type instanceof CursedFluidType cursed)) return type;
-        return switch (cursed.physics()) {
-            case WATER -> NeoForgeMod.WATER_TYPE.value();
-            case LAVA -> NeoForgeMod.LAVA_TYPE.value();
-            case NONE -> type;
-        };
+    @WrapOperation(
+            method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/level/material/FluidState;isEmpty()Z"))
+    private boolean cursed$untrackedMedium(FluidState state, Operation<Boolean> original) {
+        return original.call(state)
+                || state.getType().getFluidType() instanceof CursedFluidType cursed
+                        && cursed.physics() == Physics.NONE;
     }
 
-    @Inject(
-            method =
-                    "getTrackerFor(Lnet/neoforged/neoforge/fluids/FluidType;)Lnet/minecraft/world/entity/EntityFluidInteraction$Tracker;",
-            at = @At("HEAD"),
-            cancellable = true)
-    private void cursed$untrackedMedium(FluidType type, CallbackInfoReturnable<Object> callback) {
-        if (type instanceof CursedFluidType cursed && cursed.physics() == Physics.NONE)
-            callback.setReturnValue(null);
+    @WrapOperation(
+            method = "update(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Z",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lnet/minecraft/world/level/material/FluidState;typeHolder()Lnet/minecraft/core/Holder;"))
+    private Holder<Fluid> cursed$nativeMedium(FluidState state, Operation<Holder<Fluid>> original) {
+        if (!(state.getType().getFluidType() instanceof CursedFluidType cursed))
+            return original.call(state);
+        return switch (cursed.physics()) {
+            case WATER -> Fluids.WATER.builtInRegistryHolder();
+            case LAVA -> Fluids.LAVA.builtInRegistryHolder();
+            case NONE -> original.call(state);
+        };
     }
 }

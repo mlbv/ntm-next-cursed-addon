@@ -24,6 +24,7 @@ import com.hbm.blocks.multiblock.MultiblockCoreBlock;
 import com.leafia.blockentity.machine.storage.RackBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -90,7 +91,7 @@ public final class RackBlock extends MultiblockCoreBlock implements EntityBlock 
         if (!rack.crate(slot).isEmpty()) {
             if (player.isShiftKeyDown() && held.isEmpty()) {
                 ItemStack removed = rack.removeCrate(slot);
-                player.getInventory().placeItemBackInInventory(removed);
+                player.getInventory().placeItemBackInInventory(removed, Prediction.SERVER_ONLY);
             } else rack.openCrate(player, slot);
         } else if (rack.storeCrate(held, slot)) held.shrink(1);
         return InteractionResult.SUCCESS;

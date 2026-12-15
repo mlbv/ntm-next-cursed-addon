@@ -23,7 +23,6 @@ package com.leafia.blocks.machine.elevator;
 import com.hbm.util.ChunkUtil;
 import com.leafia.blocks.CursedBlocks;
 import com.leafia.entity.logic.ElevatorCabinEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -40,13 +39,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class ElevatorLightBlock extends Block {
-    public static final MapCodec<ElevatorLightBlock> CODEC = simpleCodec(ElevatorLightBlock::new);
-
-    @Override
-    protected MapCodec<? extends ElevatorLightBlock> codec() {
-        return CODEC;
-    }
-
     public ElevatorLightBlock(Properties properties) {
         super(properties);
     }

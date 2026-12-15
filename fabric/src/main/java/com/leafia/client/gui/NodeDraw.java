@@ -142,7 +142,8 @@ final class NodeDraw {
                 0,
                 0,
                 (sw, sh, mx, my, tw, th) -> new Vector2i(),
-                null);
+                null,
+                true);
         graphics.pose().popMatrix();
     }
 

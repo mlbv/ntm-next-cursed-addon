@@ -248,7 +248,7 @@ public final class PWRPressureExplosion extends ComposableExplosion {
             if (entity instanceof ServerPlayer player
                     && !player.isSpectator()
                     && (!player.isCreative() || !player.getAbilities().flying))
-                ((Entity) player).hurtMarked = true;
+                ((Entity) player).syncVelocity = true;
         }
     }
 

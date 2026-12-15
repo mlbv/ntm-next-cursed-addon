@@ -73,7 +73,7 @@ public final class WindTurbineRenderer
         if (state.retained) return;
         pose.pushPose();
         pose.translate(.5, 0, .5);
-        pose.mulPose((Quaternionfc) Axis.YN.rotationDegrees(state.angle));
+        pose.rotate((Quaternionfc) Axis.YN.rotationDegrees(state.angle));
         collector.submitCustomGeometry(
                 pose,
                 RenderTypes.entityCutoutCull(WindTurbineMeshes.TEXTURE),

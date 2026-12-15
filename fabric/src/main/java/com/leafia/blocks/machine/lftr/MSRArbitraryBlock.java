@@ -28,6 +28,7 @@ import com.leafia.blockentity.machine.lftr.MSRArbitraryBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -89,7 +90,7 @@ public final class MSRArbitraryBlock extends MSRBlock
         if (!level.isClientSide()) {
             ItemStack returned = entity.display();
             entity.display(ItemStack.EMPTY);
-            player.getInventory().placeItemBackInInventory(returned);
+            player.getInventory().placeItemBackInInventory(returned, Prediction.SERVER_ONLY);
             level.playSound(null, position, ModSounds.LOCK_HANG.get(), SoundSource.BLOCKS, .85F, 1);
             level.playSound(
                     null, position, ModSounds.PIPE_PLACED.get(), SoundSource.BLOCKS, .65F, .8F);

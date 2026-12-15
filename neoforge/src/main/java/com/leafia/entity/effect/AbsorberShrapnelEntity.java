@@ -26,11 +26,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoveSimulationType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -86,6 +88,11 @@ public final class AbsorberShrapnelEntity extends Entity {
     }
 
     @Override
+    public MoveSimulationType getMoveSimulationType() {
+        return MoveSimulationType.SERVER_AND_CLIENT;
+    }
+
+    @Override
     public void tick() {
         if (!level().isClientSide()
                 && !MachineData.RBMK_PERMANENT_SCRAP.get()
@@ -120,7 +127,7 @@ public final class AbsorberShrapnelEntity extends Entity {
         if (!level().isClientSide() && !isRemoved()) {
             ItemStack stack = new ItemStack(CursedItems.dfcShrapnelItem(kind()));
             discard();
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

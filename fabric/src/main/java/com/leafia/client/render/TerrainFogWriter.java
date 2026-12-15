@@ -20,7 +20,7 @@
 
 package com.leafia.client.render;
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 
 public interface TerrainFogWriter {
     boolean leafia$fogEnabled();

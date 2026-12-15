@@ -35,16 +35,15 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 
-public final class SellacityRoadFeature extends Feature<NoneFeatureConfiguration> {
+public final class SellacityRoadFeature implements Feature {
     public static final SellacityRoadFeature INSTANCE = new SellacityRoadFeature();
     public static final MapCodec<SellacityRoadFeature> CODEC = MapCodec.unit(INSTANCE);
     public static final Identifier ID = Identifier.parse("leafia:sellacity_roads");
@@ -57,12 +56,10 @@ public final class SellacityRoadFeature extends Feature<NoneFeatureConfiguration
         Identifier.parse("leafia:roads/road_straight")
     };
 
-    private SellacityRoadFeature() {
-        super(NoneFeatureConfiguration.CODEC);
-    }
+    private SellacityRoadFeature() {}
 
     public static void register() {
-        Registrar.registerFeature(ID.toString(), INSTANCE);
+        Registrar.registerFeature(ID.toString(), CODEC);
         BiomeInjection.addFeaturesToBiome(
                 BiomeTarget.tags(BiomeTags.IS_OVERWORLD),
                 GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
@@ -70,8 +67,14 @@ public final class SellacityRoadFeature extends Feature<NoneFeatureConfiguration
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        return roads(context.level(), context.random(), context.origin());
+    public MapCodec<SellacityRoadFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(
+            WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        return roads(level, random, origin);
     }
 
     private static boolean roads(WorldGenLevel level, RandomSource random, BlockPos origin) {
@@ -108,7 +111,7 @@ public final class SellacityRoadFeature extends Feature<NoneFeatureConfiguration
                 if (!admitted) continue;
                 var id = TEMPLATES[cell.kind()];
                 var template =
-                        server.getStructureManager()
+                        server.getStructureTemplateManager()
                                 .get(id)
                                 .orElseThrow(
                                         () ->

@@ -20,7 +20,6 @@
 
 package com.leafia.blocks.generic;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -29,14 +28,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 public final class CursedWasteFallingBlock extends FallingBlock {
-    public static final MapCodec<CursedWasteFallingBlock> CODEC =
-            simpleCodec(CursedWasteFallingBlock::new);
-
-    @Override
-    protected MapCodec<? extends CursedWasteFallingBlock> codec() {
-        return CODEC;
-    }
-
     public CursedWasteFallingBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CursedWasteBlock.CONTAMINATION, 0));

@@ -72,12 +72,12 @@ final class SPKItemRenderer implements SpecialModelRenderer<Void>, ItemVisuals.F
             Vec3 look = Vec3.atLowerCornerOf(direction.getUnitVec3i());
             pose.pushPose();
             pose.translate(look.x * 3 / 16D, 0, look.z * 3 / 16D);
-            pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(180));
-            pose.mulPose(
+            pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(180));
+            pose.rotate(
                     (Quaternionfc)
                             Axis.YP.rotationDegrees(
                                     (float) Math.toDegrees(Math.atan2(look.x, look.z))));
-            pose.mulPose((Quaternionfc) Axis.XP.rotationDegrees(-90));
+            pose.rotate((Quaternionfc) Axis.XP.rotationDegrees(-90));
             collector.submitCustomGeometry(
                     pose,
                     BeamRenderTypes.ADDITIVE,

@@ -39,6 +39,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -71,7 +72,9 @@ public final class Advisor {
         var state = (AdvisorPlayerState) ((java.lang.Object) (player));
         if (state.advisor$gifted()) return;
         state.advisor$gifted(true);
-        player.getInventory().placeItemBackInInventory(new ItemStack(CursedItems.ADVISOR.get()));
+        player.getInventory()
+                .placeItemBackInInventory(
+                        new ItemStack(CursedItems.ADVISOR.get()), Prediction.SERVER_ONLY);
     }
 
     public static void cover(ServerPlayer player, boolean open) {

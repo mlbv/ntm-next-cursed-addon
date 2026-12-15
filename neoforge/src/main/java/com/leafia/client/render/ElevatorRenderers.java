@@ -32,7 +32,7 @@ import com.leafia.entity.logic.ElevatorCabinEntity;
 import com.leafia.entity.logic.ElevatorWeightEntity;
 import com.leafia.packet.ElevatorButtonFeedbackPayload;
 import com.leafia.packet.ElevatorStatePayload;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.serialization.MapCodec;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import dev.engine_room.flywheel.lib.visualization.SimpleEntityVisualizer;

@@ -24,15 +24,15 @@ import com.hbm.client.render.ParticleRenderTypes;
 import com.hbm.render.util.Vertices;
 import com.leafia.client.AMRifleClientState;
 import com.leafia.items.CursedItems;
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
@@ -112,8 +112,8 @@ public final class AMRifleLockHud {
         int color = color(lock.ticks());
         var pose = new PoseStack();
         pose.translate(point.x - camera.pos.x, point.y - camera.pos.y, point.z - camera.pos.z);
-        pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(-camera.yRot));
-        pose.mulPose((Quaternionfc) Axis.XP.rotationDegrees(camera.xRot));
+        pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(-camera.yRot));
+        pose.rotate((Quaternionfc) Axis.XP.rotationDegrees(camera.xRot));
         collector
                 .order(1000)
                 .submitCustomGeometry(

@@ -55,7 +55,7 @@ public abstract class MixinFogRenderer {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;redFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;x()F"))
     private float leafia$baseRed(float original) {
         var selected = SpaceFogMedium.selected;
         return selected != null && selected.baseColor() ? selected.red() : original;
@@ -63,7 +63,7 @@ public abstract class MixinFogRenderer {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;greenFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;y()F"))
     private float leafia$baseGreen(float original) {
         var selected = SpaceFogMedium.selected;
         return selected != null && selected.baseColor() ? selected.green() : original;
@@ -71,7 +71,7 @@ public abstract class MixinFogRenderer {
 
     @ModifyExpressionValue(
             method = "computeFogColor",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;blueFloat(I)F"))
+            at = @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;z()F"))
     private float leafia$baseBlue(float original) {
         var selected = SpaceFogMedium.selected;
         return selected != null && selected.baseColor() ? selected.blue() : original;

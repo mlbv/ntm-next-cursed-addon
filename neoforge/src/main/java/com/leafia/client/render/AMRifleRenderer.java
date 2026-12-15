@@ -139,7 +139,7 @@ public final class AMRifleRenderer extends WeaponItemRenderer {
             var pose = d.pose();
             pose.pushPose();
             pose.translate(0, 1.5, 12);
-            pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(90));
+            pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(90));
             renderLaserFlash(d.collector(), pose, fired, 150, 1.5, 0xff0000);
             pose.translate(0, 0, -.25);
             renderLaserFlash(d.collector(), pose, fired, 150, .75, 0xff8000);

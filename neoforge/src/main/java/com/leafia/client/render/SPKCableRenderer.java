@@ -99,9 +99,9 @@ public final class SPKCableRenderer
                                                     direction.getStepX() * direction.getStepX()
                                                             + direction.getStepZ()
                                                                     * direction.getStepZ())));
-            pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(180));
-            pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(yaw));
-            pose.mulPose((Quaternionfc) Axis.XP.rotationDegrees(pitch - 90));
+            pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(180));
+            pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(yaw));
+            pose.rotate((Quaternionfc) Axis.XP.rotationDegrees(pitch - 90));
             collector.submitCustomGeometry(
                     pose,
                     BeamRenderTypes.ADDITIVE,

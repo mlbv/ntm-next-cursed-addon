@@ -213,8 +213,10 @@ public record ElevatorFloorModel() implements SimpleBlockModel {
                             sprite,
                             original.layer(),
                             itemType,
+                            original.itemGlintRenderType(),
+                            original.itemGlintSpecialRenderType(),
                             CuboidFace.NO_TINT,
-                            original.shade(),
+                            original.shadeDirectionOverride(),
                             emission,
                             original.ambientOcclusion() && true);
             ((com.hbm.interfaces.injected.QuadLightOriginAccess) (java.lang.Object) (info))

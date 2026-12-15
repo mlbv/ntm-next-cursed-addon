@@ -67,7 +67,7 @@ public final class CursedConcreteBlock extends CursedFiniteBlock implements Curs
         if (state.isAir()) return true;
         Block block = state.getBlock();
         if (block == this
-                || state.blocksMotion()
+                || state.is(BlockTags.BLOCKS_MOTION)
                 || block instanceof DoorBlock
                 || block instanceof IronBarsBlock
                 || state.is(BlockTags.TRAPDOORS)

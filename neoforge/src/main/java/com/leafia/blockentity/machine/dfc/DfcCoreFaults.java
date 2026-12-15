@@ -155,7 +155,7 @@ public final class DfcCoreFaults {
                             && entity instanceof ItemEntity item
                             && item.getItem().getItem() instanceof DfcCrucifixItem) {
                         boolean survival = item.getItem().is(CursedItems.FIX_SURVIVAL.get());
-                        ((Entity) item).setInvulnerable(false);
+                        ((Entity) item).setPermanentlyInvulnerable(false);
                         item.discard();
                         level.explode(
                                 null,
@@ -212,7 +212,7 @@ public final class DfcCoreFaults {
                 entity.setDeltaMovement(
                         entity.getDeltaMovement()
                                 .add(center.subtract(entity.position()).normalize().scale(force)));
-                entity.hurtMarked = true;
+                entity.syncVelocity = true;
             }
         }
     }

@@ -21,7 +21,7 @@
 package com.leafia.client.render;
 
 import com.leafia.client.CursedItemVisuals;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.serialization.MapCodec;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;

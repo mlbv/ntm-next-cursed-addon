@@ -31,6 +31,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -107,7 +108,7 @@ public final class TurbineFlywheelBlockEntity extends TurbineComponentBlockEntit
         if (feetState == null || headState == null) return;
         boolean grind =
                 !turbine(feet, feetState)
-                        ? feetState.blocksMotion()
+                        ? feetState.is(BlockTags.BLOCKS_MOTION)
                         : entity instanceof LivingEntity && headState.isSuffocating(level, head);
         if (!grind) entity.setPos(next);
         if (core.rps() > 8) grind = true;

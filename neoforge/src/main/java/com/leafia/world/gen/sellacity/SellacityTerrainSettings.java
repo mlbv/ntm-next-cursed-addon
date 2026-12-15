@@ -29,10 +29,11 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.DensityFunctions;
+import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouter;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
 
 public final class SellacityTerrainSettings {
     private SellacityTerrainSettings() {}
@@ -57,26 +58,6 @@ public final class SellacityTerrainSettings {
         };
     }
 
-    private static DensityFunction[] functions(NoiseRouter router) {
-        return new DensityFunction[] {
-            router.barrierNoise(),
-            router.fluidLevelFloodednessNoise(),
-            router.fluidLevelSpreadNoise(),
-            router.lavaNoise(),
-            router.temperature(),
-            router.vegetation(),
-            router.continents(),
-            router.erosion(),
-            router.depth(),
-            router.ridges(),
-            router.preliminarySurfaceLevel(),
-            router.finalDensity(),
-            router.veinToggle(),
-            router.veinRidged(),
-            router.veinGap()
-        };
-    }
-
     public static Holder<NoiseGeneratorSettings> apply(
             BiomeSource source, Holder<NoiseGeneratorSettings> original) {
         boolean active = source instanceof SellacityBiomeSource && SellacityWorldConfig.enabled();
@@ -84,40 +65,71 @@ public final class SellacityTerrainSettings {
         var settings = original.value();
         var scan = new Scan();
         var router = settings.noiseRouter();
-        for (var function : functions(router)) scan.add(function);
+        scan.add(router.temperature());
+        scan.add(router.vegetation());
+        scan.add(router.continents());
+        scan.add(router.erosion());
+        scan.add(router.depth());
+        scan.add(router.ridges());
+        scan.add(router.chunkSurfaceLevel());
+        scan.add(router.finalDensity());
+        settings.aquifers()
+                .ifPresent(
+                        config -> {
+                            scan.add(config.barrierNoise());
+                            scan.add(config.fluidLevelFloodednessNoise());
+                            scan.add(config.fluidLevelSpreadNoise());
+                            scan.add(config.lavaNoise());
+                            scan.add(config.exclusion());
+                            scan.add(config.surfaceLevel());
+                        });
+        for (var entry : settings.debugFunctions().functions()) scan.add(entry.function());
         scan.finish();
         if (!active && !scan.hasOwned) return original;
         var rewrite = new Rewrite(active, scan.functions);
         var changed =
                 new NoiseRouter(
-                        rewrite.get(router.barrierNoise()),
-                        rewrite.get(router.fluidLevelFloodednessNoise()),
-                        rewrite.get(router.fluidLevelSpreadNoise()),
-                        rewrite.get(router.lavaNoise()),
                         rewrite.get(router.temperature()),
                         rewrite.get(router.vegetation()),
                         rewrite.get(router.continents()),
                         rewrite.get(router.erosion()),
                         rewrite.get(router.depth()),
                         rewrite.get(router.ridges()),
-                        rewrite.get(router.preliminarySurfaceLevel()),
-                        rewrite.get(router.finalDensity()),
-                        rewrite.get(router.veinToggle()),
-                        rewrite.get(router.veinRidged()),
-                        rewrite.get(router.veinGap()));
+                        rewrite.get(router.chunkSurfaceLevel()),
+                        rewrite.get(router.finalDensity()));
+        var aquifers =
+                settings.aquifers()
+                        .map(
+                                config ->
+                                        new Aquifer.Config(
+                                                rewrite.get(config.barrierNoise()),
+                                                rewrite.get(config.fluidLevelFloodednessNoise()),
+                                                rewrite.get(config.fluidLevelSpreadNoise()),
+                                                rewrite.get(config.lavaNoise()),
+                                                rewrite.get(config.exclusion()),
+                                                rewrite.get(config.surfaceLevel())));
+        var debug =
+                new NoiseGeneratorSettings.DebugFunctions(
+                        settings.debugFunctions().functions().stream()
+                                .map(
+                                        entry ->
+                                                new NoiseGeneratorSettings.DebugFunctionEntry(
+                                                        entry.label(),
+                                                        rewrite.get(entry.function())))
+                                .toList());
         return Holder.direct(
                 new NoiseGeneratorSettings(
                         settings.noiseSettings(),
                         settings.defaultBlock(),
                         settings.defaultFluid(),
                         changed,
-                        settings.surfaceRule(),
+                        settings.materialRule(),
                         settings.spawnTarget(),
                         settings.seaLevel(),
                         settings.disableMobGeneration(),
-                        settings.aquifersEnabled(),
-                        settings.oreVeinsEnabled(),
-                        settings.useLegacyRandomSource()));
+                        aquifers,
+                        settings.useLegacyRandomSource(),
+                        debug));
     }
 
     private static final class Scan {
@@ -147,7 +159,7 @@ public final class SellacityTerrainSettings {
                                     });
                     add(holder.function().value());
                 } else
-                    function.mapChildren(
+                    function.rewriteChildren(
                             child -> {
                                 add(child);
                                 return child;
@@ -196,7 +208,7 @@ public final class SellacityTerrainSettings {
                     var child = get(value);
                     result = child == value ? function : child;
                 }
-            } else result = function.mapChildren(this::get);
+            } else result = function.rewriteChildren(this::get);
             visiting.remove(function);
             rewritten.put(function, result);
             return result;

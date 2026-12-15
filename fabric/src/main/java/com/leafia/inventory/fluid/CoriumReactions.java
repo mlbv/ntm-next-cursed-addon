@@ -34,6 +34,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -151,7 +152,7 @@ public final class CoriumReactions {
                     }
                 } else {
                     if (bale && transmute(level, cursor, state, random)) return;
-                    if (state.blocksMotion()) return;
+                    if (state.is(BlockTags.BLOCKS_MOTION)) return;
                 }
             }
         } else

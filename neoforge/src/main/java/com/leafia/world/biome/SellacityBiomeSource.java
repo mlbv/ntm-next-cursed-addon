@@ -26,6 +26,7 @@ import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 
@@ -88,12 +89,37 @@ public final class SellacityBiomeSource extends BiomeSource {
     }
 
     @Override
-    public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
-        int kind =
+    public BiomeResolver createResolver(Climate.Sampler sampler) {
+        var original = delegate.createResolver(sampler);
+        var mask =
+                ((com.leafia.world.gen.sellacity.SellacityClimateSampler)
+                                (java.lang.Object) (sampler))
+                        .leafia$sellacityMask();
+        return (x, y, z) -> {
+            int kind = mask.at(x, z);
+            return kind == 0 ? original.getNoiseBiome(x, y, z) : biome(kind);
+        };
+    }
+
+    @Override
+    public BiomeResolver createResolverForChunk(
+            Climate.Sampler sampler,
+            int minX,
+            int minY,
+            int minZ,
+            int sizeX,
+            int sizeY,
+            int sizeZ) {
+        var original =
+                delegate.createResolverForChunk(sampler, minX, minY, minZ, sizeX, sizeY, sizeZ);
+        var mask =
                 ((com.leafia.world.gen.sellacity.SellacityClimateSampler)
                                 (java.lang.Object) (sampler))
                         .leafia$sellacityMask()
-                        .at(x, z);
-        return kind == 0 ? delegate.getNoiseBiome(x, y, z, sampler) : biome(kind);
+                        .area(minX, minZ, sizeX, sizeZ);
+        return (x, y, z) -> {
+            int kind = mask[x - minX + (z - minZ) * sizeX];
+            return kind == 0 ? original.getNoiseBiome(x, y, z) : biome(kind);
+        };
     }
 }

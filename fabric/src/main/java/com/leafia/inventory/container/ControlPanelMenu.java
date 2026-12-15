@@ -45,6 +45,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -264,7 +265,8 @@ public final class ControlPanelMenu extends BlockEntityMenu<ControlPanelBlockEnt
 
     public void returnScratch() {
         ItemStack stack = scratch.removeItemNoUpdate(0);
-        if (!stack.isEmpty()) player.getInventory().placeItemBackInInventory(stack);
+        if (!stack.isEmpty())
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
     }
 
     public @Nullable PanelEndpoint endpoint(BlockPos position) {

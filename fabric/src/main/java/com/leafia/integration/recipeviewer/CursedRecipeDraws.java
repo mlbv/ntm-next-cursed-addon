@@ -30,7 +30,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -154,10 +153,8 @@ public final class CursedRecipeDraws {
     }
 
     private static boolean shift() {
-        return InputConstants.isKeyDown(
-                        Minecraft.getInstance().getWindow(), InputConstants.KEY_LSHIFT)
-                || InputConstants.isKeyDown(
-                        Minecraft.getInstance().getWindow(), InputConstants.KEY_RSHIFT);
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+                || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     public static void costs(

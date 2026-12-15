@@ -90,7 +90,7 @@ public final class CoolantHeatexRenderer
             State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(.5, 0, .5);
-        pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
         fan(state, pose, collector, state.parts.fan1(), state.rotation);
         fan(state, pose, collector, state.parts.fan2(), -state.rotation);
         pose.popPose();
@@ -100,7 +100,7 @@ public final class CoolantHeatexRenderer
             State state, PoseStack pose, SubmitNodeCollector collector, int group, float rotation) {
         pose.pushPose();
         pose.translate(0, 1.5, 0);
-        pose.mulPose((Quaternionfc) Axis.XP.rotationDegrees(rotation));
+        pose.rotate((Quaternionfc) Axis.XP.rotationDegrees(rotation));
         pose.translate(0, -1.5, 0);
         collector.submitCustomGeometry(
                 pose,

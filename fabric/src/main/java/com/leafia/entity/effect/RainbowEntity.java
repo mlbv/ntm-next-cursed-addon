@@ -32,7 +32,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.MoveSimulationType;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -116,6 +117,11 @@ public final class RainbowEntity extends Entity {
     }
 
     @Override
+    public MoveSimulationType getMoveSimulationType() {
+        return MoveSimulationType.SERVER_AND_CLIENT;
+    }
+
+    @Override
     public void tick() {
         super.tick();
         if (tickCount > 100) {
@@ -165,13 +171,13 @@ public final class RainbowEntity extends Entity {
             if (target != null) {
                 if (!(target instanceof Player player && player.getAbilities().invulnerable)) {
                     var damage = damageSources().generic();
-                    if (isOnFire() && !(target instanceof EnderMan)) target.igniteForSeconds(5F);
+                    if (isOnFire() && !(target instanceof Enderman)) target.igniteForSeconds(5F);
                     if (target.hurtServer(
                                     server,
                                     damage,
                                     Mth.ceil((float) getDeltaMovement().length() * 2D))
                             && target instanceof LivingEntity
-                            && !(target instanceof EnderMan)) {
+                            && !(target instanceof Enderman)) {
                         target.hurtServer(server, damage, 100000);
                         tunnel(server);
                     }

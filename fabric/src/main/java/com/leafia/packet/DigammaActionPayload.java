@@ -82,7 +82,7 @@ public final class DigammaActionPayload extends ThreadedPayload {
             if (!player.hurtServer(
                     player.level(), player.damageSources().source(ModDamageTypes.BLOOD_LOSS), 4F))
                 return;
-            ((Entity) player).hurtMarked = false;
+            ((Entity) player).syncVelocity = false;
             PacketWire.sendTo(new DigammaEffectPayload(DigammaEffectPayload.BACKSTAB, 0), player);
         }
     }

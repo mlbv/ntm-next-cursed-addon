@@ -22,8 +22,8 @@ package com.leafia.client.render;
 
 import com.hbm.render.util.Vertices;
 import com.leafia.blockentity.machine.apr.APRCoreBlockEntity;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

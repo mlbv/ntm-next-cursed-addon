@@ -296,6 +296,11 @@ public final class RBMKJumpBlockMeshes {
         }
 
         @Override
+        public VertexConsumer setUv3(float u, float v) {
+            throw new IllegalStateException("Expected complete baked block vertex");
+        }
+
+        @Override
         public VertexConsumer setNormal(float x, float y, float z) {
             throw new IllegalStateException("Expected complete baked block vertex");
         }

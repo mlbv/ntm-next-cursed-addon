@@ -21,7 +21,6 @@
 package com.leafia.blocks.generic;
 
 import com.hbm.hazard.HazardSystem;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -31,15 +30,8 @@ import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class CursedWasteIceBlock extends IceBlock {
-    public static final MapCodec<CursedWasteIceBlock> CODEC = simpleCodec(CursedWasteIceBlock::new);
-
     public CursedWasteIceBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<CursedWasteIceBlock> codec() {
-        return CODEC;
     }
 
     @Override

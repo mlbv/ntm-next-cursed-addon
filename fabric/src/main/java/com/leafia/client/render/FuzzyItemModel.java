@@ -60,6 +60,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.ResolvableModel;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
@@ -197,8 +198,12 @@ public record FuzzyItemModel(Identifier base) implements ItemModel.Unbaked {
         return mesh.build();
     }
 
-    private record Draw(List<BakedQuad> body)
+    private record Draw(List<BakedQuad> body, ItemQuads itemQuads)
             implements SpecialModelRenderer<Argument>, ItemVisuals.Factory<Argument> {
+        private Draw(List<BakedQuad> body) {
+            this(body, ItemQuads.split(body));
+        }
+
         @Override
         public @Nullable Argument extractArgument(ItemStack stack) {
             return new Argument(FuzzyIdentifierItem.fluid(stack), ItemDisplayContext.NONE);
@@ -271,7 +276,7 @@ public record FuzzyItemModel(Identifier base) implements ItemModel.Unbaked {
                     overlay,
                     outline,
                     new int[0],
-                    body,
+                    itemQuads,
                     foil
                             ? ItemStackRenderState.FoilType.STANDARD
                             : ItemStackRenderState.FoilType.NONE);

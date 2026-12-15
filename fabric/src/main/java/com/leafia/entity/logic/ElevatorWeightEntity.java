@@ -39,6 +39,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -56,7 +57,6 @@ public final class ElevatorWeightEntity extends Entity {
             SynchedEntityData.defineId(ElevatorWeightEntity.class, EntityDataSerializers.DIRECTION);
     private ContractLink<ElevatorPulleyBlockEntity> link =
             new ContractLink<>(ElevatorLinks::pulley);
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
 
     public ElevatorWeightEntity(EntityType<? extends ElevatorWeightEntity> type, Level level) {
         super(type, level);
@@ -77,8 +77,8 @@ public final class ElevatorWeightEntity extends Entity {
     }
 
     @Override
-    public InterpolationHandler getInterpolation() {
-        return interpolation;
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this);
     }
 
     @Override
@@ -121,7 +121,6 @@ public final class ElevatorWeightEntity extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            interpolation.interpolate();
             setBoundingBox(makeBoundingBox());
             return;
         }

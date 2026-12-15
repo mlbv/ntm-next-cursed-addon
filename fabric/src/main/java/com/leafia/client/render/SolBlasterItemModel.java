@@ -143,8 +143,7 @@ public record SolBlasterItemModel(Identifier base) implements ItemModel.Unbaked 
                         i == 9 || i == 10
                                 ? SolBlasterRenderTypes.material()
                                 : i == 7
-                                        ? RenderTypes.entityTranslucentCullItemTarget(
-                                                SolBlasterMeshes.STAIN)
+                                        ? RenderTypes.entityTranslucentCull(SolBlasterMeshes.STAIN)
                                         : RenderTypes.entityCutoutCull(
                                                 SolBlasterMeshes.texture(PARTS[i]));
                 collector.submitCustomGeometry(

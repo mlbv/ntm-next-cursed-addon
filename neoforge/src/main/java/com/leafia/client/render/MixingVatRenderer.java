@@ -82,11 +82,11 @@ public final class MixingVatRenderer
             State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(.5, 0, .5);
-        pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(state.yaw));
         pose.translate(.5, 0, -1);
         pose.pushPose();
         pose.translate(0, 0, -.5);
-        pose.mulPose((Quaternionfc) Axis.YP.rotationDegrees(-state.rotation));
+        pose.rotate((Quaternionfc) Axis.YP.rotationDegrees(-state.rotation));
         pose.translate(0, 0, .5);
         collector.submitCustomGeometry(
                 pose,

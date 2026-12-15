@@ -20,7 +20,7 @@
 
 package com.leafia.client.render;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 
 public interface BoundTerrainFog extends TerrainFogPayload {
     TerrainFogWriter leafia$writer();

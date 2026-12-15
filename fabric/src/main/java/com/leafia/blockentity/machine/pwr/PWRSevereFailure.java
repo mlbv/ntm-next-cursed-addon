@@ -272,7 +272,7 @@ final class PWRSevereFailure {
                                 || !backState.isSolidRender()
                                 || placeWrecks.contains(behind)
                                 || frontState == null
-                                || frontState.blocksMotion()
+                                || frontState.is(BlockTags.BLOCKS_MOTION)
                                 || placeWrecks.contains(front)) continue;
                         Direction[] sides =
                                 switch (facing.getAxis()) {

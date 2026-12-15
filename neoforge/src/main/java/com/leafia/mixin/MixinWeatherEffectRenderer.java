@@ -24,11 +24,11 @@ import com.leafia.client.SellacityWeatherState;
 import com.leafia.client.render.SellacityWeather;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.WeatherRenderState;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.world.phys.Vec3;
@@ -51,12 +51,12 @@ public abstract class MixinWeatherEffectRenderer {
 
     @WrapOperation(
             method =
-                    "render(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lnet/minecraft/client/renderer/state/level/LevelRenderState;)V",
+                    "render(Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V",
             at =
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/client/renderer/WeatherEffectRenderer;renderWeather(Lcom/mojang/blaze3d/systems/RenderPass;Lnet/minecraft/client/renderer/texture/AbstractTexture;II)V",
+                                    "Lnet/minecraft/client/renderer/WeatherEffectRenderer;renderWeather(Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/client/renderer/texture/AbstractTexture;II)V",
                             ordinal = 0))
     private void leafia$drawRainTextures(
             WeatherEffectRenderer renderer,
@@ -65,9 +65,9 @@ public abstract class MixinWeatherEffectRenderer {
             int start,
             int count,
             Operation<Void> original,
-            Vec3 camera,
             WeatherRenderState state,
-            LevelRenderState ignoredLevelState) {
+            RenderPass enclosingPass,
+            RenderPipeline pipeline) {
         var captured = (SellacityWeatherState) (Object) state;
         int runCount = captured.leafia$rainTextureRunCount();
         if (runCount == 0) {

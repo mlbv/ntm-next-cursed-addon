@@ -87,7 +87,7 @@ public record BroofItemModel(Identifier base) implements ItemModel.Unbaked {
     }
 
     private static RenderType nativeType() {
-        return RenderTypes.entityTranslucentCullItemTarget(TEXTURE);
+        return RenderTypes.entityTranslucentCull(TEXTURE);
     }
 
     private record Draw(HFRWavefrontObject mesh, Model model)

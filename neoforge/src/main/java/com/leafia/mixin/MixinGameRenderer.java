@@ -25,8 +25,8 @@ import com.leafia.client.render.DfcTextureGlitch;
 import com.leafia.client.render.DigammaPostEffects;
 import com.leafia.client.render.TomPostEffects;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.state.GameRenderState;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
@@ -37,12 +37,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer {
     @Shadow @Final private RenderTarget mainRenderTarget;
+    @Shadow @Final private GameRenderState gameRenderState;
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void leafia$post(DeltaTracker tracker, boolean advance, CallbackInfo callback) {
+    private void leafia$post(CallbackInfo callback) {
         TomPostEffects.renderDust(mainRenderTarget);
         DigammaPostEffects.renderOverlays(
-                mainRenderTarget, tracker.getGameTimeDeltaPartialTick(false));
+                mainRenderTarget, gameRenderState.levelRenderState.worldPartialTicks);
         TomPostEffects.renderDesaturation(mainRenderTarget);
         DigammaPostEffects.renderDose(mainRenderTarget);
         DfcPostEffects.render(mainRenderTarget);

@@ -26,7 +26,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,10 +44,9 @@ public final class CursedMachineTooltips {
     private CursedMachineTooltips() {}
 
     public static void append(Item item, Consumer<Component> lines) {
-        var window = Minecraft.getInstance().getWindow();
         boolean shift =
-                InputConstants.isKeyDown(window, InputConstants.KEY_LSHIFT)
-                        || InputConstants.isKeyDown(window, InputConstants.KEY_RSHIFT);
+                InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+                        || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
         append(item, shift, lines);
     }
 

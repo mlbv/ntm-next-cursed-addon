@@ -117,7 +117,7 @@ public final class DfcComponentRenderer
         if (snapshot.flare != null) {
             poses.pushPose();
             poses.translate(snapshot.flare.x, snapshot.flare.y, snapshot.flare.z);
-            poses.mulPose((Quaternionfc) camera.orientation);
+            poses.rotate((Quaternionfc) camera.orientation);
             collector
                     .order(2)
                     .submitCustomGeometry(

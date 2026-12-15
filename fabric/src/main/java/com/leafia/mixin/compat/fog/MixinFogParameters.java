@@ -22,7 +22,7 @@ package com.leafia.mixin.compat.fog;
 
 import com.leafia.client.render.BoundTerrainFog;
 import com.leafia.client.render.TerrainFogWriter;
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import net.caffeinemc.mods.sodium.client.util.FogParameters;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Final;

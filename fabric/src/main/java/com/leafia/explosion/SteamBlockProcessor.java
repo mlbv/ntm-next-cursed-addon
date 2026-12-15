@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -85,7 +86,7 @@ public final class SteamBlockProcessor implements ExplosionBlockProcessor {
                     || state.getBlock() instanceof TntBlock
                     || !state.getBlock().dropFromExplosion(explosion)
                     || state.getRenderShape() != RenderShape.MODEL
-                    || !state.blocksMotion()
+                    || !state.is(BlockTags.BLOCKS_MOTION)
                     || state.canBeReplaced()
                     || !Block.isShapeFullBlock(state.getShape(level, pos))) continue;
             if (level.getRandom().nextInt(5) == 0) continue;

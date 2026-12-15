@@ -78,8 +78,7 @@ public final class NullNativeRenderer {
                             OverlayTexture.NO_OVERLAY,
                             pass == 0 ? frame.eyeColor() : frame.bodyColor(),
                             null,
-                            0,
-                            null);
+                            0);
                     pose.popPose();
                 }
             pose.popPose();

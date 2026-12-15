@@ -21,17 +21,17 @@
 package com.leafia.client.render;
 
 import com.leafia.client.gui.PWRGuiDraw;
-import com.mojang.blaze3d.GpuFormat;
 import com.mojang.blaze3d.ProjectionType;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.Lighting.Entry;
-import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.ScissorState;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -72,8 +72,6 @@ public final class PWRGuiFuelPass implements AutoCloseable {
         var oldProjectionType = RenderSystem.getProjectionType();
         var oldLights = RenderSystem.getShaderLights();
         var oldScissor = new ScissorState(RenderSystem.getScissorStateForRenderTypeDraws());
-        var oldColor = RenderSystem.outputColorTextureOverride;
-        var oldDepth = RenderSystem.outputDepthTextureOverride;
         var item = fuel.item();
         var gui = item.pose();
         var pose = new PoseStack();
@@ -99,22 +97,21 @@ public final class PWRGuiFuelPass implements AutoCloseable {
                     .lighting()
                     .setupFor(state.usesBlockLight() ? Entry.ITEMS_3D : Entry.ITEMS_FLAT);
             state.submit(pose, submits, 15728880, OverlayTexture.NO_OVERLAY, 0);
-            try (var pass =
-                    RenderSystem.getDevice()
-                            .createCommandEncoder()
-                            .createRenderPass(
-                                    () -> "PWR GUI item depth",
-                                    color,
-                                    Optional.empty(),
-                                    depthView,
-                                    OptionalDouble.of(0),
-                                    area)) {}
-            RenderSystem.outputColorTextureOverride = color;
-            RenderSystem.outputDepthTextureOverride = depthView;
-            dispatcher.renderAllFeatures(submits);
+            try (var frame = dispatcher.prepareFrame(submits);
+                    var pass =
+                            RenderSystem.getDevice()
+                                    .createCommandEncoder()
+                                    .createRenderPass(
+                                            () -> "PWR direct GUI item",
+                                            color,
+                                            Optional.empty(),
+                                            depthView,
+                                            OptionalDouble.of(0),
+                                            area)) {
+                RenderSystem.bindDefaultUniforms(pass);
+                FeatureRenderDispatcher.renderAllFeatures(pass, frame);
+            }
         } finally {
-            RenderSystem.outputColorTextureOverride = oldColor;
-            RenderSystem.outputDepthTextureOverride = oldDepth;
             RenderSystem.setProjectionMatrix(oldProjection, oldProjectionType);
             RenderSystem.setShaderLights(oldLights);
             if (oldScissor.enabled())
@@ -133,7 +130,7 @@ public final class PWRGuiFuelPass implements AutoCloseable {
             int start,
             int end) {
         if (start == end) return;
-        var depth = target.useDepth ? target.getDepthTextureView() : null;
+        var depth = target.hasDepth() ? target.getDepthTextureView() : null;
         try (var pass =
                 RenderSystem.getDevice()
                         .createCommandEncoder()
@@ -152,7 +149,7 @@ public final class PWRGuiFuelPass implements AutoCloseable {
     private static void execute(PWRGuiDraw draw, StagedVertexBuffer vertices, RenderPass pass) {
         var info = vertices.getExecuteInfo(draw.draw());
         if (info == null) return;
-        pass.setPipeline(draw.pipeline());
+        pass.setPipeline(RenderSystem.getCompiledPipeline(draw.pipeline()));
         pass.setVertexBuffer(0, info.vertexBuffer().slice());
         var scissor = draw.scissorArea();
         if (scissor != null) {
@@ -169,11 +166,11 @@ public final class PWRGuiFuelPass implements AutoCloseable {
         } else pass.disableScissor();
         var textures = draw.textureSetup();
         if (textures.texure0() != null)
-            pass.bindTexture("Sampler0", textures.texure0(), textures.sampler0());
+            pass.setUniform("Sampler0", textures.texure0(), textures.sampler0());
         if (textures.texure1() != null)
-            pass.bindTexture("Sampler1", textures.texure1(), textures.sampler1());
+            pass.setUniform("Sampler1", textures.texure1(), textures.sampler1());
         if (textures.texure2() != null)
-            pass.bindTexture("Sampler2", textures.texure2(), textures.sampler2());
+            pass.setUniform("Sampler2", textures.texure2(), textures.sampler2());
         pass.setIndexBuffer(info.indexBuffer(), info.indexType());
         pass.drawIndexed(info.indexCount(), 1, info.firstIndex(), info.baseVertex(), 0);
     }

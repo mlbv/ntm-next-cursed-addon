@@ -6,36 +6,36 @@
   "connect_to_states": {
     "leafia:block/apr/apr_empty": [
       {
-        "Name": "leafia:apr_component",
-        "Properties": {
+        "id": "leafia:apr_component",
+        "properties": {
           "variant": "hull"
         }
       },
       {
-        "Name": "leafia:apr_component",
-        "Properties": {
+        "id": "leafia:apr_component",
+        "properties": {
           "variant": "hull_assembled"
         }
       }
     ],
     "leafia:block/apr/apr_hull": [
       {
-        "Name": "leafia:apr_component",
-        "Properties": {
+        "id": "leafia:apr_component",
+        "properties": {
           "variant": "hull"
         }
       },
       {
-        "Name": "leafia:apr_component",
-        "Properties": {
+        "id": "leafia:apr_component",
+        "properties": {
           "variant": "hull_assembled"
         }
       }
     ],
     "leafia:block/apr/hadron_coil_gold": [
       {
-        "Name": "leafia:apr_component",
-        "Properties": {
+        "id": "leafia:apr_component",
+        "properties": {
           "variant": "coil"
         }
       }

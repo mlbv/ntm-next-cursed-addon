@@ -148,7 +148,7 @@ public final class DigammaFalloutRain extends FalloutRainEntity {
                         .getOrThrow(CursedBiomes.DIGAMMA_CRATER);
         boolean[] changed = {false};
         chunk.fillBiomesFromNoise(
-                (qx, qy, qz, sampler) -> {
+                (qx, qy, qz) -> {
                     var previous = chunk.getNoiseBiome(qx, qy, qz);
                     double distance =
                             Math.hypot(
@@ -158,8 +158,7 @@ public final class DigammaFalloutRain extends FalloutRainEntity {
                         return previous;
                     changed[0] = true;
                     return biome;
-                },
-                server.getChunkSource().randomState().sampler());
+                });
         if (changed[0]) {
             chunk.markUnsaved();
             server.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
